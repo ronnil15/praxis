@@ -3139,6 +3139,39 @@ tr.today .hor-day { background: var(--mark); color: var(--ink); }
 .ia-pend { margin-top: .6rem; padding: .65rem .75rem; border-radius: 10px; border: 1px solid var(--warn-bd, #e9c46a); background: var(--warn-bg, #fdf6e3); font-size: .85rem; display: flex; flex-direction: column; gap: .3rem; animation: iaIn .25s ease-out both; }
 .ia-pend p { margin: 0; white-space: pre-wrap; padding: .45rem .55rem; background: var(--surface); border-radius: 7px; border: 1px solid var(--border); }
 .ia-pend-a { display: flex; gap: .4rem; margin-top: .2rem; }
+/* =========================================================
+   v52 · Prácticas de estudio: asignar, modos, imágenes, análisis y banco
+   ========================================================= */
+.est-due { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .45rem; }
+.est-asg { margin: .8rem 0 .2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.est-asg > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; padding: .65rem .85rem; }
+.est-asg > summary::-webkit-details-marker { display: none; }
+.est-asg > summary::before { content: '▸'; color: var(--muted); transition: transform .2s; display: inline-block; }
+.est-asg[open] > summary::before { transform: rotate(90deg); }
+.est-asg > .form-grid, .est-asg > .est-modes { padding: 0 .85rem .8rem; }
+.est-modes { display: flex; flex-wrap: wrap; gap: .4rem; }
+.est-mode { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .65rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: .84rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.est-mode:has(input:checked) { color: var(--ink); border-color: var(--border-2); background: color-mix(in srgb, var(--mark) 22%, var(--surface)); }
+.est-mode input { margin: 0; }
+.est-img { display: flex; gap: .8rem; align-items: flex-start; padding: .6rem; border: 1px dashed var(--border-2); border-radius: 10px; margin-top: .4rem; }
+.est-img img { width: 120px; max-height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex: none; }
+.est-img > div { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.est-hard { margin-top: 1rem; }
+.est-hard-h { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.est-hard h3 { font-size: 1rem; margin: 0; }
+.est-hard h4 { font-size: .85rem; margin: 0 0 .4rem; }
+.est-hrow { display: grid; grid-template-columns: 1fr 90px 42px; gap: .5rem; align-items: center; padding: .3rem 0; border-top: 1px solid var(--border); font-size: .84rem; }
+.est-hrow > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.est-hbar { height: 8px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.est-hbar i { display: block; height: 100%; background: var(--bad); border-radius: 4px; }
+.est-hrow b { text-align: right; font-variant-numeric: tabular-nums; }
+.est-pick { display: flex; flex-direction: column; gap: .3rem; max-height: 340px; overflow: auto; }
+.est-pick .check { padding: .4rem .5rem; border-radius: 8px; border: 1px solid var(--border); }
+.est-pick .check:hover { background: var(--surface-2); }
+.est-paste { margin-top: .6rem; }
+.est-paste summary { cursor: pointer; font-size: .85rem; color: var(--muted); font-weight: 600; }
+.est-paste textarea { margin-top: .4rem; width: 100%; }
+@media (max-width: 640px) { .est-img { flex-direction: column; } .est-hrow { grid-template-columns: 1fr 60px 38px; } }
 
 </style>
 <style id="pageStyle">@page { size: landscape; margin: 0; }</style>
@@ -12284,7 +12317,7 @@ function portalAuthErr(e) {
 
 /* ---------- Lo que ve cada estudiante ---------- */
 /** Versión de esta app: Mi aula se actualiza sola si un estudiante la tiene abierta con una versión anterior. */
-const PRAXIS_BUILD = +'51' || 0;
+const PRAXIS_BUILD = +'52' || 0;
 function portalMeta(m) {
   const P = m.portal;
   return { owner: Cloud.user.uid, mod: modShort(m), modName: modFull(m), course: m.course || '', teacher: (db.settings && db.settings.teacher) || '', v: 1, drv: typeof driveId === 'function' ? driveId() : '', rem: P.rem !== false, tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
@@ -15337,12 +15370,13 @@ const HELP = [
     <li>Adjunta o pega (Ctrl+V) fotos, PDF, Word, Excel o PowerPoint para que los lea o corrija. También investiga en internet.</li>
     <li>Si algo salió mal y ya no aparece Deshacer, usa <b>Respaldo › Puntos de restauración</b>: antes de cada cambio del asistente se guarda uno.</li>
     <li>Pagas a Anthropic solo lo que uses; en los ajustes del asistente ves el consumo del mes.</li></ol>` },
-  { id: 'estudio', ic: 'spark', t: 'Prácticas de estudio (5 modos)', b: `<ol>
-    <li>En el módulo o asignatura, pestaña <b>Prácticas de estudio › Crear con IA</b>: escribe el tema, pega tus apuntes si quieres y copia las instrucciones.</li>
-    <li>Pégalas en tu IA (Claude, ChatGPT, Gemini…) y pega aquí lo que te responda. También puedes crearla a mano.</li>
-    <li>Revisa los bloques y las preguntas, pulsa <b>Probar</b> y luego <b>Publicar en Mi aula</b>.</li>
-    <li>El estudiante la abre en <b>Mi aula › Estudio › Practicar</b> y estudia en 5 modos: Estudiar, Completar, Ordenar, De memoria y Preguntas.</li></ol>
-    <p>Para escoger tú las palabras que se completan, escríbelas entre llaves dobles: <code>{{palabra}}</code>.</p>` },
+  { id: 'estudio', ic: 'spark', t: 'Prácticas de estudio', b: `<ol>
+    <li><b>Crear con IA</b>: escribe el tema o sube tu material (PDF, Word, PowerPoint o fotos), elige cuántos bloques y preguntas, qué modos usarán y cuántas palabras completar por línea. «Crear con el asistente» la arma sola; queda como borrador.</li>
+    <li>En el editor: «Modos y cantidades» para encender o apagar modos; imágenes y fórmulas (x^2, H_2O, sqrt(x)) en cada bloque; pistas en las preguntas; «Más preguntas con IA».</li>
+    <li><b>Asignar con fecha y meta</b>: fecha límite, meta (dominar los bloques y/o un % en Preguntas), variantes por estudiante y, si quieres, que la nota pase sola al registro al vencer.</li>
+    <li>Tus estudiantes tienen 7 modos: Estudiar (con «Escuchar»), Completar, Ordenar, De memoria, Preguntas, <b>Mis errores</b> y <b>Simulacro</b>. Mi aula les recuerda qué <b>repasar hoy</b> (repaso espaciado) y cuándo vence.</li>
+    <li><b>Resultados</b>: cómo va cada estudiante, quién logró la meta y <b>lo que más les cuesta</b> (preguntas y bloques), con ideas del asistente para volver a explicarlo.</li>
+    <li>«Copiar a…» la lleva a otro curso; «Traer de otro curso» usa tu banco de prácticas.</li></ol>` },
   { id: 'plan', ic: 'cal', t: 'Horario, planificación y asistencia', b: `<ul>
     <li><b>Mi horario</b>: marca tus horas de clase; la planificación y la asistencia se ordenan según el horario.</li>
     <li><b>Planificación</b> (en cada módulo): anual, semanal y diaria, con PDF listo para imprimir.</li>
@@ -16189,6 +16223,7 @@ function estCanPublish(m) { return !!(m.portal && m.portal.on && m.portal.pid &&
 /* ---------- Pestaña ---------- */
 function renderEstudio(m) {
   const L = estList(m), st = state.est || (state.est = {});
+  if (estAutoPending(m)) { if (estResData(m) && Date.now() - estResData(m).at < 6e4) setTimeout(() => estAutoPass(m), 0); else if (estCanPublish(m)) setTimeout(() => estResLoad(m, true), 0); }
   const x = st.id && estFind(m, st.id);
   if (x) return renderEstEditor(m, x);
   const rx = st.res && estFind(m, st.res);
@@ -16197,19 +16232,21 @@ function renderEstudio(m) {
   const cards = L.map(x => `<article class="card est-card">
       <div class="est-top"><span class="est-ic">${AI.spark}</span><div class="est-tt"><b>${esc(x.t || 'Sin título')}</b><span class="muted small">${x.blocks.length} bloque${x.blocks.length === 1 ? '' : 's'} · ${x.qs.length} pregunta${x.qs.length === 1 ? '' : 's'}${x.d ? ' · ' + esc(x.d) : ''}</span></div>
         <span class="badge ${x.pub ? 'ok' : 'neutral'}">${x.pub ? 'En Mi aula' : 'Borrador'}</span></div>
+      ${x.due || (x.goal && (x.goal.dom || x.goal.q)) ? `<div class="est-due">${x.due ? `<span class="badge ${x.due < todayISO() ? 'bad' : 'info'}">${x.due < todayISO() ? 'Venció' : 'Para el'} ${esc(fmtDate(x.due))}</span>` : ''}${x.goal && (x.goal.dom || x.goal.q) ? `<span class="badge neutral">Meta: ${[x.goal.dom ? 'dominar bloques' : '', x.goal.q ? x.goal.q + '% preguntas' : ''].filter(Boolean).join(' + ')}</span>` : ''}${x.auto && x.auto.act ? `<span class="badge ${x.autoAt ? 'ok' : 'neutral'}">${x.autoAt ? 'Nota pasada' : 'Nota automática'}</span>` : ''}</div>` : ''}
       <div class="row-wrap est-acts">
         <button class="btn btn-sm btn-primary" data-act="est-edit" data-id="${x.id}">${ICON.edit} Editar</button>
         <button class="btn btn-sm btn-secondary" data-act="est-try" data-id="${x.id}" title="Pruébala como la verá el estudiante">▶ Probar</button>
         ${x.pub || estResCount(m, x.id) ? `<button class="btn btn-sm btn-secondary" data-act="est-res" data-id="${x.id}" title="Ver cómo les fue a tus estudiantes y pasar la nota al registro">📊 Resultados${estResCount(m, x.id) ? ` <span class="est-rc">${estResCount(m, x.id)}</span>` : ''}</button>` : ''}
         <button class="btn btn-sm ${x.pub ? 'btn-ghost' : 'btn-ok'}" data-act="est-pub" data-id="${x.id}" title="${portalOn ? '' : 'Activa Mi aula en la pestaña Portal para publicar'}">${x.pub ? 'Quitar de Mi aula' : 'Publicar en Mi aula'}</button>
         <button class="btn btn-sm btn-ghost" data-act="est-dup" data-id="${x.id}" title="Duplicar">${ICON.copy}</button>
+        ${db.modules.length > 1 ? `<button class="btn btn-sm btn-ghost" data-act="est-copy" data-id="${x.id}" title="Copiar a otro curso o sección">Copiar a…</button>` : ''}
         <button class="btn btn-sm btn-ghost" data-act="est-export" data-id="${x.id}" title="Descargar (.json) para usarla en otro curso">${ICON.download}</button>
         <button class="btn btn-sm btn-ghost" style="color:var(--bad)" data-act="est-del" data-id="${x.id}" title="Eliminar">${ICON.trash}</button>
       </div></article>`).join('');
   return `<section class="card card-pad est-hero">
       <div><h2>Prácticas de estudio</h2><p class="muted">Tus estudiantes practican cualquier tema en 5 modos: <b>Estudiar</b> (con «Tapar» para recitar), <b>Completar</b> (fácil, medio y difícil), <b>Ordenar</b>, <b>De memoria</b> y <b>Preguntas</b> de comprensión. Sirve para teoría, leyes, fórmulas y código. Sus mejores resultados te llegan aquí, en «Resultados», y los puedes pasar al registro.</p>
       ${portalOn ? '' : `<p class="small" style="color:var(--risk);font-weight:600">Para que la vean en Mi aula, activa Mi aula en la pestaña Portal. Mientras, puedes crearlas y probarlas aquí.</p>`}</div>
-      <div class="row-wrap"><button class="btn btn-primary" data-act="est-new">${ICON.plus} Nueva práctica</button><button class="btn btn-secondary" data-act="est-ai">${AI.spark} Crear con IA</button><button class="btn btn-ghost" data-act="est-import">${ICON.upload} Importar</button></div>
+      <div class="row-wrap"><button class="btn btn-primary" data-act="est-new">${ICON.plus} Nueva práctica</button><button class="btn btn-secondary" data-act="est-ai">${AI.spark} Crear con IA</button><button class="btn btn-ghost" data-act="est-import">${ICON.upload} Importar</button>${db.modules.some(mm => mm !== m && estList(mm).length) ? `<button class="btn btn-ghost" data-act="est-bank">Traer de otro curso</button>` : ''}</div>
     </section>
     ${L.length ? `<div class="est-grid">${cards}</div>` : `<div class="empty"><div class="big">🧠</div><p><strong>Todavía no hay prácticas.</strong></p><p class="small">Crea una a mano o con «Crear con IA»: pegas tus apuntes o el tema, copias las instrucciones en tu IA favorita y pegas lo que te responda.</p></div>`}`;
 }
@@ -16230,13 +16267,16 @@ function renderEstEditor(m, x) {
           <label class="field">Notas (una por línea, de 2 a 5)<textarea rows="3" data-est="blocks.${i}.notes" data-key="est|${i}|notes" placeholder="Lo importante explicado corto">${esc(b.notes.join('\n'))}</textarea></label>
           <label class="field">Ejemplo de la vida diaria (opcional)<textarea rows="3" data-est="blocks.${i}.ej" data-key="est|${i}|ej" placeholder="Ej.: una receta de cocina es un algoritmo…">${esc(b.ej)}</textarea></label>
         </div>
+        <div class="est-img">${b.img ? `<img src="${esc(b.img)}" alt="">` : ''}<div><b>Imagen (opcional)</b><span class="small muted">Un diagrama, esquema o foto que ayude a entender el bloque. Fórmulas: escribe x^2, H_2O o sqrt(x) y se ven bien.</span>
+          <div class="row-wrap"><label class="btn btn-sm btn-secondary">${ICON.upload} Subir imagen<input type="file" accept="image/*" data-est-img="${i}" hidden></label>${b.img ? `<button class="btn btn-sm btn-ghost" data-act="est-img-del" data-id="${i}">Quitar</button>` : ''}</div></div></div>
       </div></div>`).join('');
   const L = 'ABCD';
   const qs = x.qs.map((q, i) => `<div class="card est-q">
       <div class="est-blk-h"><span class="ra-num">P${i + 1}</span><input type="text" data-est="qs.${i}.q" data-key="estq|${i}|q" value="${esc(q.q)}" placeholder="Pregunta (por qué, para qué, qué pasa si…)">
         <button class="btn btn-ghost btn-icon" style="color:var(--bad)" data-act="est-qdel" data-id="${i}" title="Quitar pregunta">${ICON.trash}</button></div>
       <div class="est-ops">${[0, 1, 2, 3].map(k => `<label class="est-op ${q.a === k ? 'on' : ''}"><input type="radio" name="estA${i}" data-est-a="${i}" value="${k}" ${q.a === k ? 'checked' : ''} title="Marcar como correcta"><b>${L[k]}</b><input type="text" data-est="qs.${i}.o.${k}" data-key="estq|${i}|o${k}" value="${esc(q.o[k] || '')}" placeholder="Opción ${L[k]}"></label>`).join('')}</div>
-      <label class="field">Explicación (se ve después de responder)<input type="text" data-est="qs.${i}.why" data-key="estq|${i}|why" value="${esc(q.why)}" placeholder="Por qué la correcta es la correcta"></label>
+      <div class="est-two"><label class="field">Explicación (se ve después de responder)<input type="text" data-est="qs.${i}.why" data-key="estq|${i}|why" value="${esc(q.why)}" placeholder="Por qué la correcta es la correcta"></label>
+      <label class="field">Pista (opcional, antes de responder)<input type="text" data-est="qs.${i}.h" data-key="estq|${i}|h" value="${esc(q.h || '')}" placeholder="Una ayuda sin dar la respuesta"></label></div>
     </div>`).join('');
   const nb = x.blocks.length, nq = x.qs.length;
   return `<div class="est-ed-top"><button class="btn btn-secondary" data-act="est-back">${ICON.back} Mis prácticas</button>
@@ -16246,11 +16286,13 @@ function renderEstEditor(m, x) {
     <section class="card card-pad">
       <div class="form-grid"><label class="field" style="grid-column:1/-1">Título<input type="text" data-est="t" data-key="est|t" value="${esc(x.t)}" placeholder="Ej.: Algoritmos y PSeInt"></label>
       <label class="field" style="grid-column:1/-1">Para qué es (opcional)<input type="text" data-est="d" data-key="est|d" value="${esc(x.d)}" placeholder="Ej.: Repaso para el examen del RA 2"></label></div>
+      ${estModesHTML(x)}
+      ${estAssignHTML(m, x)}
       <p class="small muted">${nb < 4 ? `Recomendado: de 4 a 12 bloques pequeños (tienes ${nb}).` : nb > 12 ? `Tienes ${nb} bloques: mejor divídela en dos prácticas.` : `✓ ${nb} bloques.`} ${nq < 10 ? `Recomendado: de 10 a 15 preguntas (tienes ${nq}).` : `✓ ${nq} preguntas.`}</p>
     </section>
     <div class="section-head"><h2>Bloques (${nb})</h2><button class="btn btn-primary" data-act="est-badd">${ICON.plus} Agregar bloque</button></div>
     ${blocks || '<div class="empty"><p>Agrega el primer bloque: un concepto, una definición, un proceso, una fórmula o un método de código.</p></div>'}
-    <div class="section-head"><h2>Preguntas (${nq})</h2><button class="btn btn-primary" data-act="est-qadd">${ICON.plus} Agregar pregunta</button></div>
+    <div class="section-head"><h2>Preguntas (${nq})</h2><div class="row-wrap">${typeof iaKey === 'function' && iaKey() && nb ? `<button class="btn btn-secondary" data-act="est-qai" title="El asistente escribe preguntas nuevas a partir de tus bloques">${AI.spark} Más preguntas con IA</button>` : ''}<button class="btn btn-primary" data-act="est-qadd">${ICON.plus} Agregar pregunta</button></div></div>
     ${qs || '<div class="empty"><p>Las preguntas comprueban si entienden el tema (por qué, para qué, qué pasa si), con 4 opciones y su explicación.</p></div>'}
     <datalist id="estLangs">${EST_LANGS.map(l => `<option value="${l}">`).join('')}</datalist>`;
 }
@@ -16273,6 +16315,68 @@ document.addEventListener('change', e => {
   else if (t.dataset && t.dataset.est && /notes$/.test(t.dataset.est)) { const { m, x } = estCur(); if (!x) return; const b = x.blocks[+t.dataset.est.split('.')[1]]; b.notes = b.notes.filter(s => s.trim()); estSave(m, x); }
 });
 
+/* ---------- Modos y cantidades de la práctica ---------- */
+const EST_MODES = [['est', 'Estudiar'], ['comp', 'Completar'], ['ord', 'Ordenar'], ['mem', 'De memoria'], ['preg', 'Preguntas'], ['err', 'Mis errores'], ['sim', 'Simulacro']];
+function estModesHTML(x) {
+  const c = x.cfg || {}, M = c.modes || {}, off = EST_MODES.filter(([k]) => M[k] === false).length;
+  return `<details class="est-asg"><summary><b>Modos y cantidades</b><span class="small muted">${off ? `${EST_MODES.length - off} de ${EST_MODES.length} modos activos` : 'Todos los modos activos'}${c.blanks ? ` · ${c.blanks} palabra${c.blanks === 1 ? '' : 's'} por línea en Completar` : ''}${c.simN ? ` · simulacro de ${c.simN}` : ''}</span></summary>
+    <div class="est-modes">${EST_MODES.map(([k, l]) => `<label class="est-mode ${M[k] === false ? '' : 'on'}"><input type="checkbox" data-est-cfg="cfg.modes.${k}" ${M[k] === false ? '' : 'checked'}> ${l}</label>`).join('')}</div>
+    <div class="form-grid">
+      <label class="field">Completar: palabras a llenar por línea<select data-est-cfg="cfg.blanks"><option value="0">Automático según el nivel</option>${[1, 2, 3, 4].map(n => `<option value="${n}" ${c.blanks === n ? 'selected' : ''}>${n}</option>`).join('')}</select><small>En «Difícil» siempre se llenan todas.</small></label>
+      <label class="field">Completar: nivel con el que empieza<select data-est-cfg="cfg.level"><option value="">Fácil</option><option value="m" ${c.level === 'm' ? 'selected' : ''}>Medio</option><option value="d" ${c.level === 'd' ? 'selected' : ''}>Difícil</option></select></label>
+      <label class="field">Simulacro: preguntas por defecto<select data-est-cfg="cfg.simN"><option value="0">10</option>${[5, 15, 20, 25, 30, 40].map(n => `<option value="${n}" ${c.simN === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    </div></details>`;
+}
+/* ---------- Asignar: fecha límite, meta, variantes y nota automática ---------- */
+function estAssignHTML(m, x) {
+  const g = x.goal || {}, au = x.auto || {}, acts = typeof iaActOptions === 'function' ? iaActOptions(m) : [];
+  return `<details class="est-asg" ${x.due || g.dom || g.q || au.act ? 'open' : ''}><summary><b>Asignar con fecha y meta</b><span class="small muted">${x.due ? 'Para el ' + esc(fmtDate(x.due)) : 'Sin fecha'}${g.dom || g.q ? ' · meta: ' + [g.dom ? 'dominar los bloques' : '', g.q ? g.q + ' % en Preguntas' : ''].filter(Boolean).join(' y ') : ''}${au.act ? ' · nota automática' : ''}</span></summary>
+    <div class="form-grid">
+      <label class="field">Fecha límite<input type="date" data-est-cfg="due" value="${esc(x.due || '')}"><small>Mi aula se la muestra y les recuerda 2 días antes.</small></label>
+      <label class="field">Preguntas: mínimo (%)<input type="text" inputmode="numeric" data-est-cfg="goal.q" value="${g.q || ''}" placeholder="Ej.: 80"></label>
+      <label class="check" style="grid-column:1/-1"><input type="checkbox" data-est-cfg="goal.dom" ${g.dom ? 'checked' : ''}> Meta: dominar todos los bloques (100 % en «De memoria»)</label>
+      <label class="check" style="grid-column:1/-1"><input type="checkbox" data-est-cfg="var" ${x.var ? 'checked' : ''}> Variantes: cada estudiante ve las preguntas y opciones en otro orden (para que no se copien)</label>
+      <label class="field" style="grid-column:1/-1">Al vencer, pasar la nota al registro en<select data-est-cfg="auto.act"><option value="">No pasar sola (la paso yo desde Resultados)</option>${acts.map(a => `<option value="${a.v}" ${au.act === a.v ? 'selected' : ''}>${esc(a.l)}</option>`).join('')}</select></label>
+      ${au.act ? `<label class="field">Qué cuenta<select data-est-cfg="auto.w"><option value="avg" ${au.w !== 'q' && au.w !== 'mem' && au.w !== 'goal' ? 'selected' : ''}>Promedio de los modos</option><option value="q" ${au.w === 'q' ? 'selected' : ''}>Preguntas</option><option value="mem" ${au.w === 'mem' ? 'selected' : ''}>De memoria</option><option value="goal" ${au.w === 'goal' ? 'selected' : ''}>Meta lograda = nota completa, si no, su promedio</option></select></label>
+      <label class="field">Quien no practicó<select data-est-cfg="auto.zero"><option value="">Dejar su casilla vacía</option><option value="1" ${au.zero ? 'selected' : ''}>Poner 0</option></select></label>
+      <p class="small muted" style="grid-column:1/-1">${x.autoAt ? `✓ Se pasó al registro el ${esc(fmtDate(x.autoAt.slice(0, 10)))}.` : 'Se pasa cuando abras Prácticas de estudio después de la fecha límite. No reemplaza notas que ya pusiste.'}</p>` : ''}
+    </div></details>`;
+}
+document.addEventListener('change', e => {
+  const t = e.target, k = t.dataset && t.dataset.estCfg; if (!k) return;
+  const { m, x } = estCur(); if (!x) return;
+  x.goal = x.goal || {}; x.auto = x.auto || {};
+  if (k === 'due') { x.due = /^\d{4}-\d{2}-\d{2}$/.test(t.value) ? t.value : ''; delete x.autoAt; }
+  else if (k === 'goal.q') { const v = parseInt(t.value, 10); x.goal.q = v > 0 && v <= 100 ? v : 0; }
+  else if (k === 'goal.dom') x.goal.dom = t.checked;
+  else if (k === 'var') x.var = t.checked;
+  else if (k === 'auto.act') { x.auto.act = t.value; if (!t.value) x.auto = {}; }
+  else if (k === 'auto.w') x.auto.w = t.value;
+  else if (k === 'auto.zero') x.auto.zero = !!t.value;
+  else if (k.startsWith('cfg.')) {
+    x.cfg = x.cfg || {}; x.cfg.modes = x.cfg.modes || {};
+    if (k.startsWith('cfg.modes.')) { const md = k.slice(10); if (t.checked) delete x.cfg.modes[md]; else x.cfg.modes[md] = false; if (EST_MODES.every(([q]) => x.cfg.modes[q] === false)) { delete x.cfg.modes[md]; toast('Deja al menos un modo activo.', 'warn'); } }
+    else if (k === 'cfg.blanks') x.cfg.blanks = +t.value || 0;
+    else if (k === 'cfg.level') x.cfg.level = t.value;
+    else if (k === 'cfg.simN') x.cfg.simN = +t.value || 0;
+  }
+  estSave(m, x); render();
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.dataset || t.dataset.estImg === undefined || !t.files || !t.files[0]) return;
+  const { m, x } = estCur(); if (!x) return;
+  const f = t.files[0], i = +t.dataset.estImg;
+  const rd = new FileReader();
+  rd.onload = () => { const im = new Image(); im.onload = () => {
+    const k = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    let q = .8, url = c.toDataURL('image/jpeg', q); while (url.length > 180000 && q > .35) { q -= .1; url = c.toDataURL('image/jpeg', q); }
+    if (url.length > 260000) { toast('La imagen es muy grande aun reducida. Usa una más sencilla.', 'error'); return; }
+    x.blocks[i].img = url; estSave(m, x); render(); toast('Imagen agregada al bloque.', 'ok');
+  }; im.onerror = () => toast('No se pudo abrir esa imagen.', 'error'); im.src = rd.result; };
+  rd.readAsDataURL(f);
+});
+
 /* ---------- Probar (igual que en Mi aula) ---------- */
 function estTry(m, x) {
   const ov = openModal({ title: x.t || 'Práctica', icon: '▶', xl: true, sub: 'Así la verá el estudiante en Mi aula. Tus resultados de prueba solo se guardan en este equipo.', body: '<div id="estPlay"></div>', actions: [{ label: 'Cerrar', cls: 'btn-primary' }] });
@@ -16281,23 +16385,38 @@ function estTry(m, x) {
 }
 
 /* ---------- Crear con IA (instrucciones para copiar y respuesta para pegar) ---------- */
+/** Instrucciones para la IA: cantidades exactas, buenas prácticas de diseño y formato JSON estricto. */
 function estPrompt(o) {
+  const nb = o.nb || '6 a 8', nq = o.nq == null ? 12 : o.nq, M = o.modes || {};
+  const want = EST_MODES.filter(([k]) => M[k] !== false).map(([, l]) => l).join(', ');
+  const kinds = { mix: 'elige el tipo que mejor encaje con cada bloque', concept: 'todos los bloques de tipo "concepto"', exact: 'todos los bloques de tipo "exacto" (leyes, definiciones, fórmulas que se dicen igual)', code: `todos los bloques de tipo "codigo"${o.lang ? ' en ' + o.lang : ''}` }[o.kind || 'mix'];
   return `ROL
-Eres el asistente de práctica de los estudiantes de ${o.grado || '[grado]'}${o.centro ? ' de ' + o.centro : ''}, en ${o.materia || '[asignatura o módulo]'}. Escribes en español, con frases cortas y lenguaje sencillo, como un buen profesor que explica con paciencia.
+Eres un docente experto de ${o.materia || '[asignatura o módulo]'} en República Dominicana (currículo del MINERD)${o.centro ? ', del ' + o.centro : ''}. Preparas una práctica de estudio para estudiantes de ${o.grado || '[grado]'}. Escribes en español dominicano neutro, con frases cortas, claras y correctas, como un buen profesor que explica con paciencia.
 
-TAREA
-Prepara una práctica de estudio sobre: ${o.tema || '[tema]'}.
-${o.material ? 'Usa SOLO este material del profesor (no inventes datos):\n"""\n' + o.material + '\n"""\n' : 'Prepara tú el contenido, correcto y adecuado a su nivel.\n'}
-CÓMO ORGANIZAR EL CONTENIDO
-- Divide el tema en ${o.nb || '4 a 12'} BLOQUES pequeños: un concepto, una definición, un proceso con pasos, una clasificación, una línea de tiempo, una fórmula o un método de código.
-- Cada bloque lleva: nombre, una descripción de una línea, el contenido para memorizar (una idea o paso por línea), de 2 a 5 notas cortas que expliquen lo importante y, cuando ayude, un ejemplo de la vida diaria.
-- Si es CÓDIGO, una LEY, una FÓRMULA o un texto que se debe saber palabra por palabra, cópialo EXACTAMENTE como viene en el material: sin corregirlo, sin cambiar nombres y sin "mejorarlo".
-- Si son CONCEPTOS, respeta la información del material y no inventes datos.
-- En los bloques de concepto o exactos, encierra entre llaves dobles {{así}} las palabras clave que el estudiante debe completar (términos, nombres, fechas, cifras).
-- Escribe de ${o.nq || '10 a 15'} PREGUNTAS de opción múltiple que comprueben si se ENTIENDE el tema (por qué, para qué, qué pasa si), con 4 opciones, la correcta y una explicación corta.
+TEMA
+${o.tema || '[tema]'}${o.ra ? `\nResultado de aprendizaje o competencia que trabaja: ${o.ra}` : ''}${o.extra ? `\nIndicaciones del docente: ${o.extra}` : ''}
+${o.material ? `\nMATERIAL DEL DOCENTE (usa SOLO esto; no inventes datos que no estén aquí)\n"""\n${o.material}\n"""\n` : o.hasFiles ? '\nMATERIAL DEL DOCENTE: está en los archivos adjuntos. Usa SOLO ese contenido; no inventes datos.\n' : '\nNo hay material: prepara tú el contenido, correcto, actualizado y adecuado al nivel.\n'}
+CÓMO SE VA A USAR
+La práctica se estudia en estos modos: ${want}.${[M.comp !== false ? ' «Completar» oculta las palabras marcadas con {{ }}.' : '', M.ord !== false ? ' «Ordenar» desordena las líneas del contenido.' : '', M.mem !== false ? ' «De memoria» pide escribir el bloque completo.' : '', M.preg !== false || M.sim !== false ? ' Las preguntas de opción múltiple se usan en «Preguntas»' + (M.sim !== false ? ' y en el «Simulacro»' : '') + '.' : ''].join('')}
+
+BLOQUES — exactamente ${nb} bloques
+- Cada bloque es UNA idea que se pueda memorizar en 2 a 5 minutos: un concepto, una definición, un proceso con pasos, una clasificación, una línea de tiempo, una fórmula o un método de código. Del más básico al más complejo.
+- Tipo de bloque: ${kinds}.
+- "contenido": de 3 a 8 líneas, una idea o paso por línea, sin viñetas ni numeración (el orden de las líneas importa para «Ordenar»).
+- En bloques "concepto" o "exacto" marca con {{doble llave}} de 1 a 3 palabras clave por línea: términos, nombres, fechas, cifras o verbos importantes. NUNCA marques artículos, preposiciones ni palabras obvias. ${o.blanks ? `Procura que cada línea tenga ${o.blanks} palabra${o.blanks === 1 ? '' : 's'} marcada${o.blanks === 1 ? '' : 's'}.` : ''}
+- Si es CÓDIGO, LEY, FÓRMULA o un texto que se debe saber palabra por palabra, cópialo EXACTAMENTE como viene en el material: sin corregir, sin cambiar nombres y sin "mejorarlo". En código no uses {{ }}.
+- Fórmulas: escribe x^2, x^{10}, H_2O o sqrt(x) (el programa las muestra bien).
+- "notas": de 2 a 4 notas cortas que expliquen por qué importa o cómo se usa.
+- "ejemplo": un ejemplo de la vida diaria dominicana cuando ayude a entender (opcional).
+
+PREGUNTAS — exactamente ${nq} preguntas de opción múltiple${nq ? '' : ' (no escribas ninguna: deja la lista vacía)'}
+- Comprueban si ENTIENDE (por qué, para qué, qué pasa si, cuál es el ejemplo correcto, cuál es el error), no solo si recuerda una palabra. Reparte las preguntas entre todos los bloques.
+- 4 opciones del mismo largo y estilo; las incorrectas deben ser creíbles (errores típicos de estudiantes). Nunca uses «todas las anteriores», «ninguna» ni dobles negaciones. Cambia la posición de la correcta.
+- "explicacion": 1 o 2 frases que digan por qué la correcta es correcta y por qué la trampa más común no lo es.
+- "pista": una ayuda breve que oriente sin dar la respuesta.
 
 FORMATO DE LA RESPUESTA
-Responde SOLO con un objeto JSON válido, sin texto antes ni después, con esta forma:
+Responde SOLO con un objeto JSON válido, sin texto antes ni después y sin \`\`\`:
 {
   "titulo": "…",
   "descripcion": "…",
@@ -16305,51 +16424,105 @@ Responde SOLO con un objeto JSON válido, sin texto antes ni después, con esta 
     { "nombre": "…", "descripcion": "…", "tipo": "concepto | exacto | codigo", "lenguaje": "solo si es código, ej. C#", "contenido": "línea 1\\nlínea 2", "notas": ["…", "…"], "ejemplo": "…" }
   ],
   "preguntas": [
-    { "pregunta": "…", "opciones": ["…", "…", "…", "…"], "correcta": 0, "explicacion": "…" }
+    { "pregunta": "…", "opciones": ["…", "…", "…", "…"], "correcta": 0, "explicacion": "…", "pista": "…" }
   ]
 }
-"correcta" es la posición de la opción correcta (0 = la primera).`;
+"correcta" es la posición de la opción correcta (0 = la primera). Revisa antes de responder que hay exactamente ${nb} bloques y ${nq} preguntas, y que cada respuesta marcada como correcta lo es.`;
+}
+/** Lee lo que pide el docente en el diálogo de crear con IA. */
+function estAIOpts(ov, m) {
+  const g = id => (ov.querySelector(id) || {}).value || '', s = db.settings || {};
+  const modes = {}; ov.querySelectorAll('[data-ea-mode]').forEach(c => { if (!c.checked) modes[c.dataset.eaMode] = false; });
+  const raSel = g('#eaRa'), ra = raSel !== '' ? m.ras[+raSel] : null;
+  return {
+    tema: g('#eaTema').trim(), grado: g('#eaGrado').trim(), materia: modFull(m), centro: s.school || '', material: g('#eaMat').trim().slice(0, 30000),
+    nb: +g('#eaNb') || 6, nq: +g('#eaNq'), blanks: +g('#eaBl') || 0, kind: g('#eaKind') || 'mix', lang: g('#eaLang').trim(), extra: g('#eaExtra').trim(),
+    ra: ra ? `${raL(m, m.ras.indexOf(ra))} ${ra.name}${ra.desc ? ' — ' + ra.desc : ''}` : '', modes, hasFiles: !!(ov._eaFiles || []).length
+  };
 }
 function estAIDialog(m) {
-  const s = db.settings || {};
+  const s = db.settings || {}, hasIA = typeof iaKey === 'function' && iaKey();
   openModal({
-    title: 'Crear práctica con IA', icon: '✨', wide: true, sub: '1) Escribe el tema y pega tu material (opcional) · 2) Copia las instrucciones y pégalas en tu IA (Claude, ChatGPT, Gemini…) · 3) Pega aquí lo que te responda.',
+    title: 'Crear práctica con IA', icon: '✨', xl: true, sub: 'Escribe el tema o sube tu material, decide cuántos bloques y preguntas quieres y qué modos usarán tus estudiantes.',
     body: `<div class="form-grid">
         <label class="field" style="grid-column:1/-1">Tema<input type="text" id="eaTema" placeholder="Ej.: Algoritmos, diagramas de flujo y PSeInt"></label>
         <label class="field">Grado o curso<input type="text" id="eaGrado" value="${esc(m.course || '')}" placeholder="Ej.: 4to de secundaria"></label>
-        <label class="field">Bloques<select id="eaNb"><option value="4 a 6">4 a 6</option><option value="6 a 8" selected>6 a 8</option><option value="8 a 12">8 a 12</option></select></label>
-        <label class="field">Preguntas<select id="eaNq"><option value="10">10</option><option value="12" selected>12</option><option value="15">15</option></select></label>
+        <label class="field">Basada en<select id="eaRa"><option value="">Solo el tema</option>${m.ras.map((ra, i) => `<option value="${i}">${raL(m, i)} · ${esc(String(ra.name).slice(0, 70))}</option>`).join('')}</select></label>
+        <label class="field">Bloques (lo que estudian)<input type="number" id="eaNb" min="1" max="15" value="6"><small>De 4 a 12 es lo ideal.</small></label>
+        <label class="field">Preguntas (opción múltiple)<input type="number" id="eaNq" min="0" max="40" value="12"><small>0 = sin preguntas.</small></label>
+        <label class="field">Tipo de contenido<select id="eaKind"><option value="mix">Mixto (lo decide la IA)</option><option value="concept">Conceptos con sus palabras</option><option value="exact">Exacto (leyes, definiciones, fórmulas)</option><option value="code">Código</option></select></label>
+        <label class="field" id="eaLangF" hidden>Lenguaje<input type="text" id="eaLang" list="estLangs2" placeholder="Ej.: C#"></label>
+        <label class="field">Completar: palabras clave por línea<select id="eaBl"><option value="0">Automático (1 a 3)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
       </div>
-      <label class="field">Tu material (apuntes, resumen o código) <small>Si lo dejas vacío, la IA prepara el contenido del tema.</small><textarea id="eaMat" rows="5" placeholder="Pega aquí tus apuntes, un resumen o el código"></textarea></label>
-      <div class="ea-go">${typeof iaKey === 'function' && iaKey() ? `<button class="btn btn-primary" type="button" id="eaClaude">Crear con el asistente</button><button class="btn btn-ghost" type="button" id="eaCopy">${ICON.copy} O copiar instrucciones para otra IA</button>` : `<button class="btn btn-primary" type="button" id="eaCopy">${ICON.copy} Copiar instrucciones para la IA</button><button class="btn btn-ghost" type="button" data-act="ia-settings">Configurar el asistente para crearla sin copiar y pegar</button>`}</div>
+      <div class="field"><span>Modos que van a usar</span><div class="est-modes">${EST_MODES.map(([k, l]) => `<label class="est-mode on"><input type="checkbox" data-ea-mode="${k}" checked> ${l}</label>`).join('')}</div></div>
+      <label class="field">Tu material (apuntes, resumen o código) <small>Opcional. Si lo dejas vacío y no subes archivos, la IA prepara el contenido del tema.</small><textarea id="eaMat" rows="4" placeholder="Pega aquí tus apuntes, un resumen o el código"></textarea></label>
+      ${hasIA ? `<div class="field"><span>O sube tu material</span><label class="btn btn-secondary btn-sm" style="align-self:flex-start">${ICON.upload} PDF, Word, PowerPoint, Excel o fotos<input type="file" id="eaFiles" multiple accept="application/pdf,.docx,.pptx,.xlsx,.txt,.md,image/png,image/jpeg,image/webp" hidden></label><div class="ia-atts" id="eaAtts"></div></div>` : ''}
+      <label class="field">Indicaciones extra (opcional)<input type="text" id="eaExtra" placeholder="Ej.: con ejemplos de una tienda de colmado, nivel básico, incluir el ciclo for"></label>
+      <datalist id="estLangs2">${EST_LANGS.map(l => `<option value="${l}">`).join('')}</datalist>
+      <div class="ea-go">${hasIA ? `<button class="btn btn-primary" type="button" id="eaClaude">${AI.spark} Crear con el asistente</button><button class="btn btn-ghost" type="button" id="eaCopy">${ICON.copy} O copiar instrucciones para otra IA</button>` : `<button class="btn btn-primary" type="button" id="eaCopy">${ICON.copy} Copiar instrucciones para la IA</button><button class="btn btn-ghost" type="button" data-act="ia-settings">Configurar el asistente para crearla sin copiar y pegar</button>`}</div>
       <p class="small muted" id="eaStat" role="status"></p>
-      <label class="field" style="margin-top:1rem">Respuesta de la IA<textarea id="eaResp" rows="7" placeholder="Pega aquí todo lo que te respondió la IA (el bloque que empieza con { y termina con })"></textarea></label>`,
+      <details class="est-paste"><summary>Pegar la respuesta de otra IA</summary><textarea id="eaResp" rows="6" placeholder="Pega aquí todo lo que te respondió la IA (el bloque que empieza con { y termina con })"></textarea></details>`,
     onOpen: ov => {
-      const cl = ov.querySelector('#eaClaude');
-      if (cl) cl.onclick = () => {
-        const g = id => ov.querySelector(id).value.trim();
-        if (!g('#eaTema') && !g('#eaMat')) { toast('Escribe el tema o pega tu material primero.', 'error'); return; }
-        iaMakePractice(ov, m, estPrompt({ tema: g('#eaTema'), grado: g('#eaGrado'), materia: modFull(m), centro: s.school || '', material: g('#eaMat').slice(0, 20000), nb: g('#eaNb'), nq: g('#eaNq') }));
+      ov._eaFiles = [];
+      const kind = ov.querySelector('#eaKind'); kind.onchange = () => { ov.querySelector('#eaLangF').hidden = kind.value !== 'code'; };
+      const fi = ov.querySelector('#eaFiles');
+      const drawF = () => { const b = ov.querySelector('#eaAtts'); if (b) b.innerHTML = ov._eaFiles.map((a, k) => { const c = iaAttChip(a, false), j = c.lastIndexOf('</span>'); return c.slice(0, j) + `<button type="button" class="ia-ax" data-eaf="${k}" aria-label="Quitar">✕</button></span>`; }).join(''); b && b.querySelectorAll('[data-eaf]').forEach(x => { x.onclick = () => { ov._eaFiles.splice(+x.dataset.eaf, 1); drawF(); }; }); };
+      if (fi) fi.onchange = async () => {
+        const L = [...fi.files].slice(0, 6); fi.value = '';
+        for (const f of L) { try { ov._eaFiles.push(await iaMakeAtt(f)); } catch (e) { toast(e.message, 'error', 5000); } }
+        drawF();
       };
+      const valid = () => { const o = estAIOpts(ov, m); if (!o.tema && !o.material && !o.hasFiles && !o.ra) { toast('Escribe el tema, pega tu material o sube un archivo.', 'error'); return null; } if (!(o.nb >= 1 && o.nb <= 15)) { toast('Los bloques van de 1 a 15.', 'error'); return null; } if (!(o.nq >= 0 && o.nq <= 40)) { toast('Las preguntas van de 0 a 40.', 'error'); return null; } return o; };
+      const cl = ov.querySelector('#eaClaude');
+      if (cl) cl.onclick = () => { const o = valid(); if (!o) return; ov._eaCfg = { modes: o.modes, blanks: o.blanks }; iaMakePractice(ov, m, estPrompt(o), ov._eaFiles); };
       ov.querySelector('#eaCopy').onclick = () => {
-        const g = id => ov.querySelector(id).value.trim();
-        const txt = estPrompt({ tema: g('#eaTema'), grado: g('#eaGrado'), materia: modFull(m), centro: s.school || '', material: g('#eaMat').slice(0, 20000), nb: g('#eaNb'), nq: g('#eaNq') });
-        if (!g('#eaTema') && !g('#eaMat')) { toast('Escribe el tema o pega tu material primero.', 'error'); return; }
-        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Instrucciones copiadas. Pégalas en tu IA y luego pega aquí su respuesta.', 'ok', 4500)).catch(() => {
-          const ta = ov.querySelector('#eaResp'); ta.value = txt; ta.select(); toast('No se pudo copiar solo: quedaron seleccionadas en el cuadro de abajo; cópialas con Ctrl+C y luego borra el cuadro.', 'warn', 6000);
+        const o = valid(); if (!o) return;
+        if (o.hasFiles && !o.material) toast('Otra IA no recibe los archivos que subiste aquí: súbelos también allá.', 'warn', 5000);
+        ov._eaCfg = { modes: o.modes, blanks: o.blanks };
+        const txt = estPrompt(o);
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { ov.querySelector('.est-paste').open = true; toast('Instrucciones copiadas. Pégalas en tu IA y luego pega aquí su respuesta.', 'ok', 4500); }).catch(() => {
+          const ta = ov.querySelector('#eaResp'); ov.querySelector('.est-paste').open = true; ta.value = txt; ta.select(); toast('No se pudo copiar solo: quedaron seleccionadas en el cuadro; cópialas con Ctrl+C y luego borra el cuadro.', 'warn', 6000);
         });
       };
     },
     actions: [{ label: 'Cancelar' }, {
       label: 'Crear práctica', cls: 'btn-primary', onClick: ov => {
         const raw = ov.querySelector('#eaResp').value.trim();
-        if (!raw) { toast('Pega la respuesta de la IA.', 'error'); return false; }
+        if (!raw) { toast(hasIA ? 'Pulsa «Crear con el asistente», o pega la respuesta de otra IA.' : 'Pega la respuesta de la IA.', 'error'); return false; }
         let data; try { data = PracticaKit.parse(raw); } catch (e) { toast('No pude leer la respuesta: ' + e.message + ' Pídele a la IA que responda solo con el JSON.', 'error', 7000); return false; }
         const x = estNew(m, data);
         if (!x.blocks.length && !x.qs.length) { estList(m).shift(); toast('La respuesta no trae bloques ni preguntas. Revisa que sea la respuesta completa.', 'error', 6000); return false; }
         if (!x.t) x.t = ov.querySelector('#eaTema').value.trim() || 'Práctica nueva';
+        const cf = ov._eaCfg || (() => { const o = estAIOpts(ov, m); return { modes: o.modes, blanks: o.blanks }; })();
+        x.cfg = { modes: cf.modes || {}, blanks: cf.blanks || 0 };
         persist(); state.est = { id: x.id }; render(); window.scrollTo(0, 0);
         toast(`Práctica creada: ${x.blocks.length} bloques y ${x.qs.length} preguntas. Revísala, pruébala y publícala.`, 'ok', 5000);
+      }
+    }]
+  });
+}
+/** Más preguntas con IA a partir de los bloques de la práctica. */
+function estMoreQs(m, x) {
+  openModal({
+    title: 'Más preguntas con IA', icon: '✨', sub: 'El asistente lee tus bloques y escribe preguntas nuevas, distintas de las que ya tienes.',
+    body: `<div class="form-grid"><label class="field">Cuántas<input type="number" id="mqN" min="1" max="20" value="5"></label>
+      <label class="field">Dificultad<select id="mqD"><option value="mix">Mezclada</option><option value="facil">Fácil (comprensión básica)</option><option value="dificil">Difícil (aplicar y analizar)</option></select></label></div>
+      <p class="small muted" id="mqS" role="status"></p>`,
+    actions: [{ label: 'Cancelar' }, {
+      label: 'Crear preguntas', cls: 'btn-primary', onClick: (ov, close) => {
+        const n = Math.max(1, Math.min(20, +ov.querySelector('#mqN').value || 5)), d = ov.querySelector('#mqD').value, st = ov.querySelector('#mqS');
+        const btns = ov.querySelectorAll('.modal-foot button'); btns.forEach(b => { b.disabled = true; }); st.textContent = 'Escribiendo preguntas…'; st.className = 'small muted';
+        const body = x.blocks.map((b, i) => `Bloque ${i + 1}: ${b.n}\n${String(b.c).replace(/\{\{|\}\}/g, '')}${b.notes.length ? '\nNotas: ' + b.notes.join(' | ') : ''}`).join('\n\n');
+        const have = x.qs.map(q => '- ' + q.q).join('\n');
+        const prompt = `Práctica «${x.t}» de ${modFull(m)} (${m.course || 'secundaria'}).\nCONTENIDO:\n"""\n${body.slice(0, 40000)}\n"""\n${have ? 'YA EXISTEN ESTAS PREGUNTAS (no las repitas):\n' + have + '\n' : ''}Escribe exactamente ${n} preguntas NUEVAS de opción múltiple${d === 'facil' ? ' de comprensión básica' : d === 'dificil' ? ' de aplicación y análisis (casos, ejemplos, errores)' : ''}, basadas SOLO en el contenido. 4 opciones creíbles del mismo largo, sin «todas las anteriores», con la correcta en posiciones variadas, explicación de 1-2 frases y una pista breve.\nResponde SOLO con JSON: {"preguntas":[{"pregunta":"…","opciones":["…","…","…","…"],"correcta":0,"explicacion":"…","pista":"…"}]}`;
+        iaCall({ system: 'Eres un docente dominicano experto en evaluación. Respondes solo con el JSON pedido.', messages: [{ role: 'user', content: prompt }], max: 8000 })
+          .then(txt => {
+            const add = PracticaKit.norm(Object.assign(iaJSON(txt), { titulo: 'x' })).qs;
+            if (!add.length) throw new Error('La respuesta no trajo preguntas. Intenta de nuevo.');
+            x.qs.push(...add); estSave(m, x); render(); close(); toast(`${add.length} pregunta${add.length === 1 ? '' : 's'} nueva${add.length === 1 ? '' : 's'}. Revísalas.`, 'ok');
+          })
+          .catch(e => { st.textContent = e.message; st.className = 'small ia-err'; btns.forEach(b => { b.disabled = false; }); });
+        return false;
       }
     }]
   });
@@ -16362,7 +16535,7 @@ async function portalPushEstudio(m, force) {
   let n = 0;
   for (const x of L) {
     if (x.pub) {
-      const data = { id: x.id, t: x.t, d: x.d, blocks: x.blocks, qs: x.qs }, j = JSON.stringify(data), h = aulaHash(j, 32);
+      const data = { id: x.id, t: x.t, d: x.d, blocks: x.blocks, qs: x.qs, due: x.due || '', goal: x.goal || {}, var: !!x.var, cfg: x.cfg || {} }, j = JSON.stringify(data), h = aulaHash(j, 32);
       if (!force && h === x.h) continue;
       await withTimeout(col.doc('st-' + x.id).set({ j, upd: firebase.firestore.FieldValue.serverTimestamp() }), 20000);
       x.h = h; n++;
@@ -16371,7 +16544,7 @@ async function portalPushEstudio(m, force) {
   (m.estDel || []).slice().forEach(async id => { try { await col.doc('st-' + id).delete(); m.estDel = (m.estDel || []).filter(z => z !== id); } catch (e) { } });
   return n;
 }
-function estMeta(m) { return estList(m).filter(x => x.pub).map(x => ({ id: x.id, t: x.t, d: x.d || '', n: x.blocks.length, q: x.qs.length, at: x.pat || x.at, u: x.upd || 0 })); }
+function estMeta(m) { return estList(m).filter(x => x.pub).map(x => ({ id: x.id, t: x.t, d: x.d || '', n: x.blocks.length, q: x.qs.length, at: x.pat || x.at, u: x.upd || 0, due: x.due || '', goal: x.goal && (x.goal.dom || x.goal.q) ? { dom: !!x.goal.dom, q: x.goal.q || 0 } : null })); }
 
 Object.assign(ACTIONS, {
   'est-new': () => { const m = curMod(); const x = estNew(m, { t: '' }); x.t = ''; x.blocks.push(estBlank()); persist(); state.est = { id: x.id }; render(); setTimeout(() => { const i = document.querySelector('[data-est="t"]'); if (i) i.focus(); }, 60); },
@@ -16433,6 +16606,7 @@ async function estResLoad(m, quiet) {
     const sn = await withTimeout(Cloud.fs.collection('portal').doc(pid).collection('pr').get(), 20000);
     const by = {}; sn.forEach(d => { by[d.id] = d.data(); });
     EST_RES[pid] = { at: Date.now(), by };
+    estAutoPass(m);
   } catch (e) {
     EST_RES[pid] = Object.assign(EST_RES[pid] || { by: {} }, { at: Date.now(), err: /permission/i.test(String(e && (e.code || e.message))) ? 'rules' : 'net' });
     if (!quiet) toast(EST_RES[pid].err === 'rules' ? 'Faltan las reglas de Firebase para los resultados. Mira el aviso en esta pantalla.' : 'No se pudieron cargar los resultados. Revisa tu internet.', 'error', 6000);
@@ -16446,14 +16620,14 @@ function renderEstRes(m, x) {
   if (!d && estCanPublish(m)) setTimeout(() => estResLoad(m, true), 0);
   const R = estResOf(m, x.id), stus = allStudents(m).filter(s => !s.out);
   const done = stus.filter(s => R[s.id]);
-  const nb = x.blocks.length;
+  const nb = x.blocks.length, hasGoal = !!(x.goal && (x.goal.dom || x.goal.q));
   const avg = k => { const v = done.map(s => R[s.id][k]).filter(v => v != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
   const rows = stus.map(s => {
     const r = R[s.id];
-    if (!r) return `<tr class="est-none"><td class="num">${s.num}</td><td class="l">${esc(s.name)}</td><td colspan="${EST_RES_MODES.length + 2}" class="muted small l">Sin practicar todavía</td></tr>`;
+    if (!r) return `<tr class="est-none"><td class="num">${s.num}</td><td class="l">${esc(s.name)}</td><td colspan="${EST_RES_MODES.length + 2 + (hasGoal ? 1 : 0)}" class="muted small l">Sin practicar todavía</td></tr>`;
     return `<tr><td class="num">${s.num}</td><td class="l">${esc(s.name)}</td>
       ${EST_RES_MODES.map(([k]) => `<td>${k === 'mem' && nb ? `${estPct(r[k])}<small class="est-dom">${r.dom || 0}/${nb} dominados</small>` : estPct(r[k])}</td>`).join('')}
-      <td class="num">${r.n || '—'}</td><td class="small">${r.at ? esc(relTime(r.at)) : '—'}</td></tr>`;
+      ${hasGoal ? `<td>${estGoalMet(x, r) ? '<span class="badge ok">Lograda</span>' : '<span class="badge neutral">Aún no</span>'}</td>` : ''}<td class="num">${r.n || '—'}</td><td class="small">${r.at ? esc(relTime(r.at)) : '—'}</td></tr>`;
   }).join('');
   const rulesMsg = d && d.err === 'rules' ? `<div class="alert alert-warn"><div><strong>Falta un paso en Firebase.</strong> Para que los resultados lleguen, publica las reglas nuevas de «Prácticas» (archivo <code>rules/firestore-practicas.txt</code>) en la consola de Firebase › Firestore › Reglas, dentro del bloque del portal. Mientras tanto, los estudiantes siguen practicando y sus resultados quedan guardados en su equipo; se enviarán solos cuando publiques las reglas.</div></div>` : '';
   return `<div class="est-res">
@@ -16466,12 +16640,55 @@ function renderEstRes(m, x) {
     ${rulesMsg}
     <div class="est-res-kpis">
       <div><b>${done.length}<small>/${stus.length}</small></b><span>practicaron</span></div>
+      ${hasGoal ? `<div><b>${done.filter(s => estGoalMet(x, R[s.id])).length}<small>/${stus.length}</small></b><span>lograron la meta${x.due ? ' · vence ' + esc(fmtDate(x.due)) : ''}</span></div>` : ''}
       ${EST_RES_MODES.map(([k, l]) => `<div><b>${avg(k) == null ? '—' : avg(k) + '%'}</b><span>${l} (promedio)</span></div>`).join('')}
     </div>
     ${!d ? `<div class="card card-pad muted">${estCanPublish(m) ? 'Cargando resultados…' : 'Activa Mi aula en la pestaña Portal (con tu sesión iniciada) para recibir los resultados.'}</div>` : `
-    <div class="card est-res-tw"><table class="tbl est-res-tbl"><thead><tr><th>No.</th><th class="l">Estudiante</th>${EST_RES_MODES.map(([, l]) => `<th>${l}</th>`).join('')}<th>Intentos</th><th>Última vez</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="card est-res-tw"><table class="tbl est-res-tbl"><thead><tr><th>No.</th><th class="l">Estudiante</th>${EST_RES_MODES.map(([, l]) => `<th>${l}</th>`).join('')}${hasGoal ? '<th>Meta</th>' : ''}<th>Intentos</th><th>Última vez</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${estHardHTML(m, x)}
     <p class="small muted">Se muestra el mejor resultado de cada modo. En Completar, Ordenar y De memoria es el promedio de todos los bloques (los que no ha hecho cuentan 0).</p>`}
   </div>`;
+}
+/** ¿El estudiante logró la meta de la práctica? (con el resumen que llega de Mi aula) */
+function estGoalMet(x, r) { const g = x.goal || {}; if (!r || !(g.dom || g.q)) return false; return (!g.dom || (r.dom || 0) >= x.blocks.length) && (!g.q || (r.q || 0) >= g.q); }
+function estResPct(x, r, w) {
+  if (!r) return null;
+  const avg = () => { const v = EST_RES_MODES.map(([k]) => r[k]).filter(v => v != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  if (w === 'q') return r.q; if (w === 'mem') return r.mem; if (w === 'goal') return estGoalMet(x, r) ? 100 : avg();
+  return avg();
+}
+function estAutoPending(m) { const t = todayISO(); return estList(m).some(x => x.auto && x.auto.act && x.due && x.due < t && !x.autoAt); }
+/* Revisión en segundo plano: al abrir el programa y cada 30 minutos, pasa las notas de las prácticas vencidas. */
+function estAutoTick() { try { db.modules.forEach(m => { if (estAutoPending(m) && estCanPublish(m)) estResLoad(m, true); }); } catch (e) { } }
+setTimeout(estAutoTick, 15000); setInterval(estAutoTick, 30 * 60000);
+/** Al vencer la fecha, pasa sola la nota al registro (sin reemplazar notas puestas). */
+function estAutoPass(m) {
+  const t = todayISO(); let n = 0, names = [];
+  estList(m).forEach(x => {
+    const au = x.auto || {}; if (!au.act || !x.due || x.due >= t || x.autoAt) return;
+    const [raId, catId, k] = au.act.split('|'), ra = findRa(m, raId), cat = ra && findCat(ra, catId); if (!cat) return;
+    const R = estResOf(m, x.id); let c = 0;
+    allStudents(m).filter(s => !s.out).forEach(s => {
+      if (isNum(getGrade(s, raId, catId, +k))) return;
+      let pct = estResPct(x, R[s.id], au.w); if (pct == null && au.zero) pct = 0; if (pct == null) return;
+      setGrade(s, raId, catId, +k, Math.round(pct / 100 * cat.max * 10) / 10); c++;
+    });
+    x.autoAt = new Date().toISOString(); n += c; names.push(x.t);
+  });
+  if (names.length) { persist(); if (state.view === 'module' && curMod() === m) render(); toast(`Fecha vencida: ${n} nota${n === 1 ? '' : 's'} de «${names.join('», «')}» pasada${n === 1 ? '' : 's'} al registro.`, 'ok', 6000); }
+}
+/** Lo que más le cuesta al curso: preguntas más falladas y bloques sin dominar. */
+function estHardHTML(m, x) {
+  const R = Object.values(estResOf(m, x.id)); if (!R.length) return '';
+  const nq = x.qs.length, nb = x.blocks.length, qTried = R.filter(r => r.q != null).length;
+  const qf = x.qs.map((q, i) => ({ i, t: q.q, n: R.filter(r => (r.qf || []).includes(i)).length })).filter(o => o.n).sort((a, b) => b.n - a.n).slice(0, 5);
+  const bf = x.blocks.map((b, i) => ({ i, t: b.n || 'Bloque ' + (i + 1), n: R.filter(r => (r.bf || []).includes(i)).length })).filter(o => o.n).sort((a, b) => b.n - a.n).slice(0, 5);
+  if (!qf.length && !bf.length) return '';
+  const bar = (n, tot) => `<span class="est-hbar"><i style="width:${Math.round(n / Math.max(1, tot) * 100)}%"></i></span><b>${Math.round(n / Math.max(1, tot) * 100)}%</b>`;
+  return `<section class="card card-pad est-hard"><div class="est-hard-h"><div><h3>Lo que más les cuesta</h3><p class="small muted">Para saber qué volver a explicar.</p></div>
+      <button class="btn btn-secondary btn-sm" data-act="est-hard-ia" data-id="${x.id}">Pedir ideas al asistente</button></div>
+    <div class="est-two">${qf.length ? `<div><h4>Preguntas más falladas <small class="muted">(de ${qTried} que respondieron)</small></h4>${qf.map(o => `<div class="est-hrow"><span>P${o.i + 1}. ${esc(o.t)}</span>${bar(o.n, qTried)}</div>`).join('')}</div>` : ''}
+    ${bf.length ? `<div><h4>Bloques sin dominar <small class="muted">(de ${R.length} que practicaron)</small></h4>${bf.map(o => `<div class="est-hrow"><span>${o.i + 1}. ${esc(o.t)}</span>${bar(o.n, R.length)}</div>`).join('')}</div>` : ''}</div></section>`;
 }
 function relTime(t) {
   const ms = typeof t === 'number' ? t : t && t.toMillis ? t.toMillis() : Date.parse(t); if (!ms) return '';
@@ -16527,7 +16744,42 @@ function estGradeDialog(m, x) {
     ov.querySelector('#egP').innerHTML = `<table class="tbl"><thead><tr><th>No.</th><th class="l">Estudiante</th><th>Resultado</th><th>Nota</th><th>Ahora</th></tr></thead><tbody>${plan.map(p => `<tr class="${p.set ? '' : 'est-skip'}"><td class="num">${p.s.num}</td><td class="l">${esc(p.s.name)}</td><td>${p.pct == null ? '<span class="muted">sin practicar</span>' : Math.round(p.pct) + '%' + (p.has ? '' : ' <small class="muted">(no practicó)</small>')}</td><td><b>${p.v == null ? '—' : fmtN(p.v)}</b> <small class="muted">/${fmtN(p.max)}</small></td><td>${isNum(p.prev) ? fmtN(p.prev) + (p.v != null && !p.set ? ' <small class="muted">se queda</small>' : '') : '<span class="muted">vacía</span>'}</td></tr>`).join('')}</tbody></table>`;
   }
 }
+function estClone(x) { const c = JSON.parse(JSON.stringify(x)); Object.assign(c, { id: uid(), pub: false, at: new Date().toISOString(), upd: Date.now() }); delete c.h; delete c.pat; delete c.autoAt; if (c.auto) c.auto = {}; return c; }
+function estCopyDialog(m, x) {
+  const others = db.modules.filter(mm => mm !== m);
+  openModal({
+    title: 'Copiar a otro curso', icon: '📋', sub: `«${x.t}» se copia como borrador. Allí la publicas cuando quieras.`,
+    body: `<div class="est-pick">${others.map(mm => `<label class="check"><input type="checkbox" value="${mm.id}"> ${esc(modShort(mm))}${mm.course ? ' · ' + esc(mm.course) : ''} <span class="muted small">${esc(modFull(mm))}</span></label>`).join('')}</div>`,
+    actions: [{ label: 'Cancelar' }, { label: 'Copiar', cls: 'btn-primary', onClick: ov => {
+      const ids = [...ov.querySelectorAll('.est-pick input:checked')].map(i => i.value); if (!ids.length) { toast('Elige al menos un curso.', 'error'); return false; }
+      ids.forEach(id => estList(findMod(id)).unshift(estClone(x))); persist(); toast(`Copiada a ${ids.length} curso${ids.length === 1 ? '' : 's'} como borrador.`, 'ok');
+    } }]
+  });
+}
+function estBankDialog(m) {
+  const all = db.modules.filter(mm => mm !== m).flatMap(mm => estList(mm).map(x => ({ mm, x })));
+  openModal({
+    title: 'Traer de otro curso', icon: '📂', wide: true, sub: 'Tu banco de prácticas: las de todos tus cursos. Se copian aquí como borrador.',
+    body: `<input type="search" class="est-bank-q" placeholder="Buscar por tema…" style="width:100%;margin-bottom:.6rem"><div class="est-pick est-bank">${all.map((o, i) => `<label class="check" data-q="${esc(norm(o.x.t + ' ' + o.x.d + ' ' + modShort(o.mm)))}"><input type="checkbox" value="${i}"> <span><b>${esc(o.x.t)}</b> <span class="muted small">· ${esc(modShort(o.mm))}${o.mm.course ? ' ' + esc(o.mm.course) : ''} · ${o.x.blocks.length} bloques · ${o.x.qs.length} preguntas</span></span></label>`).join('') || '<p class="muted">No hay prácticas en otros cursos.</p>'}</div>`,
+    onOpen: ov => { const q = ov.querySelector('.est-bank-q'); q.oninput = () => { const v = norm(q.value); ov.querySelectorAll('.est-bank label').forEach(l => { l.hidden = v && !l.dataset.q.includes(v); }); }; },
+    actions: [{ label: 'Cancelar' }, { label: 'Traer', cls: 'btn-primary', onClick: ov => {
+      const sel = [...ov.querySelectorAll('.est-bank input:checked')].map(i => all[+i.value]); if (!sel.length) { toast('Elige al menos una práctica.', 'error'); return false; }
+      sel.reverse().forEach(o => estList(m).unshift(estClone(o.x))); persist(); render(); toast(`${sel.length} práctica${sel.length === 1 ? '' : 's'} traída${sel.length === 1 ? '' : 's'} como borrador.`, 'ok');
+    } }]
+  });
+}
 Object.assign(ACTIONS, {
+  'est-qai': () => { const { m, x } = estCur(); if (x) estMoreQs(m, x); },
+  'est-img-del': el => { const { m, x } = estCur(); if (!x) return; x.blocks[+el.dataset.id].img = ''; estSave(m, x); render(); },
+  'est-copy': el => { const m = curMod(), x = estFind(m, el.dataset.id); if (x) estCopyDialog(m, x); },
+  'est-bank': () => estBankDialog(curMod()),
+  'est-hard-ia': el => {
+    const m = curMod(), x = estFind(m, el.dataset.id); if (!x) return;
+    const R = Object.values(estResOf(m, x.id)), qf = x.qs.map((q, i) => ({ q, n: R.filter(r => (r.qf || []).includes(i)).length })).filter(o => o.n).sort((a, b) => b.n - a.n).slice(0, 4);
+    const bf = x.blocks.map((b, i) => ({ b, n: R.filter(r => (r.bf || []).includes(i)).length })).filter(o => o.n).sort((a, b) => b.n - a.n).slice(0, 3);
+    const txt = `En la práctica de estudio «${x.t}» de ${modFull(m)}, a mis estudiantes les cuesta esto:\n` + qf.map(o => `- Pregunta: «${o.q.q}» (correcta: ${o.q.o[o.q.a]}); la fallaron ${o.n} de ${R.length}.`).join('\n') + (bf.length ? '\n' + bf.map(o => `- Bloque sin dominar: «${o.b.n}» (${o.n} de ${R.length}).`).join('\n') : '') + `\nDame 3 ideas concretas para volver a explicarlo en clase (una actividad corta, un ejemplo de la vida diaria y una pregunta para comprobar).`;
+    iaToggle(true); setTimeout(() => iaSend(txt), 250);
+  },
   'est-res': el => { state.est = { res: el.dataset.id }; render(); window.scrollTo(0, 0); estResLoad(curMod(), true); },
   'est-res-load': () => estResLoad(curMod()),
   'est-res-grade': el => { const m = curMod(), x = estFind(m, el.dataset.id); if (x) estGradeDialog(m, x); }
@@ -16597,9 +16849,23 @@ Object.assign(ACTIONS, {
     '.pk-prog{height:6px;border-radius:99px;background:var(--pk-s2);overflow:hidden;margin:6px 0 14px}.pk-prog i{display:block;height:100%;background:var(--pk-acc);border-radius:99px;transition:width .3s}',
     '.pk-score{text-align:center;padding:18px 8px}.pk-score b{display:block;font-size:44px;line-height:1;color:var(--pk-acc)}',
     '.pk-empty{color:var(--pk-mut);padding:14px;text-align:center}',
-    '@media(max-width:560px){.pk{font-size:15.5px}.pk-card{padding:12px}.pk-ln{font-size:16px}.pk-code{font-size:13px}.pk-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:3px;overflow:visible}.pk-tab{flex-direction:column;gap:3px;padding:7px 2px;font-size:11.5px;white-space:normal;line-height:1.15;text-align:center}}'
+    '.pk-fade{animation:pkIn .22s ease-out both}@keyframes pkIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}',
+    '.pk-meta{font-size:14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--pk-acc) 8%,var(--pk-s1));border:1px solid color-mix(in srgb,var(--pk-acc) 25%,var(--pk-line));margin-bottom:10px;line-height:1.5}.pk-okt{color:var(--pk-ok)}',
+    '.pk-due{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;padding:9px 14px;border-radius:12px;background:#fdf6e3;border:1px solid #ecd9a0;color:#6b4e00;margin-bottom:10px}.pk-due b{color:#5b4300}',
+    '.pk-lnk{font:inherit;border:0;background:none;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font-weight:600}',
+    '.pk-tab.x i{background:color-mix(in srgb,#b45309 18%,transparent);color:#b45309}.pk-tab.x.on i{background:#b45309;color:#fff}',
+    '.pk-b.sm{font-size:13.5px;padding:6px 11px}',
+    '.pk-img{margin:0 0 12px;text-align:center}.pk-img img{max-width:100%;max-height:360px;border-radius:12px;border:1px solid var(--pk-line)}',
+    '.pk-why.ok{border-left:3px solid var(--pk-ok)}.pk-why.bad{border-left:3px solid var(--pk-bad)}',
+    '.pk-clock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--pk-acc)}',
+    '.pk-qfill{margin:0 0 8px}.pk-qfill small{color:var(--pk-mut);font-size:13px}.pk-qline{font-size:16.5px;padding:10px 12px;border-radius:10px;background:var(--pk-s2);margin-top:4px;white-space:pre-wrap}.pk-qline.pk-code{white-space:pre;padding:10px 14px}.pk-gap{display:inline-block;min-width:60px;border-bottom:2px solid var(--pk-acc);color:transparent}',
+    '.pk-review{text-align:left;margin:14px 0 4px;display:flex;flex-direction:column;gap:6px}.pk-review>b{font-size:14px}.pk-rv{padding:8px 12px;border-radius:10px;background:var(--pk-s2);font-size:14.5px}.pk-rv small{display:block;color:var(--pk-mut);margin-top:2px}',
+    '.pk-errb{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--pk-line)}',
+    '@media (prefers-reduced-motion:reduce){.pk-fade{animation:none}}',
+    '@media(max-width:560px){.pk{font-size:15.5px}.pk-card{padding:12px}.pk-ln{font-size:16px}.pk-code{font-size:13px}.pk-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;overflow:visible}.pk-tab{flex-direction:column;gap:3px;padding:7px 2px;font-size:11.5px;white-space:normal;line-height:1.15;text-align:center}}'
   ].join('');
-  var MODES = [['est', 'Estudiar'], ['comp', 'Completar'], ['ord', 'Ordenar'], ['mem', 'De memoria'], ['preg', 'Preguntas']];
+  var MODES = [['est', 'Estudiar'], ['comp', 'Completar'], ['ord', 'Ordenar'], ['mem', 'De memoria'], ['preg', 'Preguntas'], ['err', 'Mis errores'], ['sim', 'Simulacro']];
+  var REV_DAYS = [1, 3, 7, 14, 30];   // repaso espaciado: días hasta el próximo repaso según el nivel
   var STOP = ' a al algo algun alguna alguno ante antes aqui asi aun cada como con contra cual cuales cuando de del desde donde dos el ella ellas ellos en entre era eran es esa ese eso esta este esto estos estas fue fueron ha hace hacia han hay la las le les lo los mas me mi muy nada ni no nos o otra otro para pero por porque que quien se ser si sin sobre son su sus tambien tanto te tiene tienen todo todos tu un una uno unos unas y ya cuyo cuya donde tal tan les sea sean puede pueden debe deben esto estas ';
   var KW = 'abstract as async await base bool boolean break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile while function let elif def import from pass lambda None True False and or not with yield raise except print select insert update delete into values create table where join inner left right on group by order having drop alter primary key foreign references distinct count sum avg max min union all exists between like limit set begin end procedure declare as is null integer varchar date algoritmo finalgoritmo proceso finproceso definir como entero real caracter cadena logico leer escribir si entonces sino finsi mientras hacer finmientras para hasta con paso finpara segun finsegun repetir que funcion finfuncion subproceso finsubproceso verdadero falso mod'.split(' ');
   var KWSET = {}; KW.forEach(function (k) { KWSET[k] = 1; });
@@ -16608,6 +16874,21 @@ Object.assign(ACTIONS, {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fold(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /** Mezcla con semilla: el mismo estudiante ve siempre el mismo orden (variantes por estudiante). */
+  function seeded(seed) { var h = 2166136261; String(seed).split('').forEach(function (c) { h = Math.imul(h ^ c.charCodeAt(0), 16777619); }); return function () { h += 0x6D2B79F5; var t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffleR(a, rnd) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function addDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  /** Fórmulas sencillas: x^2, x^{10}, H_2O, sqrt(x) → √x (sobre texto ya escapado). */
+  function formula(h) {
+    return String(h).replace(/sqrt\(([^()]*)\)/g, '√<span style="text-decoration:overline">$1</span>')
+      .replace(/\^\{([^}]{1,20})\}/g, '<sup>$1</sup>').replace(/([\wáéíóú)\]])\^(-?[\wáéíóú.]{1,6})/g, '$1<sup>$2</sup>')
+      .replace(/_\{([^}]{1,20})\}/g, '<sub>$1</sub>').replace(/([A-Za-z)\]])_(\d{1,3})/g, '$1<sub>$2</sub>')
+      .replace(/(\s)\*(\s)/g, '$1×$2').replace(/&lt;=/g, '≤').replace(/&gt;=/g, '≥').replace(/!=/g, '≠');
+  }
+  /** Repasos pendientes de una práctica guardada en este equipo (para la lista de Mi aula). */
+  function dueBlocks(best, nb) { var R = (best && best.rev) || {}, t = today(), out = []; for (var i = 0; i < (nb || 0); i++) { var r = R[i]; if (r && r.due && r.due <= t) out.push(i); } return out; }
+  function errCount(best) { var E = (best && best.err) || {}, n = (E.q || []).length; Object.keys(E.w || {}).forEach(function (k) { n += (E.w[k] || []).length; }); return n; }
   function injectCSS() { if (document.getElementById('pk-css')) return; var st = document.createElement('style'); st.id = 'pk-css'; st.textContent = CSS; document.head.appendChild(st); }
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
@@ -16668,22 +16949,61 @@ Object.assign(ACTIONS, {
     this.bi = 0; this.mode = 'est'; this.cover = false; this.level = 'f';
     this.key = 'pk:' + (this.set.id || this.set.t || 'x');
     this.best = lsGet(this.key) || { b: {}, q: null };
-    if (!this.set.blocks || !this.set.blocks.length) this.mode = 'preg';
+    this.best.rev = this.best.rev || {}; this.best.err = this.best.err || { q: [], w: {} }; this.best.err.q = this.best.err.q || []; this.best.err.w = this.best.err.w || {};
+    this.rnd = this.set.var && this.o.seed ? seeded(this.o.seed + ':' + (this.set.id || '')) : null;
+    var cf = this.set.cfg || {};
+    if (cf.level && /^[fmd]$/.test(cf.level)) this.level = cf.level;
+    this.mode = this.firstMode();
+    if (this.o.mode && MODES.some(function (m) { return m[0] === opts.mode; })) this.mode = this.o.mode;
     this.render();
   }
   var P = Player.prototype;
   P.save = function (mode, pct) {
     pct = Math.round(pct);
     if (mode === 'preg') { if (this.best.q == null || pct > this.best.q) this.best.q = pct; }
-    else { var b = this.best.b[this.bi] = this.best.b[this.bi] || {}; if (b[mode] == null || pct > b[mode]) b[mode] = pct; }
+    else if (mode === 'sim') { if (this.best.sim == null || pct > this.best.sim) this.best.sim = pct; }
+    else if (mode !== 'err') {
+      var b = this.best.b[this.bi] = this.best.b[this.bi] || {}; if (b[mode] == null || pct > b[mode]) b[mode] = pct;
+      // Repaso espaciado: dominar «De memoria» sube de nivel; un mal resultado lo trae de vuelta mañana
+      var r = this.best.rev[this.bi] || { lv: 0 };
+      if (mode === 'mem' && pct === 100) { r.lv = Math.min(REV_DAYS.length, (r.lv || 0) + 1); r.due = addDays(REV_DAYS[r.lv - 1]); }
+      else if (pct < 70) { r.lv = Math.max(0, (r.lv || 0) - 1); r.due = addDays(1); }
+      else if (!r.due) r.due = addDays(1);
+      this.best.rev[this.bi] = r;
+    }
     this.best.n = (this.best.n || 0) + 1; this.best.at = Date.now();
     lsSet(this.key, this.best);
     if (typeof this.o.onSave === 'function') { try { this.o.onSave(this.best, (this.set.blocks || []).length); } catch (e) { } }
     var bl = this.el.querySelector('[data-pk-best]'); if (bl) bl.innerHTML = this.bestLine();
     if (mode === 'mem') this.refreshSel();
+    this.drawDue();
+  };
+  P.persist = function () { lsSet(this.key, this.best); if (typeof this.o.onSave === 'function') { try { this.o.onSave(this.best, (this.set.blocks || []).length); } catch (e) { } } };
+  /** Errores: palabras de Completar y preguntas falladas (se quitan al acertarlas). */
+  P.markWord = function (bi, w, ok) {
+    var L = this.best.err.w[bi] = this.best.err.w[bi] || [], f = fold(w), k = -1;
+    L.forEach(function (x, i) { if (fold(x) === f) k = i; });
+    if (ok && k >= 0) L.splice(k, 1); else if (!ok && k < 0 && L.length < 40) L.push(w);
+    if (!L.length) delete this.best.err.w[bi];
+  };
+  P.markQ = function (qi, ok) { var L = this.best.err.q, k = L.indexOf(qi); if (ok && k >= 0) L.splice(k, 1); else if (!ok && k < 0) L.push(qi); };
+  P.drawDue = function () {
+    var box = this.el.querySelector('[data-pk-due]'); if (!box) return;
+    var D = dueBlocks(this.best, (this.set.blocks || []).length), self = this, ne = errCount(this.best);
+    if (!D.length && !ne) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="pk-due">' + (D.length ? '<span><b>Hoy te toca repasar:</b> ' + D.map(function (i) { return '<button type="button" class="pk-lnk" data-pk-go="' + i + '">' + (i + 1) + '. ' + esc(self.set.blocks[i].n || 'Bloque ' + (i + 1)) + '</button>'; }).join(', ') + '</span>' : '') + (ne ? '<span><button type="button" class="pk-lnk" data-pk-errs>Tienes ' + ne + ' error' + (ne === 1 ? '' : 'es') + ' por repasar</button></span>' : '') + '</div>';
+    Array.prototype.forEach.call(box.querySelectorAll('[data-pk-go]'), function (x) { x.onclick = function () { self.go(+x.getAttribute('data-pk-go'), 'mem'); }; });
+    var e = box.querySelector('[data-pk-errs]'); if (e) e.onclick = function () { self.go(self.bi, 'err'); };
+  };
+  P.go = function (bi, mode) {
+    this.bi = bi; this.mode = mode; var sel = this.el.querySelector('[data-pk-sel]'); if (sel) sel.value = bi;
+    var self = this; Array.prototype.forEach.call(this.el.querySelectorAll('[data-pk-mode]'), function (x) { x.classList.toggle('on', x.getAttribute('data-pk-mode') === self.mode); });
+    this.body(); try { this.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
   };
   P.bestLine = function () {
     if (this.mode === 'preg') return this.best.q == null ? 'Todavía no has hecho las preguntas.' : 'Tu mejor resultado en Preguntas: <b>' + this.best.q + ' %</b>';
+    if (this.mode === 'sim') return this.best.sim == null ? 'Todavía no has hecho un simulacro.' : 'Tu mejor simulacro: <b>' + this.best.sim + ' %</b>';
+    if (this.mode === 'err') return 'Aquí se juntan las palabras y preguntas que fallaste. Al acertarlas, salen de la lista.';
     var b = this.best.b[this.bi] || {}, parts = [['comp', 'Completar'], ['ord', 'Ordenar'], ['mem', 'De memoria']].map(function (x) { return x[1] + ' <b>' + (b[x[0]] == null ? '—' : b[x[0]] + ' %') + '</b>'; });
     return 'Tus mejores resultados en este bloque: ' + parts.join(' · ');
   };
@@ -16695,22 +17015,39 @@ Object.assign(ACTIONS, {
     var self = this, B = this.set.blocks || [], hasQ = (this.set.qs || []).length;
     var h = '<div class="pk">';
     if (B.length) h += '<div class="pk-top"><select class="pk-sel" data-pk-sel aria-label="Bloque">' + B.map(function (b, i) { return '<option value="' + i + '"' + (i === self.bi ? ' selected' : '') + '>' + ((self.best.b[i] || {}).mem === 100 ? '✓ ' : '') + (i + 1) + '. ' + esc(b.n || 'Bloque ' + (i + 1)) + '</option>'; }).join('') + '</select><div class="pk-best" data-pk-best>' + this.bestLine() + '</div></div>';
-    h += '<div class="pk-tabs" role="tablist">' + MODES.map(function (m, i) { var dis = m[0] === 'preg' ? !hasQ : !B.length; return dis ? '' : '<button type="button" class="pk-tab' + (self.mode === m[0] ? ' on' : '') + '" data-pk-mode="' + m[0] + '"><i>' + (i + 1) + '</i>' + m[1] + '</button>'; }).join('') + '</div>';
+    var meta = [];
+    if (this.set.due) meta.push('Fecha límite: <b>' + esc(fmtD(this.set.due)) + '</b>');
+    if (this.set.goal && (this.set.goal.dom || this.set.goal.q)) meta.push('Meta: ' + [this.set.goal.dom ? 'dominar los ' + B.length + ' bloques en «De memoria»' : '', this.set.goal.q ? (this.set.goal.q) + ' % o más en Preguntas' : ''].filter(Boolean).join(' y ') + ' · ' + (goalMet(this.set, this.best) ? '<b class="pk-okt">¡Lograda!</b>' : 'te falta poco'));
+    if (meta.length) h += '<div class="pk-meta">' + meta.join('<br>') + '</div>';
+    h += '<div data-pk-due></div>';
+    var on = (this.set.cfg && this.set.cfg.modes) || {};
+    h += '<div class="pk-tabs" role="tablist">' + MODES.map(function (m, i) { var dis = on[m[0]] === false || (m[0] === 'preg' ? !hasQ : m[0] === 'sim' ? !(hasQ || B.length) : m[0] === 'err' ? false : !B.length); return dis ? '' : '<button type="button" class="pk-tab' + (self.mode === m[0] ? ' on' : '') + (m[0] === 'err' || m[0] === 'sim' ? ' x' : '') + '" data-pk-mode="' + m[0] + '"><i>' + (i < 5 ? i + 1 : m[0] === 'err' ? '!' : '★') + '</i>' + m[1] + '</button>'; }).join('') + '</div>';
     h += '<div data-pk-body></div></div>';
     this.el.innerHTML = h;
     var sel = this.el.querySelector('[data-pk-sel]'); if (sel) sel.onchange = function () { self.bi = +sel.value; self.body(); };
     Array.prototype.forEach.call(this.el.querySelectorAll('[data-pk-mode]'), function (b) { b.onclick = function () { self.mode = b.getAttribute('data-pk-mode'); Array.prototype.forEach.call(self.el.querySelectorAll('[data-pk-mode]'), function (x) { x.classList.toggle('on', x === b); }); self.body(); }; });
-    this.body();
+    this.body(); this.drawDue();
   };
   P.block = function () { return (this.set.blocks || [])[this.bi]; };
+  /** Primer modo activo (el docente puede apagar modos en la práctica). */
+  P.firstMode = function () { var on = (this.set.cfg && this.set.cfg.modes) || {}, B = (this.set.blocks || []).length, Q = (this.set.qs || []).length; for (var i = 0; i < MODES.length; i++) { var k = MODES[i][0]; if (on[k] === false) continue; if ((k === 'preg' && !Q) || (/est|comp|ord|mem/.test(k) && !B)) continue; return k; } return 'est'; };
   P.body = function () {
     var box = this.el.querySelector('[data-pk-body]'); if (!box) return;
     var bl = this.el.querySelector('[data-pk-best]'); if (bl) bl.innerHTML = this.bestLine();
-    var sel = this.el.querySelector('[data-pk-sel]'); if (sel) sel.parentNode.style.display = this.mode === 'preg' ? 'none' : '';
-    ({ est: this.vEst, comp: this.vComp, ord: this.vOrd, mem: this.vMem, preg: this.vPreg }[this.mode] || this.vEst).call(this, box);
+    var sel = this.el.querySelector('[data-pk-sel]'); if (sel) sel.parentNode.style.display = /preg|sim|err/.test(this.mode) ? 'none' : '';
+    if (this._speak) { try { speechSynthesis.cancel(); } catch (e) { } this._speak = false; }
+    box.classList.remove('pk-fade'); void box.offsetWidth; box.classList.add('pk-fade');
+    ({ est: this.vEst, comp: this.vComp, ord: this.vOrd, mem: this.vMem, preg: this.vPreg, err: this.vErr, sim: this.vSim }[this.mode] || this.vEst).call(this, box);
   };
   P.head = function (b) { return '<div class="pk-h"><b>' + esc(b.n || 'Bloque ' + (this.bi + 1)) + '</b>' + (isCode(b) ? '<small>' + esc(b.lang || 'Código') + '</small>' : '') + '</div>' + (b.d ? '<p class="pk-desc">' + esc(b.d) + '</p>' : ''); };
-  function lineHTML(ps, code) { return ps.map(function (p) { return code && p.c ? '<span class="' + p.c + '">' + esc(p.t) + '</span>' : esc(p.t); }).join('') || ' '; }
+  function lineHTML(ps, code) { var h = ps.map(function (p) { return code && p.c ? '<span class="' + p.c + '">' + esc(p.t) + '</span>' : esc(p.t); }).join('') || ' '; return code ? h : formula(h); }
+  function fmtD(iso) { var M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], x = String(iso).split('-'); return x.length === 3 ? (+x[2]) + ' ' + M[+x[1] - 1] : iso; }
+  function goalMet(set, best) {
+    var g = set.goal || {}, B = set.blocks || [], ok = true;
+    if (g.dom) for (var i = 0; i < B.length; i++) if (!((best.b || {})[i] && best.b[i].mem === 100)) ok = false;
+    if (g.q && !(best.q >= g.q)) ok = false;
+    return ok && !!(g.dom || g.q);
+  }
 
   /* 1. Estudiar */
   P.vEst = function (box) {
@@ -16718,12 +17055,25 @@ Object.assign(ACTIONS, {
     var lines = rawLines(b).map(function (l) { return '<div class="pk-ln">' + lineHTML(pieces(l, codeArg(b)), code) + '</div>'; }).join('');
     var notes = (b.notes || []).filter(function (x) { return String(x).trim(); }).map(function (n) { return '<div class="pk-note">' + esc(n) + '</div>'; }).join('');
     if (b.ej) notes += '<div class="pk-note pk-ej"><b>En la vida diaria</b>' + esc(b.ej) + '</div>';
+    var canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
     box.innerHTML = '<div class="pk-card">' + this.head(b) +
-      '<div class="pk-bar" style="margin:0 0 10px"><label class="pk-chk"><input type="checkbox" data-pk-cover' + (this.cover ? ' checked' : '') + '> Tapar</label><span style="color:var(--pk-mut);font-size:14px">Con «Tapar», recita cada línea en voz alta y tócala para comprobar.</span></div>' +
+      (b.img ? '<figure class="pk-img"><img src="' + esc(b.img) + '" alt="' + esc(b.n || 'Imagen del bloque') + '" loading="lazy"></figure>' : '') +
+      '<div class="pk-bar" style="margin:0 0 10px"><label class="pk-chk"><input type="checkbox" data-pk-cover' + (this.cover ? ' checked' : '') + '> Tapar</label>' + (canSpeak ? '<button type="button" class="pk-b sm" data-pk-say>🔊 Escuchar</button>' : '') + '<span style="color:var(--pk-mut);font-size:14px">Con «Tapar», recita cada línea en voz alta y tócala para comprobar.</span></div>' +
       '<div class="pk-study"><div class="' + (this.cover ? 'pk-cover' : '') + '" data-pk-lines><div class="pk-lines' + (code ? ' pk-code' : '') + '">' + lines + '</div></div><div class="pk-notes">' + (notes || '<div class="pk-note" style="opacity:.7">Lee el bloque con calma y luego pasa a «Completar».</div>') + '</div></div></div>';
     var cb = box.querySelector('[data-pk-cover]'), wrap = box.querySelector('[data-pk-lines]');
     cb.onchange = function () { self.cover = cb.checked; wrap.classList.toggle('pk-cover', cb.checked); Array.prototype.forEach.call(wrap.querySelectorAll('.pk-ln'), function (x) { x.classList.remove('open'); }); };
     wrap.onclick = function (e) { var ln = e.target.closest('.pk-ln'); if (ln && self.cover) ln.classList.toggle('open'); };
+    var say = box.querySelector('[data-pk-say]');
+    if (say) say.onclick = function () {
+      try {
+        if (self._speak) { speechSynthesis.cancel(); self._speak = false; say.textContent = '🔊 Escuchar'; return; }
+        var txt = [b.n, b.d].concat(rawLines(b).map(plain)).concat(b.notes || []).concat(b.ej ? ['Ejemplo: ' + b.ej] : []).filter(Boolean).join('. ').replace(/[{}<>;=]/g, ' ');
+        var u = new SpeechSynthesisUtterance(txt), V = speechSynthesis.getVoices().filter(function (v) { return /^es/i.test(v.lang); });
+        u.lang = 'es-DO'; if (V.length) u.voice = V.filter(function (v) { return /DO|US|MX|419/.test(v.lang); })[0] || V[0]; u.rate = .95;
+        u.onend = u.onerror = function () { self._speak = false; say.textContent = '🔊 Escuchar'; };
+        speechSynthesis.cancel(); speechSynthesis.speak(u); self._speak = true; say.textContent = '⏹ Detener';
+      } catch (e) { }
+    };
   };
 
   /* 2. Completar */
@@ -16731,7 +17081,10 @@ Object.assign(ACTIONS, {
     var b = this.block(), code = isCode(b), self = this, C = candidates(b);
     if (!C.list.length) { box.innerHTML = '<div class="pk-card">' + this.head(b) + '<p class="pk-empty">Este bloque no tiene palabras para completar.</p></div>'; return; }
     var frac = { f: .25, m: .5, d: 1 }[this.level], n = Math.max(1, Math.round(C.list.length * frac));
-    var pick = {}; shuffle(C.list).slice(0, n).forEach(function (x) { pick[x[0] + ':' + x[1]] = 1; });
+    var cf = this.set.cfg || {}; if (cf.blanks > 0 && this.level !== 'd') n = Math.min(C.list.length, Math.max(1, Math.round(cf.blanks * C.lines.length * ({ f: .5, m: 1 }[this.level] || 1))));
+    var pick = {}, force = this._force && this._force.bi === this.bi ? this._force.w.map(fold) : null;
+    if (force) { C.list.forEach(function (x) { if (force.indexOf(fold(C.lines[x[0]][x[1]].t)) >= 0) pick[x[0] + ':' + x[1]] = 1; }); this._force = null; }
+    if (!Object.keys(pick).length) shuffle(C.list).slice(0, n).forEach(function (x) { pick[x[0] + ':' + x[1]] = 1; });
     var k = 0;
     var lines = C.lines.map(function (ps, li) {
       return '<div class="pk-ln">' + ps.map(function (p, pi) {
@@ -16750,7 +17103,7 @@ Object.assign(ACTIONS, {
       inp.oninput = function () { inp.classList.remove('ok', 'bad'); };
     });
     box.querySelector('[data-pk-chk]').onclick = function () {
-      var good = 0; Array.prototype.forEach.call(ins, function (inp) { var r = same(inp.getAttribute('data-pk-ans'), inp.value); inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); if (r) good++; });
+      var good = 0; Array.prototype.forEach.call(ins, function (inp) { var r = same(inp.getAttribute('data-pk-ans'), inp.value); inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); if (r) good++; self.markWord(self.bi, inp.getAttribute('data-pk-ans'), r); });
       var pct = good / ins.length * 100; self.save('comp', pct);
       box.querySelector('[data-pk-res]').innerHTML = '<div class="pk-res ' + (pct === 100 ? 'ok' : pct >= 70 ? '' : 'bad') + '">' + good + ' de ' + ins.length + ' correctas · ' + Math.round(pct) + ' %' + (pct === 100 ? (self.level !== 'd' ? ' · ¡Muy bien! Prueba el nivel siguiente.' : ' · ¡Excelente!') : '') + '</div>';
     };
@@ -16848,39 +17201,116 @@ Object.assign(ACTIONS, {
         else rows.push('<div class="pk-cl miss"><small>Faltó</small>' + (code ? '<code>' + esc(e.raw.trim()) + '</code>' : esc(e.raw.trim())) + '</div>');
       });
       var pct2 = E.length ? good / E.length * 100 : 0; self.save('mem', pct2);
-      out.innerHTML = '<div class="pk-res ' + (pct2 === 100 ? 'ok' : pct2 >= 70 ? '' : 'bad') + '">' + good + ' de ' + E.length + ' líneas iguales · ' + Math.round(pct2) + ' %' + (pct2 === 100 ? ' · ¡Lo dominas! Pasa al siguiente bloque.' : '') + '</div><div class="pk-cmp">' + rows.join('') + '</div>';
+      out.innerHTML = '<div class="pk-res ' + (pct2 === 100 ? 'ok' : pct2 >= 70 ? '' : 'bad') + '">' + good + ' de ' + E.length + ' líneas iguales · ' + Math.round(pct2) + ' %' + (pct2 === 100 ? ' · ¡Lo dominas!' : '') + '</div>' + (pct2 === 100 && self.bi < self.set.blocks.length - 1 ? '<div class="pk-bar"><button type="button" class="pk-b pri" data-pk-next-b>Siguiente bloque →</button></div>' : '') + '<div class="pk-cmp">' + rows.join('') + '</div>';
+      var nb = out.querySelector('[data-pk-next-b]'); if (nb) nb.onclick = function () { self.go(self.bi + 1, 'est'); };
     };
   };
 
-  /* 5. Preguntas */
-  P.vPreg = function (box) {
-    var Q = (this.set.qs || []).filter(function (q) { return q && q.q && q.o && q.o.length >= 2; }), self = this;
-    if (!Q.length) { box.innerHTML = '<div class="pk-card"><p class="pk-empty">Esta práctica no tiene preguntas.</p></div>'; return; }
-    var i = 0, good = 0;
+  /* 5. Preguntas · motor común (también lo usan «Mis errores» y «Simulacro») */
+  /** items: [{ q, o, a, why, h, qi?, fill? }] · opts: { title, onDone(good, total, wrong[]), onAnswer(item, ok), timer (s), back } */
+  P.quiz = function (box, items, opts) {
+    var self = this, i = 0, good = 0, wrong = [], L = 'ABCDEF', t0 = Date.now(), tick = null;
+    opts = opts || {};
+    function left() { return opts.timer ? Math.max(0, opts.timer - Math.round((Date.now() - t0) / 1000)) : 0; }
+    function clock() { var s = left(), el = box.querySelector('[data-pk-clock]'); if (el) el.textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); if (opts.timer && s <= 0) { clearInterval(tick); i = items.length; draw(); } }
     function draw() {
-      if (i >= Q.length) {
-        var pct = good / Q.length * 100; self.save('preg', pct);
-        box.innerHTML = '<div class="pk-card pk-score"><b>' + good + ' / ' + Q.length + '</b><p>' + Math.round(pct) + ' % · ' + (pct === 100 ? '¡Perfecto! Entiendes muy bien el tema.' : pct >= 70 ? '¡Bien! Repasa las que fallaste.' : 'Vuelve a estudiar los bloques y repite las preguntas.') + '</p><div class="pk-bar" style="justify-content:center"><button type="button" class="pk-b pri" data-pk-re>Repetir</button></div></div>';
-        box.querySelector('[data-pk-re]').onclick = function () { i = 0; good = 0; draw(); };
+      if (i >= items.length) {
+        clearInterval(tick);
+        var pct = items.length ? good / items.length * 100 : 0;
+        box.innerHTML = '<div class="pk-card pk-score"><b>' + good + ' / ' + items.length + '</b><p>' + Math.round(pct) + ' % · ' + (pct === 100 ? '¡Perfecto! Entiendes muy bien el tema.' : pct >= 70 ? '¡Bien! Repasa las que fallaste.' : 'Vuelve a estudiar los bloques y repite.') + '</p>' +
+          (wrong.length ? '<div class="pk-review"><b>Para repasar</b>' + wrong.map(function (w) { return '<div class="pk-rv"><span>' + esc(w.it.q) + '</span><small>Correcta: ' + esc(w.it.o[w.it.a]) + (w.it.why ? ' — ' + esc(w.it.why) : '') + '</small></div>'; }).join('') + '</div>' : '') +
+          '<div class="pk-bar" style="justify-content:center"><button type="button" class="pk-b pri" data-pk-re>' + (opts.again || 'Repetir') + '</button></div></div>';
+        if (opts.onDone) opts.onDone(good, items.length, wrong);
+        box.querySelector('[data-pk-re]').onclick = function () { if (opts.restart) opts.restart(); else { i = 0; good = 0; wrong = []; t0 = Date.now(); start(); } };
         return;
       }
-      var q = Q[i], L = 'ABCD';
-      box.innerHTML = '<div class="pk-card"><div class="pk-qn">Pregunta ' + (i + 1) + ' de ' + Q.length + ' · ' + good + ' correctas</div><div class="pk-prog"><i style="width:' + (i / Q.length * 100) + '%"></i></div><div class="pk-q">' + esc(q.q) + '</div>' +
-        q.o.map(function (o, k) { return '<button type="button" class="pk-op" data-pk-op="' + k + '"><b>' + (L[k] || k + 1) + '</b><span>' + esc(o) + '</span></button>'; }).join('') + '<div data-pk-why></div></div>';
+      var it = items[i], order = it.o.map(function (_, k) { return k; });
+      if (self.rnd || opts.mix) order = shuffleR(order, self.rnd || Math.random);
+      box.innerHTML = '<div class="pk-card pk-q-card"><div class="pk-qn">' + esc(opts.title || 'Pregunta') + ' ' + (i + 1) + ' de ' + items.length + ' · ' + good + ' correctas' + (opts.timer ? ' · <span class="pk-clock" data-pk-clock></span>' : '') + '</div><div class="pk-prog"><i style="width:' + (i / items.length * 100) + '%"></i></div>' +
+        (it.fill ? '<div class="pk-qfill">' + it.fill + '</div>' : '') + '<div class="pk-q">' + formula(esc(it.q)) + '</div>' +
+        order.map(function (k, pos) { return '<button type="button" class="pk-op" data-pk-op="' + k + '"><b>' + (L[pos] || pos + 1) + '</b><span>' + formula(esc(it.o[k])) + '</span></button>'; }).join('') +
+        (it.h ? '<div class="pk-bar" style="margin-top:4px"><button type="button" class="pk-b sm" data-pk-qh>💡 Pista</button></div>' : '') + '<div data-pk-why></div></div>';
+      clock();
+      var hb = box.querySelector('[data-pk-qh]'); if (hb) hb.onclick = function () { box.querySelector('[data-pk-why]').innerHTML = '<div class="pk-hint">' + esc(it.h) + '</div>'; hb.disabled = true; };
       Array.prototype.forEach.call(box.querySelectorAll('[data-pk-op]'), function (bt) {
         bt.onclick = function () {
-          var k = +bt.getAttribute('data-pk-op'), right = k === +q.a;
-          if (right) good++;
-          Array.prototype.forEach.call(box.querySelectorAll('[data-pk-op]'), function (x) { x.disabled = true; var kk = +x.getAttribute('data-pk-op'); if (kk === +q.a) x.classList.add('ok'); else if (kk === k) x.classList.add('bad'); });
-          box.querySelector('[data-pk-why]').innerHTML = '<div class="pk-why"><b style="color:var(' + (right ? '--pk-ok' : '--pk-bad') + ')">' + (right ? '¡Correcto!' : 'No es esa. La correcta es la ' + (L[+q.a] || '') + '.') + '</b>' + esc(q.why || '') + '</div><div class="pk-bar"><button type="button" class="pk-b pri" data-pk-next>' + (i + 1 < Q.length ? 'Siguiente' : 'Ver resultado') + '</button></div>';
+          var k = +bt.getAttribute('data-pk-op'), right = k === +it.a;
+          if (right) good++; else wrong.push({ it: it, k: k });
+          if (opts.onAnswer) opts.onAnswer(it, right);
+          Array.prototype.forEach.call(box.querySelectorAll('[data-pk-op]'), function (x) { x.disabled = true; var kk = +x.getAttribute('data-pk-op'); if (kk === +it.a) x.classList.add('ok'); else if (kk === k) x.classList.add('bad'); });
+          var pos = order.indexOf(+it.a);
+          box.querySelector('[data-pk-why]').innerHTML = '<div class="pk-why ' + (right ? 'ok' : 'bad') + '"><b style="color:var(' + (right ? '--pk-ok' : '--pk-bad') + ')">' + (right ? '¡Correcto!' : 'No es esa. La correcta es la ' + (L[pos] || '') + '.') + '</b>' + esc(it.why || '') + '</div><div class="pk-bar"><button type="button" class="pk-b pri" data-pk-next>' + (i + 1 < items.length ? 'Siguiente' : 'Ver resultado') + '</button></div>';
           var nx = box.querySelector('[data-pk-next]'); nx.focus(); nx.onclick = function () { i++; draw(); };
         };
       });
     }
-    draw();
+    function start() { clearInterval(tick); if (opts.timer) tick = setInterval(clock, 1000); draw(); }
+    box._pkKeys = function (e) { if (!box.isConnected) return; var n = +e.key; if (n >= 1 && n <= 6) { var b = box.querySelectorAll('[data-pk-op]')[n - 1]; if (b && !b.disabled) b.click(); } else if (e.key === 'Enter') { var nx = box.querySelector('[data-pk-next]'); if (nx && document.activeElement !== nx) nx.click(); } };
+    if (!this._keys) { this._keys = true; document.addEventListener('keydown', function (e) { var bx = self.el.querySelector('[data-pk-body]'); if (bx && bx._pkKeys && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) bx._pkKeys(e); }); }
+    start();
+  };
+  P.qItems = function (idx) {
+    var self = this, Q = this.set.qs || [];
+    var L = (idx || Q.map(function (_, k) { return k; })).filter(function (k) { var q = Q[k]; return q && q.q && q.o && q.o.length >= 2; }).map(function (k) { var q = Q[k]; return { q: q.q, o: q.o, a: q.a, why: q.why, h: q.h, qi: k }; });
+    return this.rnd ? shuffleR(L, this.rnd) : L;
+  };
+  P.vPreg = function (box) {
+    var self = this, items = this.qItems();
+    if (!items.length) { box.innerHTML = '<div class="pk-card"><p class="pk-empty">Esta práctica no tiene preguntas.</p></div>'; return; }
+    this.quiz(box, items, { onAnswer: function (it, ok) { self.markQ(it.qi, ok); }, onDone: function (g, n) { self.save('preg', g / n * 100); } });
+  };
+
+  /* 6. Mis errores: solo lo que fallaste */
+  P.vErr = function (box) {
+    var self = this, E = this.best.err, W = E.w || {}, bks = Object.keys(W).filter(function (k) { return (W[k] || []).length && self.set.blocks[k]; });
+    var qs = (E.q || []).filter(function (k) { return (self.set.qs || [])[k]; });
+    if (!bks.length && !qs.length) { box.innerHTML = '<div class="pk-card pk-score"><b>🎉</b><p>No tienes errores pendientes. Cuando falles una palabra en «Completar» o una pregunta, aparecerá aquí para repasarla.</p></div>'; return; }
+    box.innerHTML = '<div class="pk-card"><div class="pk-h"><b>Mis errores</b></div><p class="pk-desc">Repasa solo lo que fallaste. Cuando lo aciertes, sale de la lista.</p>' +
+      (qs.length ? '<div class="pk-bar" style="margin:0 0 12px"><button type="button" class="pk-b pri" data-pk-eq>Repasar ' + qs.length + ' pregunta' + (qs.length === 1 ? '' : 's') + '</button></div>' : '') +
+      bks.map(function (k) { return '<div class="pk-errb"><div><b>' + (+k + 1) + '. ' + esc(self.set.blocks[k].n || 'Bloque') + '</b><div class="pk-kw">' + W[k].map(function (w) { return '<span class="miss">' + esc(w) + '</span>'; }).join('') + '</div></div><button type="button" class="pk-b" data-pk-ew="' + k + '">Completar estas palabras</button></div>'; }).join('') + '</div>';
+    var eq = box.querySelector('[data-pk-eq]');
+    if (eq) eq.onclick = function () { self.quiz(box, self.qItems(qs), { title: 'Error', again: 'Volver a Mis errores', restart: function () { self.vErr(box); }, onAnswer: function (it, ok) { self.markQ(it.qi, ok); }, onDone: function () { self.persist(); self.drawDue(); } }); };
+    Array.prototype.forEach.call(box.querySelectorAll('[data-pk-ew]'), function (b) { b.onclick = function () { var k = +b.getAttribute('data-pk-ew'); self._force = { bi: k, w: W[k].slice() }; self.go(k, 'comp'); }; });
+  };
+
+  /* 7. Simulacro: preguntas y espacios para completar de todos los bloques, mezclados y con tiempo */
+  P.vSim = function (box) {
+    var self = this, cf = this.set.cfg || {}, simN = cf.simN > 0 ? cf.simN : 10;
+    box.innerHTML = '<div class="pk-card"><div class="pk-h"><b>Simulacro de examen</b></div><p class="pk-desc">Mezcla preguntas y espacios para completar de toda la práctica, en otro orden cada vez. Ideal antes de una prueba.</p>' +
+      '<div class="pk-bar" style="margin:0 0 6px"><span style="font-weight:600">Cantidad:</span><div class="pk-seg" data-pk-sn>' + [simN, 20, 30].filter(function (v, k, A) { return A.indexOf(v) === k; }).map(function (n, k) { return '<button type="button" data-v="' + n + '" class="' + (k === 0 ? 'on' : '') + '">' + n + '</button>'; }).join('') + '</div></div>' +
+      '<div class="pk-bar" style="margin:6px 0 0"><label class="pk-chk"><input type="checkbox" data-pk-st checked> Con tiempo (1 minuto por pregunta)</label></div>' +
+      '<div class="pk-bar"><button type="button" class="pk-b pri" data-pk-sgo>Empezar</button></div></div>';
+    var n = simN;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-pk-sn] button'), function (b) { b.onclick = function () { n = +b.getAttribute('data-v'); Array.prototype.forEach.call(box.querySelectorAll('[data-pk-sn] button'), function (x) { x.classList.toggle('on', x === b); }); }; });
+    box.querySelector('[data-pk-sgo]').onclick = function () {
+      var items = shuffle(self.qItems().map(function (x) { return x; }).concat(self.fillItems())).slice(0, n);
+      if (!items.length) { box.querySelector('.pk-desc').textContent = 'No hay suficiente contenido para un simulacro.'; return; }
+      self.quiz(box, items, { title: 'Simulacro', mix: true, timer: box.querySelector('[data-pk-st]').checked ? items.length * 60 : 0, again: 'Otro simulacro', restart: function () { self.vSim(box); }, onAnswer: function (it, ok) { if (it.qi != null) self.markQ(it.qi, ok); else if (it.bi != null) self.markWord(it.bi, it.o[it.a], ok); }, onDone: function (g, t) { self.save('sim', g / t * 100); } });
+    };
+  };
+  /** Convierte las palabras clave de los bloques en preguntas de «¿qué palabra falta?» con 4 opciones. */
+  P.fillItems = function () {
+    var self = this, out = [], all = [];
+    (this.set.blocks || []).forEach(function (b, bi) { var C = candidates(b); C.list.forEach(function (x) { all.push({ bi: bi, t: C.lines[x[0]][x[1]].t, li: x[0], pi: x[1], C: C, code: isCode(b) }); }); });
+    var byWord = {}; all.forEach(function (x) { byWord[fold(x.t)] = x.t; });
+    var pool = Object.keys(byWord).map(function (k) { return byWord[k]; });
+    shuffle(all).slice(0, 40).forEach(function (x) {
+      var others = shuffle(pool.filter(function (w) { return fold(w) !== fold(x.t) && (x.code ? true : w.length >= 3); })).slice(0, 3);
+      if (others.length < 2) return;
+      var line = x.C.lines[x.li].map(function (p, pi) { return pi === x.pi ? '<span class="pk-gap">_____</span>' : esc(p.t); }).join('');
+      var o = shuffle([x.t].concat(others));
+      out.push({ q: '¿Qué palabra falta?', fill: '<small>' + esc(self.set.blocks[x.bi].n || '') + '</small><div class="' + (x.code ? 'pk-code pk-qline' : 'pk-qline') + '">' + line + '</div>', o: o, a: o.indexOf(x.t), why: '', bi: x.bi });
+    });
+    return out;
   };
 
   /* ---------- Normalizar (lo que pega el docente o la IA) ---------- */
+  /** Ajustes de la práctica: modos activos, palabras por línea en Completar, nivel inicial y tamaño del simulacro. */
+  function normCfg(c) {
+    c = c && typeof c === 'object' ? c : {}; var M = {}, src = c.modes || {};
+    ['est', 'comp', 'ord', 'mem', 'preg', 'err', 'sim'].forEach(function (k) { if (src[k] === false) M[k] = false; });
+    return { modes: M, blanks: Math.max(0, Math.min(4, parseInt(c.blanks, 10) || 0)), level: /^[fmd]$/.test(c.level || '') ? c.level : '', simN: Math.max(0, Math.min(50, parseInt(c.simN, 10) || 0)) };
+  }
   function normSet(s) {
     s = s && typeof s === 'object' ? s : {};
     var S = function (v, n) { return String(v == null ? '' : v).slice(0, n || 2000); };
@@ -16890,16 +17320,18 @@ Object.assign(ACTIONS, {
       var k = String(b.k || b.tipo || b.type || 'concept').toLowerCase();
       k = /c[oó]d/.test(k) ? 'code' : /exact|ley|f[oó]rm|literal/.test(k) ? 'exact' : kinds[k] ? k : 'concept';
       var notes = b.notes || b.notas || []; if (typeof notes === 'string') notes = notes.split('\n');
-      return { n: S(b.n || b.nombre || b.name, 120), d: S(b.d || b.descripcion || b.desc, 300), k: k, lang: S(b.lang || b.lenguaje, 30), c: S(b.c || b.contenido || b.content, 12000), notes: notes.map(function (x) { return S(x, 400); }).filter(function (x) { return x.trim(); }).slice(0, 8), ej: S(b.ej || b.ejemplo || b.example, 600) };
+      return { n: S(b.n || b.nombre || b.name, 120), d: S(b.d || b.descripcion || b.desc, 300), k: k, lang: S(b.lang || b.lenguaje, 30), c: S(b.c || b.contenido || b.content, 12000), notes: notes.map(function (x) { return S(x, 400); }).filter(function (x) { return x.trim(); }).slice(0, 8), ej: S(b.ej || b.ejemplo || b.example, 600), img: /^(https:\/\/|data:image\/(png|jpe?g|webp|gif);base64,)/.test(String(b.img || b.imagen || '')) ? String(b.img || b.imagen).slice(0, 400000) : '' };
     }).filter(function (b) { return b.c.trim(); });
     var qs = (Array.isArray(s.qs) ? s.qs : Array.isArray(s.preguntas) ? s.preguntas : []).slice(0, 30).map(function (q) {
       q = q || {};
       var o = (q.o || q.opciones || q.options || []).slice(0, 6).map(function (x) { return S(x, 400); });
       var a = q.a != null ? q.a : q.correcta != null ? q.correcta : q.answer;
       if (typeof a === 'string' && !/^\d+$/.test(a)) { var li = 'ABCDEF'.indexOf(a.trim().toUpperCase()); a = li >= 0 ? li : o.indexOf(a); } else a = +a;
-      return { q: S(q.q || q.pregunta || q.question, 600), o: o, a: a >= 0 && a < o.length ? a : 0, why: S(q.why || q.explicacion || q.explanation, 800) };
+      return { q: S(q.q || q.pregunta || q.question, 600), o: o, a: a >= 0 && a < o.length ? a : 0, why: S(q.why || q.explicacion || q.explanation, 800), h: S(q.h || q.pista || q.hint, 300) };
     }).filter(function (q) { return q.q.trim() && q.o.length >= 2; });
-    return { id: S(s.id, 40), t: S(s.t || s.titulo || s.title, 160), d: S(s.d || s.descripcion, 600), blocks: blocks, qs: qs };
+    var g = s.goal || s.meta || {};
+    return { id: S(s.id, 40), t: S(s.t || s.titulo || s.title, 160), d: S(s.d || s.descripcion, 600), blocks: blocks, qs: qs,
+      due: /^\d{4}-\d{2}-\d{2}$/.test(s.due || '') ? s.due : '', goal: { dom: !!g.dom, q: Math.max(0, Math.min(100, parseInt(g.q, 10) || 0)) }, var: !!s.var, cfg: normCfg(s.cfg) };
   }
   /** Saca el primer objeto JSON de un texto (lo que responde una IA, aunque traiga explicaciones o ```json). */
   function parseJSON(text) {
@@ -16908,7 +17340,7 @@ Object.assign(ACTIONS, {
     return JSON.parse(t.slice(a, b + 1));
   }
 
-  G.PracticaKit = { mount: function (el, set, opts) { return new Player(el, normSet(set), opts); }, norm: normSet, parse: parseJSON, pieces: pieces, candidates: candidates };
+  G.PracticaKit = { mount: function (el, set, opts) { return new Player(el, normSet(set), opts); }, norm: normSet, parse: parseJSON, pieces: pieces, candidates: candidates, normCfg: normCfg, modes: MODES, due: dueBlocks, errs: errCount, goalMet: goalMet, today: today };
 })(typeof window !== 'undefined' ? window : this);
 
 /* =========================================================
@@ -17654,13 +18086,13 @@ Responde SOLO con JSON válido, sin texto antes ni después:
 }
 
 /* ---------- Crear práctica directo con Claude (desde «Crear práctica con IA») ---------- */
-async function iaMakePractice(ov, m, promptTxt) {
+async function iaMakePractice(ov, m, promptTxt, files) {
   const btn = ov.querySelector('#eaClaude'), resp = ov.querySelector('#eaResp'), st = ov.querySelector('#eaStat');
-  btn.disabled = true; st.textContent = 'Creando la práctica…';
+  btn.disabled = true; st.textContent = 'Creando la práctica…'; st.className = 'small muted';
   try {
     const txt = await iaCall({
-      system: 'Preparas materiales de estudio para estudiantes dominicanos. Respondes solo con el JSON pedido.',
-      messages: [{ role: 'user', content: promptTxt }], max: 16000,
+      system: 'Eres un docente experto que prepara materiales de estudio para estudiantes dominicanos. Respondes solo con el JSON pedido, sin texto extra.',
+      messages: [{ role: 'user', content: files && files.length ? iaParts(files, promptTxt) : promptTxt }], max: 20000,
       onText: t => { st.textContent = `Escribiendo… ${Math.round(t.length / 100) / 10} mil caracteres`; }
     });
     resp.value = txt; st.textContent = 'Listo. Creando la práctica…';
