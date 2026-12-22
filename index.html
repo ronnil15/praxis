@@ -2906,6 +2906,204 @@ tr.today .hor-day { background: var(--mark); color: var(--ink); }
 .aula-hero::before, .aula-hero::after { display: none !important; }
 .aula-hero .btn-primary { background: #f6d55c; color: #14263d; border-color: #f6d55c; }
 .aula-hero .btn-primary:hover { background: #ecc945; }
+/* =========================================================
+   v49 · Resultados de prácticas
+   ========================================================= */
+.est-rc { display: inline-grid; place-items: center; min-width: 1.4em; height: 1.4em; padding: 0 .3em; border-radius: 5px; background: var(--mark); color: var(--ink); font-size: .72rem; font-weight: 700; }
+.est-res-head { display: flex; align-items: flex-start; gap: .8rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.est-res-t { flex: 1; min-width: 200px; }
+.est-res-t h2 { font-size: 1.25rem; margin: 0; }
+.est-res-t p { margin: .15rem 0 0; }
+.est-res-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.est-res-kpis > div { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .7rem .9rem; }
+.est-res-kpis b { display: block; font-size: 1.4rem; line-height: 1.1; }
+.est-res-kpis b small { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.est-res-kpis span { font-size: .78rem; color: var(--muted); font-weight: 600; }
+.est-res-tw { overflow-x: auto; margin-bottom: .6rem; }
+.est-res-tbl td, .est-res-tbl th { text-align: center; }
+.est-res-tbl .l { text-align: left; }
+.est-res-tbl .ok-t, .est-res-tbl .bad-t, .est-res-tbl .risk-t { display: inline; }
+.risk-t { color: var(--risk); }
+.est-dom { display: block; font-size: .7rem; color: var(--muted); }
+.est-none td { background: var(--surface-2); }
+.est-prev { margin-top: .8rem; max-height: 320px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.est-prev .tbl td, .est-prev .tbl th { text-align: center; }
+.est-prev .tbl .l { text-align: left; }
+.est-skip td { color: var(--muted); }
+/* =========================================================
+   v49 · Responsividad: celular, tablet, laptop y PC
+   ========================================================= */
+/* Guardado estable: ancho fijo, nada se corre al guardar */
+.save-state { min-width: 7.4em; justify-content: center; transition: background-color .3s, color .3s; }
+.save-pending::before { animation: svPulse 1s ease-in-out infinite; }
+@keyframes svPulse { 50% { opacity: .3; } }
+.cloud-state { min-width: 8.6em; text-align: center; transition: background-color .3s, color .3s; }
+@media (max-width: 860px) { .save-state, .cloud-state { min-width: 0; } }
+/* Tarjetas de cifras: sin huecos sueltos */
+@media (min-width: 700px) { .stats:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  .stats > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .stat { padding: .65rem .8rem; }
+  .stat b { font-size: 1.35rem; }
+}
+/* Registro en pantallas táctiles o angostas */
+@media (max-width: 760px), (hover: none) { .reg-tip { display: none; } }
+@media (max-width: 640px) {
+  .main { padding: .9rem .7rem 5rem; }
+  .card-pad { padding: 1rem; }
+  .toolbar { gap: .45rem; padding: .7rem; }
+  .toolbar .btn-sm { padding: .4rem .6rem; font-size: .8rem; }
+  .grid .sticky-num { min-width: 30px; width: 30px; }
+  .grid .sticky-name { left: 30px; min-width: 112px; max-width: 126px; font-size: .82rem; }
+  .grid input.cell { width: 38px; }
+  .chips { gap: .35rem; }
+  .chip { padding: .32rem .62rem; font-size: .78rem; }
+  .section-head { flex-wrap: wrap; gap: .5rem; }
+  .section-head h2 { font-size: 1.08rem; }
+  .hero h1 { font-size: 1.35rem; }
+  .modal { border-radius: 14px 14px 0 0; max-height: calc(100dvh - .5rem); }
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal-overlay .modal { transform: translateY(24px); }
+  .modal-overlay.open .modal { transform: none; }
+  .modal-foot { flex-wrap: wrap; }
+  .modal-foot .btn { flex: 1 1 auto; }
+  .form-grid { grid-template-columns: 1fr !important; }
+  .tabs { scroll-snap-type: x proximity; }
+  .tab { scroll-snap-align: center; padding: .6rem .7rem; }
+  .home-mods .section-head { align-items: flex-start; }
+}
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .main { padding: 1.1rem 1rem 3rem; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .mod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Pantallas grandes: aprovechar el ancho sin estirar el texto */
+@media (min-width: 1600px) { .main { max-width: 1440px; } }
+/* Botones con área táctil cómoda */
+@media (hover: none) { .btn { min-height: 40px; } .btn-sm { min-height: 34px; } .nav-btn { min-height: 40px; } }
+/* =========================================================
+   v49 · Alertas tempranas
+   ========================================================= */
+.lnk { border: 0; background: none; padding: 0; font: inherit; color: var(--primary); cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--primary) 35%, transparent); text-underline-offset: 2px; }
+.al2 { margin-top: 1rem; padding: 1rem 1.1rem; }
+.al2-ok { display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; }
+.al2-ok > div { flex: 1; min-width: 0; }
+.al2-ok b { font-size: .95rem; }
+.al2-ok p { margin: .1rem 0 0; font-size: .82rem; color: var(--muted); }
+.al2-okic { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--ok-bg); color: var(--ok); flex: none; }
+.al2-okic svg { width: 18px; height: 18px; }
+.al2-head { display: flex; justify-content: space-between; align-items: flex-end; gap: .8rem; flex-wrap: wrap; margin-bottom: .7rem; }
+.al2-head h3 { font-size: 1.05rem; margin: 0; }
+.al2-head p { margin: .15rem 0 0; font-size: .8rem; color: var(--muted); }
+.al2-fs { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface-3); border-radius: 9px; overflow-x: auto; max-width: 100%; }
+.al2-f { border: 0; background: transparent; font: inherit; font-size: .8rem; font-weight: 600; color: var(--ink-2); padding: .3rem .6rem; border-radius: 7px; cursor: pointer; white-space: nowrap; display: inline-flex; gap: .35rem; align-items: center; transition: background .15s, color .15s, box-shadow .15s; }
+.al2-f i { font-style: normal; font-size: .72rem; min-width: 1.3em; padding: 0 .3em; border-radius: 5px; background: var(--surface); color: var(--muted); }
+.al2-f.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(20, 32, 51, .12); }
+.al2-f.on i { background: var(--mark); color: var(--ink); }
+.al2-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.al2-row { display: grid; grid-template-columns: 36px minmax(140px, 220px) 1fr auto; align-items: center; gap: .7rem; padding: .55rem .3rem; border-top: 1px solid var(--border); animation: aIn .2s ease-out both; }
+.al2-row:first-child { border-top: 0; }
+.al2-av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: .74rem; font-weight: 700; background: var(--risk-bg); color: var(--risk); }
+.al2-hi .al2-av { background: var(--bad-bg); color: var(--bad); }
+.al2-who { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.al2-who b { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al2-who span { font-size: .74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al2-tags { display: flex; gap: .3rem; flex-wrap: wrap; }
+.al2-tag { border: 1px solid var(--border); background: var(--surface); font: inherit; font-size: .76rem; font-weight: 600; padding: .18rem .5rem .18rem .45rem; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; color: var(--ink-2); transition: border-color .15s, background .15s; }
+.al2-tag::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: currentColor; }
+.al2-tag:hover { background: var(--surface-2); border-color: var(--border-2); }
+.al2-abs::before { background: var(--bad); }
+.al2-mis::before { background: var(--risk); }
+.al2-drop::before { background: #6b4fbb; }
+.al2-go { color: var(--primary); }
+.al2-more { display: block; width: 100%; margin-top: .4rem; border: 0; border-top: 1px solid var(--border); background: none; padding: .55rem 0 .1rem; font: inherit; font-size: .82rem; font-weight: 600; color: var(--primary); cursor: pointer; }
+@media (max-width: 640px) {
+  .al2 { padding: .85rem .8rem; }
+  .al2-row { grid-template-columns: 34px 1fr auto; row-gap: .35rem; }
+  .al2-tags { grid-column: 2 / -1; grid-row: 2; }
+  .al2-fs { width: 100%; }
+  .al2-f { flex: 1; justify-content: center; padding: .35rem .3rem; }
+}
+/* =========================================================
+   v49 · Asistente: adjuntos, pegar imágenes, panel ancho
+   ========================================================= */
+.ia-panel { width: min(460px, 100vw); transition: transform .32s cubic-bezier(.2, .8, .2, 1), width .28s cubic-bezier(.2, .8, .2, 1), visibility 0s .32s; }
+.ia-panel.open { transition: transform .32s cubic-bezier(.2, .8, .2, 1), width .28s cubic-bezier(.2, .8, .2, 1); }
+.ia-panel.wide { width: min(760px, 100vw); }
+@media (min-width: 1200px) { body.ia-on .main { padding-right: calc(460px + 1.2rem); } body.ia-on .footer { padding-right: 460px; } body.ia-on.ia-wide .main { padding-right: calc(760px + 1.2rem); } body.ia-on.ia-wide .footer { padding-right: 760px; } }
+.ia-ic svg { width: 18px; height: 18px; }
+.ia-ctx { padding: .45rem 1rem; }
+.ia-ctx label { gap: .45rem; font-weight: 600; }
+/* Saludo y atajos */
+.ia-hello { padding: .3rem 0; }
+.ia-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .4rem; }
+.ia-chip { display: flex; align-items: center; gap: .55rem; padding: .6rem .7rem; animation: iaIn .28s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0ms); }
+.ia-chip svg { width: 17px; height: 17px; flex: none; color: var(--primary); }
+.ia-chip:hover { transform: translateY(-1px); }
+.ia-chip:active { transform: scale(.98); }
+/* Mensajes */
+.ia-log { gap: 1rem; padding: 1rem 1rem 1.2rem; }
+.ia-a .ia-b { padding: 0 .1rem; }
+.ia-caret { display: inline-block; width: 7px; height: 1.05em; margin-left: 2px; vertical-align: -2px; background: var(--primary); border-radius: 1px; animation: iaBlink 1s steps(2) infinite; }
+@keyframes iaBlink { 50% { opacity: 0; } }
+.ia-tools { gap: .15rem; margin-top: .35rem; opacity: .85; }
+.ia-t { display: inline-flex; align-items: center; gap: .3rem; }
+.ia-t svg { width: 14px; height: 14px; }
+.ia-mfiles { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: flex-end; margin-bottom: .3rem; max-width: 92%; }
+.ia-mfiles img { width: 92px; height: 92px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+/* Caja para escribir */
+.ia-form { padding: .6rem .7rem .7rem; border-top: 0; background: linear-gradient(to top, var(--surface) 70%, transparent); }
+.ia-box { width: 100%; border: 1px solid var(--border-2); border-radius: 14px; background: var(--surface); transition: border-color .15s, box-shadow .2s; display: flex; flex-direction: column; }
+.ia-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent); }
+.ia-box textarea { border: 0 !important; box-shadow: none !important; background: transparent; padding: .7rem .8rem .3rem; min-height: 44px; max-height: 200px; resize: none; font: inherit; font-size: .92rem; line-height: 1.45; outline: none; }
+.ia-bar { display: flex; align-items: center; gap: .4rem; padding: .3rem .4rem .4rem .45rem; }
+.ia-clip { display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .55rem; border-radius: 8px; font-size: .8rem; font-weight: 600; color: var(--ink-2); cursor: pointer; transition: background .15s; position: relative; }
+.ia-clip:hover { background: var(--surface-3); }
+.ia-clip svg { width: 17px; height: 17px; }
+.ia-clip input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 0; }
+.ia-hint { flex: 1; font-size: .72rem; color: var(--muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ia-send { width: 36px; height: 36px; min-height: 0; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--muted); cursor: pointer; flex: none; transition: background .2s, color .2s, transform .15s; }
+.ia-send svg { width: 18px; height: 18px; }
+.ia-send.ready { background: var(--nav); color: #fff; }
+.ia-send.ready:hover { transform: translateY(-1px); }
+.ia-send:active { transform: scale(.92); }
+.ia-send:disabled { opacity: .5; cursor: default; }
+.ia-send.stop { background: var(--nav); }
+.ia-send.stop i { width: 11px; height: 11px; border-radius: 2px; background: #fff; }
+/* Adjuntos */
+.ia-atts { display: flex; gap: .4rem; flex-wrap: wrap; padding: .55rem .55rem 0; }
+.ia-att { display: inline-flex; align-items: center; gap: .4rem; max-width: 210px; padding: .25rem .3rem .25rem .25rem; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); font-size: .76rem; animation: iaIn .2s ease-out both; }
+.ia-att img { width: 34px; height: 34px; object-fit: cover; border-radius: 6px; flex: none; }
+.ia-att.sm { max-width: 190px; background: var(--surface); }
+.ia-an { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ink-2); }
+.ia-ft { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; font-size: .62rem; font-weight: 800; color: #fff; background: #5f6b7c; flex: none; }
+.ia-att.sm .ia-ft { width: 26px; height: 26px; font-size: .55rem; }
+.ia-ft-pdf { background: #b4232a; } .ia-ft-doc { background: #1d4e89; } .ia-ft-xls { background: #1f7a4d; } .ia-ft-ppt { background: #b5531c; }
+.ia-ax { width: 22px; height: 22px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; font-size: .75rem; flex: none; display: grid; place-items: center; }
+.ia-ax:hover { background: var(--surface-3); color: var(--ink); }
+.ia-att.loading { opacity: .75; }
+.ia-spin { width: 34px; height: 34px; display: grid; place-items: center; flex: none; }
+.ia-spin::after { content: ''; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border-2); border-top-color: var(--primary); animation: iaRot .7s linear infinite; }
+@keyframes iaRot { to { transform: rotate(360deg); } }
+/* Soltar archivos */
+.ia-dropzone { position: absolute; inset: 0; z-index: 5; display: none; place-items: center; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(2px); pointer-events: none; }
+.ia-dropzone > div { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: 2rem 2.4rem; border: 2px dashed var(--primary); border-radius: 16px; color: var(--ink); text-align: center; }
+.ia-dropzone svg { width: 30px; height: 30px; color: var(--primary); }
+.ia-dropzone span { font-size: .8rem; color: var(--muted); }
+.ia-panel.ia-drop .ia-dropzone { display: grid; animation: iaIn .15s ease-out; }
+@media (max-width: 640px) {
+  .ia-panel, .ia-panel.wide { width: 100vw; }
+  .ia-hide-sm, .ia-hint { display: none; }
+  .ia-bar { justify-content: space-between; }
+  .ia-form { padding-bottom: calc(.7rem + env(safe-area-inset-bottom)); }
+  .ia-chips { grid-template-columns: 1fr; }
+}
+:root[data-motion-off] .ia-chip, :root[data-motion-off] .ia-att, :root[data-motion-off] .ia-caret { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ia-chip, .ia-att, .ia-caret { animation: none; } }
+.ia-mfiles { align-items: center; }
+@media (max-width: 640px) { #toasts { bottom: auto; top: calc(.6rem + env(safe-area-inset-top)); } #toasts .toast { transform: translateY(-10px); } #toasts .toast.show { transform: none; } }
 
 </style>
 <style id="pageStyle">@page { size: landscape; margin: 0; }</style>
@@ -3212,11 +3410,19 @@ function migrateV1(old) {
 
 /* ---------- Guardado ---------- */
 let saveTimer = null, dirty = false;
+// El aviso de guardado no parpadea: «Guardando…» solo aparece si tarda, y el ancho es fijo para que la barra no se mueva.
+let _saveShown = 'ok', _saveT = null;
 function setSave(state) {
-  const el = $('#saveState'); if (!el) return;
-  const map = { ok: ['save-ok', 'Guardado'], pending: ['save-pending', 'Guardando…'], err: ['save-err', 'Sin guardar'] };
+  clearTimeout(_saveT);
+  if (state === 'pending') { _saveT = setTimeout(() => _applySave('pending'), 900); return; }
+  _applySave(state);
+}
+function _applySave(state) {
+  const el = $('#saveState'); if (!el || _saveShown === state) return;
+  _saveShown = state;
+  const map = { ok: ['save-ok', 'Guardado', 'Tus cambios están guardados en este equipo'], pending: ['save-pending', 'Guardando…', 'Guardando tus cambios'], err: ['save-err', 'Sin guardar', 'No se pudo guardar: descarga un respaldo'] };
   el.className = 'save-state ' + map[state][0];
-  el.textContent = map[state][1];
+  el.textContent = map[state][1]; el.title = map[state][2];
 }
 function saveNow() {
   clearTimeout(saveTimer);
@@ -4000,6 +4206,7 @@ const GLYPH_P = {
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z"/>',
   sound: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   flag: '<path d="M5 21V4.5M5 4.5h11l-2 4 2 4H5"/>',
+  paperclip: '<path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.3-8.3a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/>',
   chat: '<path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17H10l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/>',
   door: '<path d="M6 20.5V4.5h9v16M15 6.5h3v14M3.5 20.5h17"/><path d="M12 12.5v.1"/>',
   key: '<circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2.5 2.5M14 8l2 2"/>',
@@ -4373,7 +4580,7 @@ function renderRegistro(m) {
       <button class="btn btn-sm btn-secondary" data-act="fill" data-scope="ra" data-mode="zero" title="Pone 0 en todas las casillas vacías de este RA">Vacías → 0</button>
       <button class="btn btn-sm btn-danger" data-act="fill" data-scope="ra" data-mode="clear" title="Borra todas las notas de este RA">Vaciar RA</button>
     </div>
-    <div class="alert alert-info" style="margin:.6rem .8rem;padding:.5rem .8rem;font-size:.8rem">
+    <div class="alert alert-info reg-tip" style="margin:.6rem .8rem;padding:.5rem .8rem;font-size:.8rem">
       <div><strong>Atajos:</strong> Enter baja al siguiente estudiante · flechas para moverse · pega una columna o tabla copiada de Excel/Notion y se reparte sola · clic en el encabezado de una actividad para llenarla completa.</div>
     </div>
     <div class="grid-wrap"><table class="grid" data-grid="grid">
@@ -6837,31 +7044,48 @@ function computeAlerts(m) {
   out.total = out.absent.length + out.missing.length + out.drop.length;
   return out;
 }
-function renderHomeAlerts() {
-  const mods = db.modules.filter(m => m.students.length);
-  if (!mods.length) return '';
-  const all = mods.map(m => ({ m, a: computeAlerts(m) })).filter(x => x.a.total);
-  const S = db.settings;
-  const modLabel = m => esc(modShort(m)) + (m.course ? ' ' + esc(m.course) : '');
-  const item = (m, s, detail, tab) => `<li class="al-item" data-act="alert-open" data-mod="${m.id}" data-sid="${s.id}" data-tab="${tab}"><b>${esc(s.name)}</b><span>${modLabel(m)} · ${detail}</span></li>`;
-  const col = (title, icon, list, empty) => `<div class="al-col"><h4>${icon} ${title} <span class="badge ${list.length ? 'bad' : 'ok'}">${list.length}</span></h4>${list.length ? `<ul>${list.slice(0, 6).join('')}</ul>${list.length > 6 ? `<p class="small muted">y ${list.length - 6} más…</p>` : ''}` : `<p class="small muted">${empty}</p>`}</div>`;
-  const absent = [], missing = [], drop = [];
-  all.forEach(({ m, a }) => {
-    a.absent.forEach(x => absent.push(item(m, x.s, `${x.n} ausencias seguidas (última: ${fmtDate(x.last)})`, 'asistencia')));
-    a.missing.forEach(x => missing.push(item(m, x.s, `no entregó: ${x.acts.map(y => esc(y.label)).join(' y ')}`, 'estudiante')));
-    a.drop.forEach(x => drop.push(item(m, x.s, `de ${x.before}% a ${x.recent}% en las últimas 3 actividades`, 'estudiante')));
+/** Alertas agrupadas por estudiante (un estudiante puede tener varias a la vez). */
+function alertPeople() {
+  const mods = db.modules.filter(m => m.students.length), people = [];
+  mods.forEach(m => {
+    const a = computeAlerts(m), by = {};
+    const get = s => by[s.id] || (by[s.id] = { m, s, tags: [], score: 0 });
+    a.absent.forEach(x => { const p = get(x.s); p.tags.push({ k: 'abs', t: `${x.n} faltas seguidas`, d: `Última: ${fmtDate(x.last)}`, tab: 'asistencia' }); p.score += 2 + x.n; });
+    a.missing.forEach(x => { const p = get(x.s); p.tags.push({ k: 'mis', t: 'No entregó las 2 últimas', d: x.acts.map(y => y.label).join(' y '), tab: 'estudiante' }); p.score += 4; });
+    a.drop.forEach(x => { const p = get(x.s); p.tags.push({ k: 'drop', t: `Bajó ${x.diff} puntos`, d: `De ${x.before}% a ${x.recent}% en las últimas 3`, tab: 'estudiante' }); p.score += 2 + x.diff / 10; });
+    Object.values(by).forEach(p => people.push(p));
   });
-  const total = absent.length + missing.length + drop.length;
-  return `<section class="card card-pad al-card">
-    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem">
-      <h3 style="font-size:1rem">⚠️ Alertas tempranas ${total ? `<span class="badge bad">${total}</span>` : '<span class="badge ok">Todo en orden</span>'}</h3>
-      <span class="muted small">Faltas seguidas desde ${S.consecAlert || 3} · bajada desde ${S.dropAlert || 15} puntos · cámbialo en Ajustes</span>
+  return people.sort((a, b) => (b.tags.length - a.tags.length) || (b.score - a.score));
+}
+function renderHomeAlerts() {
+  if (!db.modules.some(m => m.students.length)) return '';
+  const S = db.settings, all = alertPeople(), f = state.alF || 'all';
+  const cnt = k => all.filter(p => p.tags.some(t => t.k === k)).length;
+  const rule = `Faltas seguidas desde ${S.consecAlert || 3} · bajada desde ${S.dropAlert || 15} puntos`;
+  if (!all.length) return `<section class="card al2 al2-ok">
+      <span class="al2-okic">${glyphSvg('check')}</span>
+      <div><b>Alertas tempranas: todo en orden</b><p>Nadie acumula faltas seguidas, dejó de entregar las dos últimas actividades ni bajó su rendimiento.</p></div>
+      <button class="btn btn-ghost btn-sm" data-act="settings" title="${rule}">Ajustar</button></section>`;
+  const list = f === 'all' ? all : all.filter(p => p.tags.some(t => t.k === f));
+  const max = state.alAll ? list.length : 5;
+  const ini = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const row = p => {
+    const sev = p.tags.length >= 2 ? 'hi' : 'md';
+    return `<li class="al2-row al2-${sev}">
+      <span class="al2-av">${esc(ini(p.s.name))}</span>
+      <div class="al2-who"><b>${esc(p.s.name)}</b><span>${esc(modShort(p.m))}${p.m.course ? ' · ' + esc(p.m.course) : ''}</span></div>
+      <div class="al2-tags">${p.tags.map(t => `<button type="button" class="al2-tag al2-${t.k}" data-act="alert-open" data-mod="${p.m.id}" data-sid="${p.s.id}" data-tab="${t.tab}" title="${esc(t.d)}">${esc(t.t)}</button>`).join('')}</div>
+      <button class="btn btn-ghost btn-sm al2-go" data-act="alert-open" data-mod="${p.m.id}" data-sid="${p.s.id}" data-tab="estudiante" aria-label="Ver a ${esc(p.s.name)}">Ver</button>
+    </li>`;
+  };
+  const fb = (k, l, n) => `<button type="button" class="al2-f${f === k ? ' on' : ''}" data-act="al-filter" data-f="${k}">${l}<i>${n}</i></button>`;
+  return `<section class="card al2">
+    <div class="al2-head">
+      <div><h3>Alertas tempranas</h3><p>${all.length} estudiante${all.length === 1 ? '' : 's'} necesita${all.length === 1 ? '' : 'n'} atención · <button type="button" class="lnk" data-act="settings" title="Cámbialo en Ajustes">${rule}</button></p></div>
+      <div class="al2-fs" role="tablist">${fb('all', 'Todas', all.length)}${fb('abs', 'Faltas', cnt('abs'))}${fb('mis', 'Entregas', cnt('mis'))}${fb('drop', 'Rendimiento', cnt('drop'))}</div>
     </div>
-    <div class="ag-cols">
-      ${col('Faltas seguidas', '🚫', absent, 'Nadie acumula faltas seguidas.')}
-      ${col('No entregó las 2 últimas', '📭', missing, 'Todos entregaron al menos una de las dos últimas actividades.')}
-      ${col('Bajó su rendimiento', '📉', drop, 'Nadie bajó de forma notable.')}
-    </div>
+    ${list.length ? `<ul class="al2-list">${list.slice(0, max).map(row).join('')}</ul>` : `<p class="muted small" style="margin:.6rem 0 0">Nadie en este grupo.</p>`}
+    ${list.length > 5 ? `<button type="button" class="al2-more" data-act="al-more">${state.alAll ? 'Ver menos' : (list.length - 5 === 1 ? 'Ver 1 más' : `Ver los ${list.length - 5} restantes`)}</button>` : ''}
   </section>`;
 }
 
@@ -9744,9 +9968,16 @@ function cloudDev() { try { let d = localStorage.getItem('praxisDevice'); if (!d
 
 /** Texto de los datos generales (sin módulos). */
 function cloudMeta() { return JSON.stringify({ v: db.version, settings: db.settings, agenda: db.agenda, cal: db.cal, order: db.modules.map(m => m.id) }); }
+let _cloudT = null, _cloudShown = '';
 function cloudSetStatus(s) {
   Cloud.status = s;
-  const el = document.getElementById('cloudState'); if (!el) return;
+  clearTimeout(_cloudT);
+  if (s === 'up' && _cloudShown) { _cloudT = setTimeout(() => _cloudApply('up'), 1200); return; }
+  _cloudApply(s);
+}
+function _cloudApply(s) {
+  const el = document.getElementById('cloudState'); if (!el || _cloudShown === s) return;
+  _cloudShown = s;
   const map = { sync: ['cloud-ok', '☁ En la nube', 'Todo está guardado en tu cuenta'], up: ['cloud-up', '☁ Subiendo…', 'Subiendo cambios a tu cuenta'], off: ['cloud-off', '☁ Sin conexión', 'Sin internet: tus cambios se guardan en este equipo y se suben solos al volver la conexión'], err: ['cloud-err', '☁ Error', 'No se pudo subir a la nube. Tus datos siguen en este equipo.'] };
   const [c, t, tt] = map[s] || map.sync;
   el.className = 'cloud-state ' + c; el.innerHTML = glyph(esc(t)); el.title = tt; el.hidden = false;
@@ -12018,7 +12249,7 @@ function portalAuthErr(e) {
 
 /* ---------- Lo que ve cada estudiante ---------- */
 /** Versión de esta app: Mi aula se actualiza sola si un estudiante la tiene abierta con una versión anterior. */
-const PRAXIS_BUILD = +'48' || 0;
+const PRAXIS_BUILD = +'49' || 0;
 function portalMeta(m) {
   const P = m.portal;
   return { owner: Cloud.user.uid, mod: modShort(m), modName: modFull(m), course: m.course || '', teacher: (db.settings && db.settings.teacher) || '', v: 1, drv: typeof driveId === 'function' ? driveId() : '', rem: P.rem !== false, tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
@@ -15925,6 +16156,8 @@ function renderEstudio(m) {
   const L = estList(m), st = state.est || (state.est = {});
   const x = st.id && estFind(m, st.id);
   if (x) return renderEstEditor(m, x);
+  const rx = st.res && estFind(m, st.res);
+  if (rx) return renderEstRes(m, rx);
   const portalOn = !!(m.portal && m.portal.on);
   const cards = L.map(x => `<article class="card est-card">
       <div class="est-top"><span class="est-ic">${AI.spark}</span><div class="est-tt"><b>${esc(x.t || 'Sin título')}</b><span class="muted small">${x.blocks.length} bloque${x.blocks.length === 1 ? '' : 's'} · ${x.qs.length} pregunta${x.qs.length === 1 ? '' : 's'}${x.d ? ' · ' + esc(x.d) : ''}</span></div>
@@ -15932,13 +16165,14 @@ function renderEstudio(m) {
       <div class="row-wrap est-acts">
         <button class="btn btn-sm btn-primary" data-act="est-edit" data-id="${x.id}">${ICON.edit} Editar</button>
         <button class="btn btn-sm btn-secondary" data-act="est-try" data-id="${x.id}" title="Pruébala como la verá el estudiante">▶ Probar</button>
+        ${x.pub || estResCount(m, x.id) ? `<button class="btn btn-sm btn-secondary" data-act="est-res" data-id="${x.id}" title="Ver cómo les fue a tus estudiantes y pasar la nota al registro">📊 Resultados${estResCount(m, x.id) ? ` <span class="est-rc">${estResCount(m, x.id)}</span>` : ''}</button>` : ''}
         <button class="btn btn-sm ${x.pub ? 'btn-ghost' : 'btn-ok'}" data-act="est-pub" data-id="${x.id}" title="${portalOn ? '' : 'Activa Mi aula en la pestaña Portal para publicar'}">${x.pub ? 'Quitar de Mi aula' : 'Publicar en Mi aula'}</button>
         <button class="btn btn-sm btn-ghost" data-act="est-dup" data-id="${x.id}" title="Duplicar">${ICON.copy}</button>
         <button class="btn btn-sm btn-ghost" data-act="est-export" data-id="${x.id}" title="Descargar (.json) para usarla en otro curso">${ICON.download}</button>
         <button class="btn btn-sm btn-ghost" style="color:var(--bad)" data-act="est-del" data-id="${x.id}" title="Eliminar">${ICON.trash}</button>
       </div></article>`).join('');
   return `<section class="card card-pad est-hero">
-      <div><h2>Prácticas de estudio</h2><p class="muted">Tus estudiantes practican cualquier tema en 5 modos: <b>Estudiar</b> (con «Tapar» para recitar), <b>Completar</b> (fácil, medio y difícil), <b>Ordenar</b>, <b>De memoria</b> y <b>Preguntas</b> de comprensión. Sirve para teoría, leyes, fórmulas y código. Sus mejores resultados quedan guardados en su teléfono.</p>
+      <div><h2>Prácticas de estudio</h2><p class="muted">Tus estudiantes practican cualquier tema en 5 modos: <b>Estudiar</b> (con «Tapar» para recitar), <b>Completar</b> (fácil, medio y difícil), <b>Ordenar</b>, <b>De memoria</b> y <b>Preguntas</b> de comprensión. Sirve para teoría, leyes, fórmulas y código. Sus mejores resultados te llegan aquí, en «Resultados», y los puedes pasar al registro.</p>
       ${portalOn ? '' : `<p class="small" style="color:var(--risk);font-weight:600">Para que la vean en Mi aula, activa Mi aula en la pestaña Portal. Mientras, puedes crearlas y probarlas aquí.</p>`}</div>
       <div class="row-wrap"><button class="btn btn-primary" data-act="est-new">${ICON.plus} Nueva práctica</button><button class="btn btn-secondary" data-act="est-ai">${AI.spark} Crear con IA</button><button class="btn btn-ghost" data-act="est-import">${ICON.upload} Importar</button></div>
     </section>
@@ -16142,6 +16376,128 @@ Object.assign(ACTIONS, {
   }
 });
 
+
+/* =========================================================
+   Resultados de los estudiantes (llegan desde Mi aula a portal/{pid}/pr/{uid})
+   ========================================================= */
+const EST_RES = {};   // pid -> { at, by: { uid: { r: {...}, at } }, err }
+function estResData(m) { return (m.portal && m.portal.pid && EST_RES[m.portal.pid]) || null; }
+function estUidMap(m) { const o = {}; Object.entries((m.portal && m.portal.accts) || {}).forEach(([sid, a]) => { if (a && a.uid) o[a.uid] = sid; }); return o; }
+/** Resultado de cada estudiante en una práctica: { sid: resumen } */
+function estResOf(m, id) {
+  const d = estResData(m), out = {}; if (!d) return out;
+  const map = estUidMap(m);
+  Object.entries(d.by).forEach(([uidv, doc]) => { const sid = map[uidv], r = doc && doc.r && doc.r[id]; if (sid && r) out[sid] = r; });
+  return out;
+}
+function estResCount(m, id) { return Object.keys(estResOf(m, id)).length; }
+async function estResLoad(m, quiet) {
+  if (!estCanPublish(m)) { if (!quiet) toast('Activa Mi aula (pestaña Portal) e inicia sesión para ver los resultados.', 'error', 5000); return; }
+  const pid = m.portal.pid;
+  try {
+    const sn = await withTimeout(Cloud.fs.collection('portal').doc(pid).collection('pr').get(), 20000);
+    const by = {}; sn.forEach(d => { by[d.id] = d.data(); });
+    EST_RES[pid] = { at: Date.now(), by };
+  } catch (e) {
+    EST_RES[pid] = Object.assign(EST_RES[pid] || { by: {} }, { at: Date.now(), err: /permission/i.test(String(e && (e.code || e.message))) ? 'rules' : 'net' });
+    if (!quiet) toast(EST_RES[pid].err === 'rules' ? 'Faltan las reglas de Firebase para los resultados. Mira el aviso en esta pantalla.' : 'No se pudieron cargar los resultados. Revisa tu internet.', 'error', 6000);
+  }
+  if (state.view === 'module' && curMod() === m && state.tab === 'estudio') render();
+}
+const EST_RES_MODES = [['comp', 'Completar'], ['ord', 'Ordenar'], ['mem', 'De memoria'], ['q', 'Preguntas']];
+function estPct(v) { return v == null ? '<span class="muted">—</span>' : `<b class="${v >= 70 ? 'ok-t' : v >= 60 ? 'risk-t' : 'bad-t'}">${v}%</b>`; }
+function renderEstRes(m, x) {
+  const d = estResData(m);
+  if (!d && estCanPublish(m)) setTimeout(() => estResLoad(m, true), 0);
+  const R = estResOf(m, x.id), stus = allStudents(m).filter(s => !s.out);
+  const done = stus.filter(s => R[s.id]);
+  const nb = x.blocks.length;
+  const avg = k => { const v = done.map(s => R[s.id][k]).filter(v => v != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+  const rows = stus.map(s => {
+    const r = R[s.id];
+    if (!r) return `<tr class="est-none"><td class="num">${s.num}</td><td class="l">${esc(s.name)}</td><td colspan="${EST_RES_MODES.length + 2}" class="muted small l">Sin practicar todavía</td></tr>`;
+    return `<tr><td class="num">${s.num}</td><td class="l">${esc(s.name)}</td>
+      ${EST_RES_MODES.map(([k]) => `<td>${k === 'mem' && nb ? `${estPct(r[k])}<small class="est-dom">${r.dom || 0}/${nb} dominados</small>` : estPct(r[k])}</td>`).join('')}
+      <td class="num">${r.n || '—'}</td><td class="small">${r.at ? esc(relTime(r.at)) : '—'}</td></tr>`;
+  }).join('');
+  const rulesMsg = d && d.err === 'rules' ? `<div class="alert alert-warn"><div><strong>Falta un paso en Firebase.</strong> Para que los resultados lleguen, publica las reglas nuevas de «Prácticas» (archivo <code>rules/firestore-practicas.txt</code>) en la consola de Firebase › Firestore › Reglas, dentro del bloque del portal. Mientras tanto, los estudiantes siguen practicando y sus resultados quedan guardados en su equipo; se enviarán solos cuando publiques las reglas.</div></div>` : '';
+  return `<div class="est-res">
+    <div class="est-res-head">
+      <button class="btn btn-ghost btn-sm" data-act="est-back">${ICON.back} Prácticas</button>
+      <div class="est-res-t"><h2>${esc(x.t)}</h2><p class="muted small">${nb} bloque${nb === 1 ? '' : 's'} · ${x.qs.length} pregunta${x.qs.length === 1 ? '' : 's'} · ${x.pub ? 'publicada en Mi aula' : 'no está publicada'}${d && d.at ? ` · actualizado ${esc(relTime(d.at))}` : ''}</p></div>
+      <div class="row-wrap"><button class="btn btn-secondary btn-sm" data-act="est-res-load" data-id="${x.id}">Actualizar</button>
+      <button class="btn btn-primary btn-sm" data-act="est-res-grade" data-id="${x.id}" ${done.length ? '' : 'disabled title="Todavía nadie ha practicado"'}>Pasar al registro</button></div>
+    </div>
+    ${rulesMsg}
+    <div class="est-res-kpis">
+      <div><b>${done.length}<small>/${stus.length}</small></b><span>practicaron</span></div>
+      ${EST_RES_MODES.map(([k, l]) => `<div><b>${avg(k) == null ? '—' : avg(k) + '%'}</b><span>${l} (promedio)</span></div>`).join('')}
+    </div>
+    ${!d ? `<div class="card card-pad muted">${estCanPublish(m) ? 'Cargando resultados…' : 'Activa Mi aula en la pestaña Portal (con tu sesión iniciada) para recibir los resultados.'}</div>` : `
+    <div class="card est-res-tw"><table class="tbl est-res-tbl"><thead><tr><th>No.</th><th class="l">Estudiante</th>${EST_RES_MODES.map(([, l]) => `<th>${l}</th>`).join('')}<th>Intentos</th><th>Última vez</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="small muted">Se muestra el mejor resultado de cada modo. En Completar, Ordenar y De memoria es el promedio de todos los bloques (los que no ha hecho cuentan 0).</p>`}
+  </div>`;
+}
+function relTime(t) {
+  const ms = typeof t === 'number' ? t : t && t.toMillis ? t.toMillis() : Date.parse(t); if (!ms) return '';
+  const d = (Date.now() - ms) / 1000;
+  if (d < 90) return 'hace un momento'; if (d < 3600) return `hace ${Math.round(d / 60)} min`; if (d < 86400) return `hace ${Math.round(d / 3600)} h`;
+  if (d < 7 * 86400) return `hace ${Math.round(d / 86400)} día${Math.round(d / 86400) === 1 ? '' : 's'}`;
+  return new Date(ms).toLocaleDateString('es-DO', { day: 'numeric', month: 'short' });
+}
+function estGradeDialog(m, x) {
+  const R = estResOf(m, x.id), acts = typeof iaActOptions === 'function' ? iaActOptions(m) : [];
+  if (!acts.length) return toast('Este curso no tiene actividades en el registro.', 'error');
+  const cur = isAca(m) ? acts.find(a => / · P(\d)/.exec(a.l) && +/ · P(\d)/.exec(a.l)[1] === acaCurPer(m) && /pr[aá]ctica/i.test(a.l)) : acts.find(a => /pr[aá]ctica/i.test(a.l));
+  const md = openModal({
+    title: 'Pasar al registro', icon: '📋', wide: true, sub: `${x.t} · se guarda solo lo que confirmes`,
+    body: `<div class="form-grid">
+      <label class="field" style="grid-column:1/-1">Actividad del registro<select id="egA">${acts.map(a => `<option value="${a.v}" ${cur && cur.v === a.v ? 'selected' : ''}>${esc(a.l)}</option>`).join('')}</select></label>
+      <label class="field">Qué resultado cuenta<select id="egW">
+        ${x.qs.length ? '<option value="q">Preguntas</option>' : ''}
+        <option value="avg" ${x.qs.length ? '' : 'selected'}>Promedio de los modos que hizo${x.qs.length ? ' (incluye Preguntas)' : ''}</option>
+        ${x.blocks.length ? '<option value="mem">De memoria</option>' : ''}</select></label>
+      <label class="field">Quién no practicó<select id="egZ"><option value="skip">Dejar su casilla como está</option><option value="zero">Poner 0</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="egO"> Reemplazar las notas que ya estén puestas en esa actividad</label>
+      <div id="egP" class="est-prev"></div>`,
+    onOpen: ov => { ['#egA', '#egW', '#egZ', '#egO'].forEach(s => ov.querySelector(s).addEventListener('change', () => prev(ov))); prev(ov); },
+    actions: [{ label: 'Cancelar' }, {
+      label: 'Guardar en el registro', cls: 'btn-primary', onClick: (ov, close) => {
+        const plan = calcPlan(ov); const n = plan.filter(p => p.set).length;
+        if (!n) { toast('No hay notas para guardar con esas opciones.', 'error'); return false; }
+        confirmBox('Guardar notas', `Se guardarán ${n} nota${n === 1 ? '' : 's'} en «${ov.querySelector('#egA').selectedOptions[0].textContent.trim()}».`, 'Guardar', () => {
+          plan.filter(p => p.set).forEach(p => setGrade(p.s, p.raId, p.catId, p.k, p.v));
+          persist(); close(); state.est = {}; render(); toast(`${n} nota${n === 1 ? '' : 's'} guardada${n === 1 ? '' : 's'} en el registro.`, 'ok', 3500);
+        }, { danger: plan.some(p => p.set && isNum(p.prev)) });
+        return false;
+      }
+    }]
+  });
+  function calcPlan(ov) {
+    const [raId, catId, k] = ov.querySelector('#egA').value.split('|'), ra = findRa(m, raId), cat = ra && findCat(ra, catId);
+    const w = ov.querySelector('#egW').value, zero = ov.querySelector('#egZ').value === 'zero', over = ov.querySelector('#egO').checked;
+    return allStudents(m).filter(s => !s.out).map(s => {
+      const r = R[s.id], prevV = getGrade(s, raId, catId, +k);
+      let pct = null;
+      if (r) pct = w === 'q' ? r.q : w === 'mem' ? r.mem : (() => { const v = EST_RES_MODES.map(([kk]) => r[kk]).filter(v => v != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; })();
+      if (pct == null && zero) pct = 0;
+      const v = pct == null || !cat ? null : Math.round(pct / 100 * cat.max * 10) / 10;
+      const set = v != null && (over || !isNum(prevV));
+      return { s, raId, catId, k: +k, v, prev: prevV, pct, set, max: cat ? cat.max : 0, has: !!r };
+    });
+  }
+  function prev(ov) {
+    const plan = calcPlan(ov);
+    ov.querySelector('#egP').innerHTML = `<table class="tbl"><thead><tr><th>No.</th><th class="l">Estudiante</th><th>Resultado</th><th>Nota</th><th>Ahora</th></tr></thead><tbody>${plan.map(p => `<tr class="${p.set ? '' : 'est-skip'}"><td class="num">${p.s.num}</td><td class="l">${esc(p.s.name)}</td><td>${p.pct == null ? '<span class="muted">sin practicar</span>' : Math.round(p.pct) + '%' + (p.has ? '' : ' <small class="muted">(no practicó)</small>')}</td><td><b>${p.v == null ? '—' : fmtN(p.v)}</b> <small class="muted">/${fmtN(p.max)}</small></td><td>${isNum(p.prev) ? fmtN(p.prev) + (p.v != null && !p.set ? ' <small class="muted">se queda</small>' : '') : '<span class="muted">vacía</span>'}</td></tr>`).join('')}</tbody></table>`;
+  }
+}
+Object.assign(ACTIONS, {
+  'est-res': el => { state.est = { res: el.dataset.id }; render(); window.scrollTo(0, 0); estResLoad(curMod(), true); },
+  'est-res-load': () => estResLoad(curMod()),
+  'est-res-grade': el => { const m = curMod(), x = estFind(m, el.dataset.id); if (x) estGradeDialog(m, x); }
+});
+
 /* =====================================================================
    Práctica interactiva · 5 modos: Estudiar, Completar, Ordenar, De memoria y Preguntas
    La usan Praxis Pro (vista previa del docente) y Mi aula (estudiantes).
@@ -16285,7 +16641,9 @@ Object.assign(ACTIONS, {
     pct = Math.round(pct);
     if (mode === 'preg') { if (this.best.q == null || pct > this.best.q) this.best.q = pct; }
     else { var b = this.best.b[this.bi] = this.best.b[this.bi] || {}; if (b[mode] == null || pct > b[mode]) b[mode] = pct; }
+    this.best.n = (this.best.n || 0) + 1; this.best.at = Date.now();
     lsSet(this.key, this.best);
+    if (typeof this.o.onSave === 'function') { try { this.o.onSave(this.best, (this.set.blocks || []).length); } catch (e) { } }
     var bl = this.el.querySelector('[data-pk-best]'); if (bl) bl.innerHTML = this.bestLine();
     if (mode === 'mem') this.refreshSel();
   };
@@ -16749,102 +17107,261 @@ function iaMd(src) {
   return html;
 }
 
+/* ---------- Adjuntos: fotos, PDF, Word, Excel, PowerPoint y texto ---------- */
+const IA_MAX_FILES = 6, IA_MAX_MB = 10;
+const IA_TEXT_EXT = /\.(txt|md|csv|tsv|json|html?|xml|css|js|ts|py|java|cs|cpp|c|h|sql|php|psc|rb|go|kt|swift|vb|ini|log|yaml|yml)$/i;
+IA.att = [];        // adjuntos del mensaje que se está escribiendo
+function iaKb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function iaReadAs(f, how) { return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(new Error('No se pudo leer ' + f.name)); r[how](f); }); }
+/** Achica las fotos grandes (menos costo y más rápido) y las deja en JPEG. */
+async function iaShrinkImage(f) {
+  const url = await iaReadAs(f, 'readAsDataURL');
+  if (f.type === 'image/gif') return { mt: 'image/gif', data: url.split(',')[1], url };
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('La imagen no se pudo abrir.')); i.src = url; });
+  const k = Math.min(1, 1568 / Math.max(img.width, img.height));
+  if (k === 1 && f.size < 1.5e6 && /image\/(png|jpeg|webp)/.test(f.type)) return { mt: f.type, data: url.split(',')[1], url };
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  const out = c.toDataURL('image/jpeg', .86);
+  return { mt: 'image/jpeg', data: out.split(',')[1], url: out };
+}
+/** Lector mínimo de archivos .zip (Word, Excel y PowerPoint son zip por dentro). */
+async function iaUnzip(buf, want) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), out = {};
+  let eocd = -1; for (let i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('El archivo está dañado o no es de Office.');
+  let p = dv.getUint32(eocd + 16, true); const n = dv.getUint16(eocd + 10, true), dec = new TextDecoder();
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const meth = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + el + cl;
+    if (!want(name)) continue;
+    const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), raw = u8.subarray(ds, ds + csz);
+    if (meth === 0) out[name] = dec.decode(raw);
+    else if (meth === 8 && typeof DecompressionStream === 'function') out[name] = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  }
+  return out;
+}
+function iaXmlText(xml, para) { return xml.replace(new RegExp(`</${para}>`, 'g'), '\n').replace(/<w:tab\/>/g, '\t').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim(); }
+async function iaOfficeText(f) {
+  const buf = await iaReadAs(f, 'readAsArrayBuffer'), ext = (f.name.split('.').pop() || '').toLowerCase();
+  if (ext === 'docx') { const z = await iaUnzip(buf, n => n === 'word/document.xml'); return iaXmlText(z['word/document.xml'] || '', 'w:p'); }
+  if (ext === 'pptx') {
+    const z = await iaUnzip(buf, n => /^ppt\/slides\/slide\d+\.xml$/.test(n));
+    return Object.keys(z).sort((a, b) => parseInt(a.replace(/\D/g, '')) - parseInt(b.replace(/\D/g, ''))).map((k, i) => `Diapositiva ${i + 1}:\n` + iaXmlText(z[k], 'a:p')).join('\n\n');
+  }
+  if (ext === 'xlsx') {
+    const z = await iaUnzip(buf, n => n === 'xl/sharedStrings.xml' || /^xl\/worksheets\/sheet\d+\.xml$/.test(n));
+    const ss = []; (z['xl/sharedStrings.xml'] || '').replace(/<si>([\s\S]*?)<\/si>/g, (a, b) => { ss.push(iaXmlText(b, 'r')); return ''; });
+    return Object.keys(z).filter(k => k.includes('worksheets')).sort().map((k, i) => {
+      const rows = []; z[k].replace(/<row[^>]*>([\s\S]*?)<\/row>/g, (a, r) => {
+        const cells = []; r.replace(/<c ([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g, (x, at, inner) => { const v = /<v>([\s\S]*?)<\/v>/.exec(inner || ''), t = /t="(\w+)"/.exec(at), is = /<is>([\s\S]*?)<\/is>/.exec(inner || ''); cells.push(is ? iaXmlText(is[1], 't') : v ? (t && t[1] === 's' ? ss[+v[1]] || '' : v[1]) : ''); return ''; });
+        rows.push(cells.join('\t')); return '';
+      });
+      return `Hoja ${i + 1}:\n` + rows.join('\n');
+    }).join('\n\n');
+  }
+  throw new Error('Ese formato no se puede leer.');
+}
+/** Convierte un archivo en un adjunto listo para enviar. */
+async function iaMakeAtt(f) {
+  if (f.size > IA_MAX_MB * 1048576) throw new Error(`«${f.name}» pesa más de ${IA_MAX_MB} MB.`);
+  const name = f.name || 'imagen pegada.png', a = { id: uid(), name, size: f.size };
+  if (/^image\/(png|jpeg|webp|gif)$/.test(f.type)) { const im = await iaShrinkImage(f); return Object.assign(a, { kind: 'img', mt: im.mt, data: im.data, thumb: im.url }); }
+  if (f.type === 'application/pdf' || /\.pdf$/i.test(name)) { const u = await iaReadAs(f, 'readAsDataURL'); return Object.assign(a, { kind: 'pdf', data: u.split(',')[1] }); }
+  if (/\.(docx|xlsx|pptx)$/i.test(name)) { const t = await iaOfficeText(f); if (!t.trim()) throw new Error(`«${name}» no tiene texto que se pueda leer.`); return Object.assign(a, { kind: 'txt', text: t.slice(0, 120000) }); }
+  if (/^text\//.test(f.type) || IA_TEXT_EXT.test(name)) { const t = await iaReadAs(f, 'readAsText'); return Object.assign(a, { kind: 'txt', text: String(t).slice(0, 120000) }); }
+  if (/\.(doc|xls|ppt)$/i.test(name)) throw new Error(`«${name}» es de Office antiguo: guárdalo como .docx, .xlsx o .pptx, o como PDF.`);
+  throw new Error(`«${name}»: puedo leer fotos, PDF, Word, Excel, PowerPoint y archivos de texto o código.`);
+}
+async function iaAddFiles(files) {
+  files = [...files].filter(Boolean); if (!files.length) return;
+  if (!iaKey()) return iaSettingsDialog();
+  const room = IA_MAX_FILES - IA.att.length;
+  if (room <= 0) return toast(`Puedes adjuntar hasta ${IA_MAX_FILES} archivos por mensaje.`, 'error');
+  if (files.length > room) toast(`Solo se agregan ${room} más (máximo ${IA_MAX_FILES}).`, 'warn');
+  const tmp = files.slice(0, room).map(f => ({ id: uid(), name: f.name || 'imagen pegada', size: f.size, kind: 'load' }));
+  IA.att.push(...tmp); iaDrawAtt();
+  await Promise.all(files.slice(0, room).map(async (f, i) => {
+    const slot = tmp[i];
+    try { Object.assign(slot, await iaMakeAtt(f)); } catch (e) { IA.att = IA.att.filter(x => x !== slot); toast(e.message, 'error', 5000); }
+    iaDrawAtt();
+  }));
+}
+function iaAttIcon(a) { return a.kind === 'pdf' ? 'PDF' : /\.docx$/i.test(a.name) ? 'DOC' : /\.xlsx$/i.test(a.name) ? 'XLS' : /\.pptx$/i.test(a.name) ? 'PPT' : 'TXT'; }
+function iaAttChip(a, rm) {
+  return `<span class="ia-att${a.kind === 'load' ? ' loading' : ''}" title="${esc(a.name)} · ${iaKb(a.size || 0)}">
+    ${a.kind === 'img' ? `<img src="${a.thumb}" alt="">` : a.kind === 'load' ? '<i class="ia-spin"></i>' : `<b class="ia-ft ia-ft-${iaAttIcon(a).toLowerCase()}">${iaAttIcon(a)}</b>`}
+    <span class="ia-an">${esc(a.name)}</span>${rm ? `<button type="button" class="ia-ax" data-act="ia-att-rm" data-id="${a.id}" aria-label="Quitar ${esc(a.name)}">✕</button>` : ''}</span>`;
+}
+function iaDrawAtt() {
+  const box = iaPanel() && iaPanel().querySelector('#iaAtt'); if (!box) return;
+  box.innerHTML = IA.att.map(a => iaAttChip(a, true)).join('');
+  box.hidden = !IA.att.length;
+  const sb = iaPanel().querySelector('[data-act=ia-send]'); if (sb) sb.disabled = IA.att.some(a => a.kind === 'load');
+}
+/** Partes del mensaje para la API (los adjuntos van antes del texto). */
+function iaParts(att, text) {
+  const parts = att.map(a => a.kind === 'img' ? { type: 'image', source: { type: 'base64', media_type: a.mt, data: a.data } }
+    : a.kind === 'pdf' ? { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: a.data }, title: a.name }
+      : { type: 'text', text: `Archivo adjunto «${a.name}»:\n"""\n${a.text}\n"""` });
+  parts.push({ type: 'text', text: text || 'Revisa lo que adjunté.' });
+  return parts;
+}
+
+/* ---------- Conversación guardada en este equipo (solo texto) ---------- */
+function iaSaveChat() {
+  try { localStorage.setItem('pp-ia-chat', JSON.stringify(IA.msgs.filter(x => !x.live).slice(-40).map(x => ({ role: x.role, content: x.content, show: x.show, err: x.err, files: x.files })))); } catch (e) { }
+}
+function iaLoadChat() { if (IA._loaded) return; IA._loaded = true; try { const L = JSON.parse(localStorage.getItem('pp-ia-chat') || '[]'); if (Array.isArray(L)) IA.msgs = L; } catch (e) { } }
+
 /* ---------- Panel del asistente ---------- */
 function iaPanel() { return document.getElementById('iaPanel'); }
 function iaScopeDefault() { return state.view === 'module' && curMod() ? 'mod' : 'all'; }
+function iaWide() { try { return localStorage.getItem('pp-ia-wide') === '1'; } catch (e) { return false; } }
 function iaToggle(force) {
   let p = iaPanel();
   const open = force !== undefined ? force : !(p && p.classList.contains('open'));
-  if (!open) { if (p) { p.classList.remove('open'); document.body.classList.remove('ia-on'); } return; }
+  if (!open) { if (p) { p.classList.remove('open'); document.body.classList.remove('ia-on', 'ia-wide'); } return; }
+  iaLoadChat();
   if (!p) {
     p = document.createElement('aside'); p.id = 'iaPanel'; p.className = 'ia-panel'; p.setAttribute('aria-label', 'Asistente');
     document.body.appendChild(p);
     p.addEventListener('keydown', e => {
       if (e.key === 'Escape') { e.stopPropagation(); iaToggle(false); }
-      if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'iaIn') { e.preventDefault(); iaSend(); }
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.id === 'iaIn') { e.preventDefault(); iaSend(); }
     });
-    p.addEventListener('input', e => { if (e.target.id === 'iaIn') iaGrow(e.target); });
-    p.addEventListener('change', e => { if (e.target.id === 'iaScope') { IA.scope = e.target.value; iaDraw(); } });
+    p.addEventListener('input', e => { if (e.target.id === 'iaIn') { iaGrow(e.target); iaSyncSend(); } });
+    p.addEventListener('change', e => {
+      if (e.target.id === 'iaScope') { IA.scope = e.target.value; iaDraw(); }
+      if (e.target.id === 'iaFile') { iaAddFiles(e.target.files); e.target.value = ''; }
+    });
+    p.addEventListener('paste', e => {
+      const fs = [...((e.clipboardData && e.clipboardData.items) || [])].filter(it => it.kind === 'file').map(it => it.getAsFile()).filter(Boolean);
+      if (fs.length) { e.preventDefault(); iaAddFiles(fs.map((f, i) => f.name && f.name !== 'image.png' ? f : new File([f], `Captura ${(d => pad2(d.getHours()) + '.' + pad2(d.getMinutes()))(new Date())}${fs.length > 1 ? ' (' + (i + 1) + ')' : ''}.png`, { type: f.type }))); }
+    });
+    let dragN = 0;
+    p.addEventListener('dragenter', e => { if ([...(e.dataTransfer && e.dataTransfer.types || [])].includes('Files')) { dragN++; p.classList.add('ia-drop'); } });
+    p.addEventListener('dragleave', () => { if (--dragN <= 0) { dragN = 0; p.classList.remove('ia-drop'); } });
+    p.addEventListener('dragover', e => { if (p.classList.contains('ia-drop')) e.preventDefault(); });
+    p.addEventListener('drop', e => { dragN = 0; p.classList.remove('ia-drop'); if (e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); iaAddFiles(e.dataTransfer.files); } });
   }
   if (!IA.scope || (IA.scope === 'mod' && !(state.view === 'module' && curMod()))) IA.scope = iaScopeDefault();
+  p.classList.toggle('wide', iaWide());
+  try { iaContext(IA.scope); } catch (e) { }   // códigos → nombres para la conversación guardada
   iaDraw();
-  requestAnimationFrame(() => { p.classList.add('open'); document.body.classList.add('ia-on'); const t = p.querySelector('#iaIn'); if (t) t.focus(); });
+  requestAnimationFrame(() => { p.classList.add('open'); document.body.classList.add('ia-on'); document.body.classList.toggle('ia-wide', iaWide()); const t = p.querySelector('#iaIn'); if (t && matchMedia('(hover: hover)').matches) t.focus(); });
 }
-function iaGrow(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 180) + 'px'; }
+function iaGrow(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 200) + 'px'; }
+function iaSyncSend() { const p = iaPanel(), b = p && p.querySelector('[data-act=ia-send]'), t = p && p.querySelector('#iaIn'); if (b && t) b.classList.toggle('ready', !!(t.value.trim() || IA.att.length)); }
 function iaQuick() {
   const m = state.view === 'module' ? curMod() : null, nm = m ? modFull(m) : 'mis módulos';
   const q = [
-    ['ask', '¿Quiénes están en riesgo y por qué?', `¿Qué estudiantes${m ? '' : ' de cada módulo'} están en riesgo o reprobando, y qué les falta para aprobar? Ordénalos del más urgente al menos.`],
-    ['ask', 'Resumen del curso', `Haz un resumen corto de cómo va ${nm}: promedio, cuántos aprueban, qué RA o competencia está más baja y qué me recomiendas.`],
-    ['fill', 'Aviso para Mi aula', `Redacta un aviso breve y amable para mis estudiantes de ${nm} sobre: `],
-    ['fill', 'Plan de clase', `Prepara un plan de clase de 90 minutos para ${nm} (inicio, desarrollo y cierre, con actividades y evaluación) sobre el tema: `],
-    ['fill', 'Rúbrica', `Haz una rúbrica de 4 niveles (en tabla) para evaluar en ${nm}: `],
-    ['ask', 'Comentarios para el boletín', `Escribe un comentario corto (2 oraciones), respetuoso y constructivo para cada estudiante de ${nm}, según sus notas y asistencia. Usa una lista con el código de cada estudiante.`]
+    ['ask', 'Quiénes están en riesgo y por qué', `¿Qué estudiantes${m ? '' : ' de cada módulo'} están en riesgo o reprobando, y qué les falta para aprobar? Ordénalos del más urgente al menos.`, 'alert'],
+    ['ask', 'Resumen del curso', `Haz un resumen corto de cómo va ${nm}: promedio, cuántos aprueban, qué ${m && isAca(m) ? 'competencia' : 'RA'} está más bajo y qué me recomiendas.`, 'chart'],
+    ['fill', 'Aviso para Mi aula', `Redacta un aviso breve y amable para mis estudiantes de ${nm} sobre: `, 'megaphone'],
+    ['fill', 'Plan de clase', `Prepara un plan de clase de 90 minutos para ${nm} (inicio, desarrollo y cierre, con actividades y evaluación) sobre el tema: `, 'cal'],
+    ['fill', 'Rúbrica', `Haz una rúbrica de 4 niveles (en tabla) para evaluar en ${nm}: `, 'grid'],
+    ['ask', 'Comentarios para el boletín', `Escribe un comentario corto (2 oraciones), respetuoso y constructivo para cada estudiante de ${nm}, según sus notas y asistencia. Usa una lista con el código de cada estudiante.`, 'pen'],
+    ['file', 'Explícame un documento o una foto', 'Adjunta un archivo o pega una captura (Ctrl+V)', 'paperclip']
   ];
-  if (m) q.push(['act', 'Crear una práctica de estudio', 'est'], ['act', 'Corregir un examen o tarea', 'grade']);
+  if (m) q.push(['act', 'Crear una práctica de estudio', 'est', 'book'], ['act', 'Corregir un examen o tarea', 'grade', 'check']);
   return q;
 }
 function iaDraw() {
   const p = iaPanel(); if (!p) return;
-  const cfg = iaCfg(), hasKey = !!iaKey(), m = state.view === 'module' ? curMod() : null;
-  const scopes = [m ? ['mod', 'Este curso: ' + modShort(m)] : null, ['all', 'Todos mis cursos'], ['none', 'Sin datos de estudiantes']].filter(Boolean);
+  const cfg = iaCfg(), hasKey = !!iaKey(), m = state.view === 'module' ? curMod() : null, wide = p.classList.contains('wide');
+  const scopes = [m ? ['mod', 'Este curso: ' + modShort(m)] : null, ['all', 'Todos mis cursos'], ['none', 'Ninguno']].filter(Boolean);
   const log = IA.msgs.length ? IA.msgs.map((x, i) => iaMsgHTML(x, i)).join('') : `<div class="ia-hello">
       <h3>¿En qué te ayudo${m ? ' con ' + esc(modShort(m)) : ''}?</h3>
-      <p>Pregunta por tus notas, pide un aviso, un plan de clase o una rúbrica, crea prácticas o corrige un examen. La IA sugiere; tú decides qué se guarda.</p>
+      <p>Pregunta por tus notas, pide un aviso, un plan o una rúbrica, adjunta un documento o pega una captura. La IA sugiere; tú decides qué se guarda.</p>
       ${hasKey ? '' : `<div class="ia-nokey"><p><b>Falta tu clave de API de Claude.</b> Se guarda solo en este navegador.</p><button class="btn btn-primary btn-sm" data-act="ia-settings">Agregar clave</button></div>`}
-      <div class="ia-chips">${iaQuick().map((q, i) => `<button class="ia-chip" data-act="ia-quick" data-i="${i}">${esc(q[1])}</button>`).join('')}</div></div>`;
+      <div class="ia-chips">${iaQuick().map((q, i) => `<button class="ia-chip" data-act="ia-quick" data-i="${i}" style="--d:${i * 30}ms">${glyphSvg(q[3])}<span>${esc(q[1])}</span></button>`).join('')}</div></div>`;
+  const keep = p.querySelector('#iaIn'), val = keep ? keep.value : '';
   p.innerHTML = `
     <header class="ia-head">
       <div class="ia-title"><b>Asistente</b><span>${esc((IA.MODELS.find(x => x.id === cfg.model) || {}).label || '')}</span></div>
       <button class="ia-ic" data-act="ia-new" title="Nueva conversación" aria-label="Nueva conversación">${ICON.plus}</button>
+      <button class="ia-ic ia-hide-sm" data-act="ia-wide" title="${wide ? 'Panel normal' : 'Panel ancho'}" aria-label="${wide ? 'Panel normal' : 'Panel ancho'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${wide ? '<path d="M14 5l-5 7 5 7M20 5v14"/>' : '<path d="M10 5l5 7-5 7M4 5v14"/>'}</svg></button>
       <button class="ia-ic" data-act="ia-settings" title="Ajustes del asistente" aria-label="Ajustes del asistente">${glyphSvg('gear')}</button>
       <button class="ia-ic" data-act="ia-close" title="Cerrar (Esc)" aria-label="Cerrar">✕</button>
     </header>
-    <div class="ia-ctx"><label>Datos que ve:<select id="iaScope">${scopes.map(([v, l]) => `<option value="${v}" ${IA.scope === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+    <div class="ia-ctx"><label>Datos que ve<select id="iaScope">${scopes.map(([v, l]) => `<option value="${v}" ${IA.scope === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
       <span class="ia-priv" title="${cfg.names ? 'Se envían los nombres de los estudiantes.' : 'Los nombres no salen de tu equipo: viajan como códigos y aquí se ven con el nombre.'}">${cfg.names ? 'Con nombres' : 'Nombres ocultos'}</span></div>
     <div class="ia-log" id="iaLog" aria-live="polite">${log}</div>
+    <div class="ia-dropzone" aria-hidden="true"><div>${glyphSvg('paperclip')}<b>Suelta aquí tus archivos</b><span>Fotos, PDF, Word, Excel, PowerPoint o texto</span></div></div>
     <form class="ia-form" onsubmit="return false">
-      <textarea id="iaIn" rows="1" title="Enter envía · Shift+Enter cambia de línea" placeholder="${hasKey ? 'Escribe tu pregunta…' : 'Agrega tu clave en Ajustes para empezar'}" ${hasKey ? '' : 'disabled'}></textarea>
-      ${IA.busy ? `<button class="btn btn-secondary ia-send" type="button" data-act="ia-stop">Detener</button>` : `<button class="btn btn-primary ia-send" type="button" data-act="ia-send" ${hasKey ? '' : 'disabled'}>Enviar</button>`}
+      <div class="ia-box">
+        <div class="ia-atts" id="iaAtt" hidden></div>
+        <textarea id="iaIn" rows="1" title="Enter envía · Shift+Enter cambia de línea · Ctrl+V pega imágenes" placeholder="${hasKey ? 'Escribe, adjunta o pega una imagen…' : 'Agrega tu clave en Ajustes para empezar'}" ${hasKey ? '' : 'disabled'}></textarea>
+        <div class="ia-bar">
+          <label class="ia-clip" title="Adjuntar fotos, PDF, Word, Excel, PowerPoint o texto">${glyphSvg('paperclip')}<span>Adjuntar</span><input type="file" id="iaFile" multiple accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,.docx,.xlsx,.pptx,.txt,.md,.csv,.json,.html,.xml,.js,.py,.java,.cs,.cpp,.c,.sql,.php,.psc" ${hasKey ? '' : 'disabled'}></label>
+          <span class="ia-hint">Enter envía · Shift+Enter, nueva línea</span>
+          ${IA.busy ? `<button class="ia-send stop" type="button" data-act="ia-stop" aria-label="Detener" title="Detener"><i></i></button>` : `<button class="ia-send" type="button" data-act="ia-send" aria-label="Enviar" title="Enviar" ${hasKey ? '' : 'disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>`}
+        </div>
+      </div>
     </form>`;
+  const t = p.querySelector('#iaIn'); if (val) { t.value = val; iaGrow(t); }
+  iaDrawAtt(); iaSyncSend();
   const lg = p.querySelector('#iaLog'); lg.scrollTop = lg.scrollHeight;
 }
 function iaMsgHTML(x, i) {
-  if (x.role === 'user') return `<div class="ia-m ia-u"><div class="ia-b">${esc(x.show || x.content).replace(/\n/g, '<br>')}</div></div>`;
-  const body = x.err ? `<p class="ia-err">${esc(x.err)}</p>` : x.content ? iaShowNames(iaMd(x.content)) : '<p class="ia-wait"><i></i><i></i><i></i></p>';
-  return `<div class="ia-m ia-a" data-i="${i}"><div class="ia-b">${body}</div>${x.content && !x.live ? `<div class="ia-tools"><button class="ia-t" data-act="ia-copy" data-i="${i}">Copiar</button></div>` : ''}</div>`;
+  const files = (x.files || []).length ? `<div class="ia-mfiles">${x.files.map(f => f.thumb ? `<img src="${f.thumb}" alt="${esc(f.name)}" title="${esc(f.name)}">` : `<span class="ia-att sm"><b class="ia-ft ia-ft-${(f.ic || 'txt').toLowerCase()}">${esc(f.ic || 'TXT')}</b><span class="ia-an">${esc(f.name)}</span></span>`).join('')}</div>` : '';
+  if (x.role === 'user') return `<div class="ia-m ia-u" data-i="${i}">${files}${x.show || x.content ? `<div class="ia-b">${esc(x.show || (typeof x.content === 'string' ? x.content : '')).replace(/\n/g, '<br>')}</div>` : ''}</div>`;
+  const last = i === IA.msgs.length - 1;
+  return `<div class="ia-m ia-a${x.live ? ' live' : ''}" data-i="${i}"><div class="ia-b">${iaBody(x)}</div>${!x.live && (x.content || x.err) ? `<div class="ia-tools">
+    ${x.content ? `<button class="ia-t" data-act="ia-copy" data-i="${i}">${ICON.copy} Copiar</button>` : ''}
+    ${last && !IA.busy ? `<button class="ia-t" data-act="ia-retry">${glyphSvg('shuffle')} ${x.err ? 'Reintentar' : 'Otra respuesta'}</button>` : ''}</div>` : ''}</div>`;
 }
+function iaBody(x) { return x.err ? `<p class="ia-err">${esc(x.err)}</p>` : x.content ? iaShowNames(iaMd(x.content)) + (x.live ? '<i class="ia-caret"></i>' : '') : '<p class="ia-wait"><i></i><i></i><i></i></p>'; }
 function iaRedrawLast() {
   const p = iaPanel(); if (!p) return;
   const i = IA.msgs.length - 1, el = p.querySelector(`.ia-m[data-i="${i}"]`), lg = p.querySelector('#iaLog');
   if (!el) return iaDraw();
-  const near = lg.scrollHeight - lg.scrollTop - lg.clientHeight < 80;
-  el.outerHTML = iaMsgHTML(IA.msgs[i], i);
+  const near = lg.scrollHeight - lg.scrollTop - lg.clientHeight < 120;
+  el.querySelector('.ia-b').innerHTML = iaBody(IA.msgs[i]);
   if (near) lg.scrollTop = lg.scrollHeight;
 }
-async function iaSend(text) {
+/** Historial para la API: los adjuntos viajan completos solo en los últimos mensajes. */
+function iaHistory(upto) {
+  const L = IA.msgs.slice(0, upto).filter(x => !x.err && !x.live && (x.role === 'user' || x.content)).slice(-14);
+  return L.map((x, k) => {
+    if (x.role === 'assistant') return { role: 'assistant', content: x.content };
+    const recent = k >= L.length - 4;
+    if (x.parts && recent) return { role: 'user', content: x.parts };
+    const note = (x.files || []).length ? `[Antes adjunté: ${x.files.map(f => f.name).join(', ')}]\n` : '';
+    return { role: 'user', content: note + (typeof x.content === 'string' ? x.content : '') };
+  });
+}
+async function iaSend(text, opt = {}) {
   const p = iaPanel(), ta = p && p.querySelector('#iaIn');
   text = (text != null ? text : ta ? ta.value : '').trim();
-  if (!text || IA.busy) return;
+  const att = opt.retry ? [] : IA.att.filter(a => a.kind !== 'load');
+  if ((!text && !att.length && !opt.retry) || IA.busy) return;
+  if (IA.att.some(a => a.kind === 'load')) return toast('Espera a que terminen de cargar los archivos.', 'warn');
   if (!iaKey()) return iaSettingsDialog();
   const system = iaSystem(IA.scope);           // arma IA.map antes de ocultar nombres
-  IA.msgs.push({ role: 'user', content: iaHideNames(text), show: text });
+  if (!opt.retry) {
+    const hidden = iaHideNames(text);
+    IA.msgs.push({ role: 'user', content: hidden, show: text, parts: att.length ? iaParts(att, hidden) : null, files: att.map(a => ({ name: a.name, thumb: a.kind === 'img' ? a.thumb : '', ic: a.kind === 'img' ? '' : iaAttIcon(a) })) });
+    IA.att = []; if (ta) { ta.value = ''; iaGrow(ta); }
+  }
   const a = { role: 'assistant', content: '', live: true }; IA.msgs.push(a);
   IA.busy = true; IA.ctrl = new AbortController(); iaDraw();
-  const hist = IA.msgs.filter(x => !x.err && x !== a && (x.role === 'user' || x.content)).slice(-14).map(x => ({ role: x.role, content: x.content }));
+  const hist = iaHistory(IA.msgs.length - 1);
   let tick = 0;
   try {
     await iaCall({
-      system, messages: hist, max: 4000, signal: IA.ctrl.signal,
-      onText: t => { a.content = t; const now = performance.now(); if (now - tick > 60) { tick = now; iaRedrawLast(); } }
+      system, messages: hist, max: 6000, signal: IA.ctrl.signal,
+      onText: t => { a.content = t; const now = performance.now(); if (now - tick > 50) { tick = now; iaRedrawLast(); } }
     });
   } catch (e) {
     if (e.name === 'AbortError') { if (!a.content) a.err = 'Detenido.'; }
     else a.err = e.message;
   }
   a.live = false; IA.busy = false; IA.ctrl = null;
-  iaDraw();
-  const t2 = iaPanel() && iaPanel().querySelector('#iaIn'); if (t2) t2.focus();
+  iaDraw(); iaSaveChat();
+  const t2 = iaPanel() && iaPanel().querySelector('#iaIn'); if (t2 && matchMedia('(hover: hover)').matches) t2.focus();
 }
 
 /* ---------- Ajustes del asistente ---------- */
@@ -17017,7 +17534,10 @@ Object.assign(ACTIONS, {
   'ia-settings': () => iaSettingsDialog(),
   'ia-send': () => iaSend(),
   'ia-stop': () => { if (IA.ctrl) IA.ctrl.abort(); },
-  'ia-new': () => { if (IA.ctrl) IA.ctrl.abort(); IA.msgs = []; IA.busy = false; iaDraw(); },
+  'ia-new': () => { if (IA.ctrl) IA.ctrl.abort(); IA.msgs = []; IA.att = []; IA.busy = false; iaSaveChat(); iaDraw(); },
+  'ia-wide': () => { const p = iaPanel(), w = !p.classList.contains('wide'); try { localStorage.setItem('pp-ia-wide', w ? '1' : '0'); } catch (e) { } p.classList.toggle('wide', w); document.body.classList.toggle('ia-wide', w); iaDraw(); },
+  'ia-retry': () => { const L = IA.msgs; if (IA.busy || !L.length) return; if (L[L.length - 1].role === 'assistant') L.pop(); if (L.length && L[L.length - 1].role === 'user') iaSend('', { retry: true }); },
+  'ia-att-rm': el => { IA.att = IA.att.filter(a => a.id !== el.dataset.id); iaDrawAtt(); iaSyncSend(); },
   'ia-copy': el => {
     const x = IA.msgs[+el.dataset.i]; if (!x) return;
     let t = x.content; Object.entries(IA.map).forEach(([c, n]) => { t = t.replace(new RegExp('(^|[^\\p{L}\\p{N}-])' + c.replace(/-/g, '\\-') + '(?![\\p{N}])', 'gu'), '$1' + n); });
@@ -17027,10 +17547,17 @@ Object.assign(ACTIONS, {
     const q = iaQuick()[+el.dataset.i]; if (!q) return;
     if (q[0] === 'act') { if (q[2] === 'est') { iaToggle(false); state.tab = 'estudio'; render(); estAIDialog(curMod()); } else iaGradeDialog(); return; }
     if (!iaKey()) return iaSettingsDialog();
+    if (q[0] === 'file') { const f = iaPanel().querySelector('#iaFile'); if (f) f.click(); return; }
     if (q[0] === 'ask') return iaSend(q[2]);
     const t = iaPanel().querySelector('#iaIn'); t.value = q[2]; iaGrow(t); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
   },
   'ia-grade': () => iaGradeDialog()
+});
+
+/* Acciones de las alertas tempranas (10-alerts.js carga antes que ACTIONS) */
+Object.assign(ACTIONS, {
+  'al-filter': el => { state.alF = el.dataset.f; state.alAll = false; render(); },
+  'al-more': () => { state.alAll = !state.alAll; render(); }
 });
 
 </script>
