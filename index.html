@@ -3104,6 +3104,7 @@ tr.today .hor-day { background: var(--mark); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .ia-chip, .ia-att, .ia-caret { animation: none; } }
 .ia-mfiles { align-items: center; }
 @media (max-width: 640px) { #toasts { bottom: auto; top: calc(.6rem + env(safe-area-inset-top)); } #toasts .toast { transform: translateY(-10px); } #toasts .toast.show { transform: none; } }
+.ia-t-go { color: var(--primary); font-weight: 600; }
 
 </style>
 <style id="pageStyle">@page { size: landscape; margin: 0; }</style>
@@ -12249,7 +12250,7 @@ function portalAuthErr(e) {
 
 /* ---------- Lo que ve cada estudiante ---------- */
 /** Versión de esta app: Mi aula se actualiza sola si un estudiante la tiene abierta con una versión anterior. */
-const PRAXIS_BUILD = +'49' || 0;
+const PRAXIS_BUILD = +'50' || 0;
 function portalMeta(m) {
   const P = m.portal;
   return { owner: Cloud.user.uid, mod: modShort(m), modName: modFull(m), course: m.course || '', teacher: (db.settings && db.settings.teacher) || '', v: 1, drv: typeof driveId === 'function' ? driveId() : '', rem: P.rem !== false, tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
@@ -17024,6 +17025,10 @@ function iaContext(scope) {
         'RA: ' + m.ras.map((ra, i) => `RA${i + 1} (${fmtN(ra.w)}%) ${ra.name}`).join(' | '),
         'Formato por estudiante: código | total | condición | RA1 % logrado … | cierre | asistencia | anecdotario');
     }
+    try {
+      const ests = (m.estudio || []).filter(x => typeof estResOf === 'function' && Object.keys(estResOf(m, x.id)).length);
+      if (ests.length) out.push('Resultados de prácticas de estudio (mejor %: Completar/Ordenar/De memoria/Preguntas, intentos): ' + ests.map(x => { const R = estResOf(m, x.id); return `«${x.t}»: ` + allStudents(m).filter(s => R[s.id]).map(s => { const r = R[s.id]; return `${iaCode(m, s, multi)} ${[r.comp, r.ord, r.mem, r.q].map(v => v == null ? '-' : v).join('/')} (${r.n || 0})`; }).join('; '); }).join(' | '));
+    } catch (e) { }
     allStudents(m).forEach(s => {
       const r = res[m.students.indexOf(s)] || calcStudent(m, s), code = iaCode(m, s, multi);
       const label = cfg.names ? `${code} ${s.name}` : code;
@@ -17047,12 +17052,24 @@ function iaContext(scope) {
 function iaSystem(scope) {
   const st = db.settings, cfg = iaCfg();
   return `Eres el asistente de Praxis Pro, el programa de calificaciones de ${st.teacher ? 'el docente ' + st.teacher : 'un docente'}${st.school ? ' del ' + st.school : ''}, en República Dominicana (currículo del MINERD, educación técnico-profesional y académica).
-Ayudas con: analizar notas y asistencia, detectar estudiantes en riesgo, redactar avisos, planes de clase, rúbricas, comentarios del boletín y materiales.
+Ayudas con: analizar notas y asistencia, detectar estudiantes en riesgo, redactar avisos, planes de clase, rúbricas, comentarios del boletín y materiales, y CORREGIR exámenes, prácticas y tareas.
+
+LO QUE PUEDES HACER EN ESTE CHAT
+- Leer archivos que el docente adjunte o pegue aquí: fotos (también de exámenes escritos a mano), PDF, Word, Excel, PowerPoint y texto o código. Úsalos para responder.
+- Corregir: si el docente quiere corregir un examen, práctica o tarea, pídele que adjunte aquí las respuestas del estudiante (foto, PDF o texto) y la clave o rúbrica (o pídele permiso para proponer tú la clave). Corrige pregunta por pregunta con puntos y una justificación corta, da el total y una nota sugerida, y un comentario breve para el estudiante. Nunca digas que no puedes corregir.
+- Para guardar una nota corregida en el registro, dile que use el botón «Corregir con IA» (pestaña Herramientas del curso), que propone la nota y la guarda solo cuando él confirma. Desde este chat no se guardan notas.
+- Los exámenes en línea del Aula se corrigen solos (pestaña Aula); las prácticas de estudio de Mi aula tienen sus resultados en Prácticas de estudio › Resultados, con el botón «Pasar al registro».
+
+PESTAÑAS QUE EXISTEN EN CADA CURSO (usa SOLO estos nombres)
+Módulo técnico: ${TABS.map(t => t[1]).join(', ')}.
+Asignatura académica: ${ACA_TABS.map(t => t[1]).join(', ')}.
+Arriba: Inicio, Calendario, Horario, Mi semana, Ajustes y Asistente.
+
 Reglas:
 - Responde en español dominicano neutro, claro y breve. Usa listas cortas y negritas solo cuando ayuden. Nada de relleno ni saludos largos.
 - Para hablar de notas usa SOLO los datos de abajo. Si falta un dato, dilo; nunca inventes notas ni asistencia.
 - ${cfg.names ? 'Los estudiantes aparecen con código y nombre.' : 'Los estudiantes aparecen como códigos (por ejemplo E3 o LEN-E3). Escríbelos exactamente así; el programa los cambia por el nombre en la pantalla del docente. No pidas los nombres.'}
-- Tú no cambias notas. Si el docente quiere registrar algo, dile en qué pestaña de Praxis Pro se hace.
+- Tú no cambias notas. Si el docente quiere registrar algo, dile en qué pestaña de las de arriba se hace (no inventes pestañas ni botones).
 - Trata a los estudiantes con respeto: son menores de edad. En comentarios para familias, sé constructivo.
 
 DATOS
@@ -17265,7 +17282,8 @@ function iaQuick() {
     ['ask', 'Comentarios para el boletín', `Escribe un comentario corto (2 oraciones), respetuoso y constructivo para cada estudiante de ${nm}, según sus notas y asistencia. Usa una lista con el código de cada estudiante.`, 'pen'],
     ['file', 'Explícame un documento o una foto', 'Adjunta un archivo o pega una captura (Ctrl+V)', 'paperclip']
   ];
-  if (m) q.push(['act', 'Crear una práctica de estudio', 'est', 'book'], ['act', 'Corregir un examen o tarea', 'grade', 'check']);
+  q.splice(6, 0, ['fill', 'Corregir aquí un examen o tarea', 'Corrige este examen. Te adjunto las respuestas del estudiante y la clave: ', 'check']);
+  if (m) q.push(['act', 'Crear una práctica de estudio', 'est', 'book'], ['act', 'Corregir y guardar la nota', 'grade', 'pen']);
   return q;
 }
 function iaDraw() {
@@ -17311,6 +17329,7 @@ function iaMsgHTML(x, i) {
   const last = i === IA.msgs.length - 1;
   return `<div class="ia-m ia-a${x.live ? ' live' : ''}" data-i="${i}"><div class="ia-b">${iaBody(x)}</div>${!x.live && (x.content || x.err) ? `<div class="ia-tools">
     ${x.content ? `<button class="ia-t" data-act="ia-copy" data-i="${i}">${ICON.copy} Copiar</button>` : ''}
+    ${x.content && /corregir con ia/i.test(x.content) && state.view === 'module' && curMod() ? `<button class="ia-t ia-t-go" data-act="ia-grade">${glyphSvg('check')} Abrir «Corregir con IA»</button>` : ''}
     ${last && !IA.busy ? `<button class="ia-t" data-act="ia-retry">${glyphSvg('shuffle')} ${x.err ? 'Reintentar' : 'Otra respuesta'}</button>` : ''}</div>` : ''}</div>`;
 }
 function iaBody(x) { return x.err ? `<p class="ia-err">${esc(x.err)}</p>` : x.content ? iaShowNames(iaMd(x.content)) + (x.live ? '<i class="ia-caret"></i>' : '') : '<p class="ia-wait"><i></i><i></i><i></i></p>'; }
