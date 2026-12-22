@@ -17017,9 +17017,11 @@ async function iaCall({ system, messages, max = 4000, onText, signal, model, too
       const line = ev.split('\n').find(l => l.startsWith('data:'));
       if (!line) continue;
       let d; try { d = JSON.parse(line.slice(5)); } catch (e) { continue; }
-      if (d.type === 'content_block_start') { blocks[d.index] = Object.assign({}, d.content_block); if (blocks[d.index].type === 'text') blocks[d.index].text = blocks[d.index].text || ''; pj[d.index] = ''; if (/tool_use$/.test(d.content_block.type) && onText.tool) onText.tool(d.content_block); }
+      if (d.type === 'content_block_start') { blocks[d.index] = Object.assign({}, d.content_block); if (blocks[d.index].type === 'text') blocks[d.index].text = blocks[d.index].text || ''; if (blocks[d.index].type === 'thinking') { blocks[d.index].thinking = blocks[d.index].thinking || ''; blocks[d.index].signature = blocks[d.index].signature || ''; } pj[d.index] = ''; if (/tool_use$/.test(d.content_block.type) && onText.tool) onText.tool(d.content_block); }
       else if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'text_delta') { out += d.delta.text; if (blocks[d.index]) blocks[d.index].text += d.delta.text; onText(out); }
       else if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'input_json_delta') pj[d.index] += d.delta.partial_json || '';
+      else if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'thinking_delta') { const b = blocks[d.index]; if (b) b.thinking = (b.thinking || '') + (d.delta.thinking || ''); }
+      else if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'signature_delta') { const b = blocks[d.index]; if (b) b.signature = (b.signature || '') + (d.delta.signature || ''); }
       else if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'citations_delta') { const b = blocks[d.index]; if (b) (b.citations = b.citations || []).push(d.delta.citation); }
       else if (d.type === 'content_block_stop') { const b = blocks[d.index]; if (b && /tool_use$/.test(b.type)) { try { b.input = pj[d.index] ? JSON.parse(pj[d.index]) : (b.input || {}); } catch (e) { b.input = {}; } } }
       else if (d.type === 'message_start' && d.message && d.message.usage) usage.input_tokens = d.message.usage.input_tokens || 0;
@@ -17029,7 +17031,8 @@ async function iaCall({ system, messages, max = 4000, onText, signal, model, too
   }
   iaAddUsage(model, usage);
   if (usage.server_tool_use) { }
-  return full ? { text: out, content: blocks.filter(Boolean).map(b => { const c = Object.assign({}, b); if (c.type === 'text' && c.citations && !c.citations.length) delete c.citations; return c; }), stop } : out;
+  // Bloques de razonamiento («thinking»): se devuelven tal cual, con su firma; uno vacío y sin firma no se reenvía
+  return full ? { text: out, content: blocks.filter(Boolean).filter(b => !(b.type === 'thinking' && !b.thinking && !b.signature)).map(b => { const c = Object.assign({}, b); if (c.type === 'text' && c.citations && !c.citations.length) delete c.citations; if (c.type === 'text' && !c.text) return null; return c; }).filter(Boolean), stop } : out;
 }
 /** Saca el primer objeto JSON de un texto. */
 function iaJSON(raw) {
