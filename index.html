@@ -3105,6 +3105,40 @@ tr.today .hor-day { background: var(--mark); color: var(--ink); }
 .ia-mfiles { align-items: center; }
 @media (max-width: 640px) { #toasts { bottom: auto; top: calc(.6rem + env(safe-area-inset-top)); } #toasts .toast { transform: translateY(-10px); } #toasts .toast.show { transform: none; } }
 .ia-t-go { color: var(--primary); font-weight: 600; }
+/* v50 · Notas propuestas por el asistente */
+.ia-notes { margin-top: .7rem; border: 1px solid var(--border-2); border-radius: 12px; background: var(--surface); overflow: hidden; animation: iaIn .25s ease-out both; }
+.ia-notes-wait { display: flex; align-items: center; gap: .3rem; padding: .6rem .8rem; color: var(--muted); font-size: .85rem; }
+.ia-notes-wait .ia-spin { width: 22px; height: 22px; }
+.ia-notes-h { display: flex; flex-direction: column; padding: .6rem .8rem .4rem; border-bottom: 2px solid var(--ink-2); background: var(--surface-2); }
+.ia-notes-h b { font-size: .9rem; }
+.ia-notes-h span { font-size: .76rem; color: var(--muted); }
+.ia-notes-tw { max-height: 280px; overflow: auto; }
+.ia-notes table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.ia-notes th { position: sticky; top: 0; background: var(--surface); text-align: left; font-weight: 700; padding: .35rem .55rem; border-bottom: 1px solid var(--border); }
+.ia-notes td { padding: .35rem .55rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ia-notes td small { display: block; color: var(--muted); font-size: .7rem; }
+.ia-notes td.num { white-space: nowrap; text-align: right; }
+.ia-notes td.num small { display: inline; }
+.ia-notes tr.bad td { background: var(--bad-bg); }
+.ia-notes-a { display: flex; gap: .4rem; justify-content: flex-end; padding: .55rem .6rem; }
+.ia-notes.done { display: flex; align-items: center; gap: .4rem; padding: .55rem .8rem; font-size: .85rem; font-weight: 600; color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.ia-notes.done svg { width: 16px; height: 16px; }
+.ia-notes.done.muted { color: var(--muted); background: var(--surface-2); }
+/* v51 · Asistente que actúa */
+.ia-tool { display: inline-flex; align-items: center; gap: .35rem; margin-top: .4rem; padding: .3rem .6rem .3rem .3rem; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); font-size: .8rem; font-weight: 600; color: var(--ink-2); animation: iaIn .2s ease-out both; }
+.ia-tool .ia-spin { width: 20px; height: 20px; }
+.ia-tool .ia-spin::after { width: 12px; height: 12px; }
+.ia-chg { margin-top: .6rem; padding: .6rem .75rem; border-radius: 10px; background: var(--ok-bg); border: 1px solid color-mix(in srgb, var(--ok) 25%, transparent); font-size: .84rem; animation: iaIn .25s ease-out both; }
+.ia-chg-t { display: flex; align-items: center; gap: .35rem; color: var(--ok); }
+.ia-chg-t svg { width: 16px; height: 16px; }
+.ia-chg ul { margin: .3rem 0 .45rem; padding-left: 1.2rem; color: var(--ink-2); }
+.ia-chg .btn { padding: .25rem .6rem; min-height: 0; }
+.ia-chg.undone { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+.ia-chg.done-pend { display: flex; align-items: center; gap: .35rem; color: var(--ok); font-weight: 600; }
+.ia-chg.done-pend svg { width: 16px; height: 16px; }
+.ia-pend { margin-top: .6rem; padding: .65rem .75rem; border-radius: 10px; border: 1px solid var(--warn-bd, #e9c46a); background: var(--warn-bg, #fdf6e3); font-size: .85rem; display: flex; flex-direction: column; gap: .3rem; animation: iaIn .25s ease-out both; }
+.ia-pend p { margin: 0; white-space: pre-wrap; padding: .45rem .55rem; background: var(--surface); border-radius: 7px; border: 1px solid var(--border); }
+.ia-pend-a { display: flex; gap: .4rem; margin-top: .2rem; }
 
 </style>
 <style id="pageStyle">@page { size: landscape; margin: 0; }</style>
@@ -12250,7 +12284,7 @@ function portalAuthErr(e) {
 
 /* ---------- Lo que ve cada estudiante ---------- */
 /** Versión de esta app: Mi aula se actualiza sola si un estudiante la tiene abierta con una versión anterior. */
-const PRAXIS_BUILD = +'50' || 0;
+const PRAXIS_BUILD = +'51' || 0;
 function portalMeta(m) {
   const P = m.portal;
   return { owner: Cloud.user.uid, mod: modShort(m), modName: modFull(m), course: m.course || '', teacher: (db.settings && db.settings.teacher) || '', v: 1, drv: typeof driveId === 'function' ? driveId() : '', rem: P.rem !== false, tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
@@ -15297,11 +15331,11 @@ const HELP = [
     <li>PC = promedio de los 4 periodos de la competencia · C.F. = promedio de las 4 competencias. Si queda bajo 70: completiva (50 % C.F. + 50 %) y extraordinaria (30 % C.F. + 70 %), en <b>Registro completo</b>.</li>
     <li>Tienen lo mismo que los módulos técnicos: planificación por unidades, asistencia, anecdotario, Aula, Mi aula, prácticas de estudio, herramientas y reportes (registro, boletines y Excel).</li></ul>` },
   { id: 'ia', ic: 'chat', t: 'Asistente con IA (Claude)', b: `<ol>
-    <li>Pulsa <b>Asistente</b> en la barra de arriba. La primera vez, pega tu clave de API de Claude (se consigue en console.anthropic.com › API Keys) y pulsa <b>Probar y guardar</b>. La clave queda solo en este navegador: no va en respaldos ni en la nube.</li>
-    <li>Pregunta por tus notas («¿quiénes están en riesgo?»), o pide un aviso, un plan de clase, una rúbrica o comentarios del boletín. En «Datos que ve» eliges si mira este curso, todos o ninguno.</li>
-    <li>Los nombres de los estudiantes viajan como códigos (E1, E2…) y aquí los ves con su nombre. Puedes cambiarlo en los ajustes del asistente.</li>
-    <li><b>Corregir con IA</b> (en Herramientas o en el asistente): pega la clave de respuestas y las respuestas del estudiante, o sube fotos o el PDF. La IA propone la nota con su justificación; solo se guarda si tú la confirmas.</li>
-    <li><b>Prácticas</b>: en «Crear práctica con IA», el botón «Crear con el asistente» la prepara sin copiar y pegar. Queda como borrador hasta que la publiques.</li>
+    <li>Pulsa <b>Asistente</b> en la barra de arriba. La primera vez pega tu clave de API de Claude (platform.claude.com › Claves de API) y pulsa <b>Probar y guardar</b>. La clave queda solo en este navegador.</li>
+    <li><b>Dale órdenes</b>: «pon 10 en el cuaderno a todos», «pasa lista de hoy, faltó María», «anota que Luis ayudó a sus compañeros», «agrega a Pedro Santos», «cambia Práctica a 4 actividades», «agenda el examen del RA 2 el viernes», «crea una práctica de variables». Lo hace al instante y muestra <b>Deshacer</b>.</li>
+    <li>Lo que ven tus estudiantes (avisos y publicar prácticas en Mi aula) te lo pregunta antes con <b>Publicar</b>.</li>
+    <li>Adjunta o pega (Ctrl+V) fotos, PDF, Word, Excel o PowerPoint para que los lea o corrija. También investiga en internet.</li>
+    <li>Si algo salió mal y ya no aparece Deshacer, usa <b>Respaldo › Puntos de restauración</b>: antes de cada cambio del asistente se guarda uno.</li>
     <li>Pagas a Anthropic solo lo que uses; en los ajustes del asistente ves el consumo del mes.</li></ol>` },
   { id: 'estudio', ic: 'spark', t: 'Prácticas de estudio (5 modos)', b: `<ol>
     <li>En el módulo o asignatura, pestaña <b>Prácticas de estudio › Crear con IA</b>: escribe el tema, pega tus apuntes si quieres y copia las instrucciones.</li>
@@ -16901,7 +16935,7 @@ function iaSetKey(k) { try { if (k) localStorage.setItem(IA.KEY, k); else localS
 function iaCfg() {
   let c = {}; try { c = JSON.parse(localStorage.getItem(IA.CFG) || '{}') || {}; } catch (e) { }
   if (!IA.MODELS.some(x => x.id === c.model)) c.model = IA.MODELS[0].id;
-  c.names = !!c.names;
+  c.names = c.names !== false;   // el docente eligió que vea los nombres
   return c;
 }
 function iaSaveCfg(c) { try { localStorage.setItem(IA.CFG, JSON.stringify(c)); } catch (e) { } }
@@ -16948,7 +16982,7 @@ function iaError(status, body) {
  * Envía una consulta a Claude. Con onText la respuesta llega por partes (streaming).
  * Devuelve el texto completo.
  */
-async function iaCall({ system, messages, max = 4000, onText, signal, model }) {
+async function iaCall({ system, messages, max = 4000, onText, signal, model, tools, full }) {
   const key = iaKey();
   if (!key) throw Object.assign(new Error('Primero agrega tu clave de API en Asistente › Ajustes.'), { nokey: true });
   model = model || iaCfg().model;
@@ -16957,7 +16991,7 @@ async function iaCall({ system, messages, max = 4000, onText, signal, model }) {
     res = await fetch(IA.URL, {
       method: 'POST', signal,
       headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify({ model, max_tokens: max, system, messages, stream: !!onText })
+      body: JSON.stringify(Object.assign({ model, max_tokens: max, system, messages, stream: !!onText }, tools && tools.length ? { tools } : {}))
     });
   } catch (e) {
     if (e.name === 'AbortError') throw e;
@@ -16966,10 +17000,12 @@ async function iaCall({ system, messages, max = 4000, onText, signal, model }) {
   if (!res.ok) { let j = null; try { j = await res.json(); } catch (e) { } throw iaError(res.status, j); }
   if (!onText) {
     const j = await res.json(); iaAddUsage(model, j.usage);
-    return (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    const txt = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    return full ? { text: txt, content: j.content || [], stop: j.stop_reason } : txt;
   }
   const rd = res.body.getReader(), dec = new TextDecoder();
-  let buf = '', out = '';
+  let buf = '', out = '', stop = '';
+  const blocks = [], pj = {};
   const usage = { input_tokens: 0, output_tokens: 0 };
   for (; ;) {
     const { value, done } = await rd.read();
@@ -16981,14 +17017,19 @@ async function iaCall({ system, messages, max = 4000, onText, signal, model }) {
       const line = ev.split('\n').find(l => l.startsWith('data:'));
       if (!line) continue;
       let d; try { d = JSON.parse(line.slice(5)); } catch (e) { continue; }
-      if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'text_delta') { out += d.delta.text; onText(out); }
+      if (d.type === 'content_block_start') { blocks[d.index] = Object.assign({}, d.content_block); if (blocks[d.index].type === 'text') blocks[d.index].text = blocks[d.index].text || ''; pj[d.index] = ''; if (/tool_use$/.test(d.content_block.type) && onText.tool) onText.tool(d.content_block); }
+      else if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'text_delta') { out += d.delta.text; if (blocks[d.index]) blocks[d.index].text += d.delta.text; onText(out); }
+      else if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'input_json_delta') pj[d.index] += d.delta.partial_json || '';
+      else if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'citations_delta') { const b = blocks[d.index]; if (b) (b.citations = b.citations || []).push(d.delta.citation); }
+      else if (d.type === 'content_block_stop') { const b = blocks[d.index]; if (b && /tool_use$/.test(b.type)) { try { b.input = pj[d.index] ? JSON.parse(pj[d.index]) : (b.input || {}); } catch (e) { b.input = {}; } } }
       else if (d.type === 'message_start' && d.message && d.message.usage) usage.input_tokens = d.message.usage.input_tokens || 0;
-      else if (d.type === 'message_delta' && d.usage) usage.output_tokens = d.usage.output_tokens || 0;
+      else if (d.type === 'message_delta') { if (d.usage) usage.output_tokens = d.usage.output_tokens || 0; if (d.delta && d.delta.stop_reason) stop = d.delta.stop_reason; }
       else if (d.type === 'error') throw iaError(0, d);
     }
   }
   iaAddUsage(model, usage);
-  return out;
+  if (usage.server_tool_use) { }
+  return full ? { text: out, content: blocks.filter(Boolean).map(b => { const c = Object.assign({}, b); if (c.type === 'text' && c.citations && !c.citations.length) delete c.citations; return c; }), stop } : out;
 }
 /** Saca el primer objeto JSON de un texto. */
 function iaJSON(raw) {
@@ -17007,10 +17048,11 @@ function iaScopeMods(scope) {
 function iaCode(m, s, multi) { return (multi ? (modShort(m) || 'M').replace(/[^\p{L}\p{N}]/gu, '').toUpperCase().slice(0, 8) + '-' : '') + 'E' + s.num; }
 function iaContext(scope) {
   const cfg = iaCfg(), mods = iaScopeMods(scope), multi = mods.length > 1, st = db.settings;
-  IA.map = {};
-  if (!mods.length) return 'No se enviaron datos de estudiantes en esta conversación.';
+  IA.map = {}; IA.ref = {};
+  const cursos = 'Cursos en Praxis Pro (usa la abreviatura en el campo «curso» de las herramientas): ' + (db.modules.map(m => `${modShort(m)} = ${modFull(m)}${m.course ? ' · ' + m.course : ''} (${isAca(m) ? 'académica' : 'técnico'}, ${m.students.length} est.)`).join(' | ') || 'ninguno todavía') + (state.view === 'module' && curMod() ? `. Curso abierto ahora: ${modShort(curMod())}.` : '.');
+  if (!mods.length) return cursos + '\nNo se enviaron datos de estudiantes en esta conversación.';
   const months = typeof schoolMonths === 'function' ? schoolMonths() : [];
-  const out = [`Fecha de hoy: ${todayISO()}. Periodo del calendario escolar: P${calCurPer()}.`,
+  const out = [cursos, `Fecha de hoy: ${todayISO()} (${new Date().toLocaleDateString('es-DO', { weekday: 'long' })}). Periodo del calendario escolar: P${calCurPer()}.`,
     `Reglas de condición en módulos técnicos: aprobado con ${st.pass} o más, en riesgo de ${st.risk} a ${st.pass - 1}, reprobado bajo ${st.risk}.`];
   mods.forEach(m => {
     const res = moduleStats(m).res;
@@ -17018,11 +17060,13 @@ function iaContext(scope) {
       out.push(`\n## Asignatura académica: ${modFull(m)}${m.course ? ' · ' + m.course : ''}`,
         `Mínimo aprobatorio ${m.raPass}. Periodo en curso P${acaCurPer(m)}. Nota del periodo = puntos de sus criterios ÷ puntos posibles × 100; RP (recuperación) la sustituye si es mayor. PC = promedio de los periodos; C.F. = promedio de las competencias.`,
         'Competencias: ' + m.ras.map((ra, i) => `C${i + 1} ${ra.name}`).join(' | '),
+        'Estructura del registro (criterio: actividades × puntos máximos de cada una): ' + m.ras.map((ra, i) => `C${i + 1} → ` + [1, 2, 3, 4].map(pp => `P${pp}: ` + ra.cats.filter(c => c.per === pp).map(c => `${c.label} ${c.count}×${fmtN(c.max)}`).join(', ')).join(' | ')).join(' || '),
         'Formato por estudiante: código | C.F. | condición | C1: P1/P2/P3/P4 (PC) … | asistencia | anecdotario');
     } else {
       out.push(`\n## Módulo técnico: ${modFull(m)}${m.course ? ' · ' + m.course : ''}`,
         `Cada RA vale un % del total; cierre ${m.finalWeight}% (${m.finalLabel}). Logro mínimo de cada RA: ${m.raPass}%. Casillas vacías: ${m.blankMode === 'zero' ? 'cuentan como 0' : 'no cuentan (progreso)'}.`,
         'RA: ' + m.ras.map((ra, i) => `RA${i + 1} (${fmtN(ra.w)}%) ${ra.name}`).join(' | '),
+        'Estructura del registro (criterio: actividades × puntos máximos de cada una): ' + m.ras.map((ra, i) => `RA${i + 1} → ` + ra.cats.map(c => `${c.label} ${c.count}×${fmtN(c.max)}`).join(', ')).join(' | ') + ` | Cierre: máximo ${fmtN(m.finalWeight)} puntos`,
         'Formato por estudiante: código | total | condición | RA1 % logrado … | cierre | asistencia | anecdotario');
     }
     try {
@@ -17032,7 +17076,7 @@ function iaContext(scope) {
     allStudents(m).forEach(s => {
       const r = res[m.students.indexOf(s)] || calcStudent(m, s), code = iaCode(m, s, multi);
       const label = cfg.names ? `${code} ${s.name}` : code;
-      IA.map[code] = s.name;
+      IA.map[code] = s.name; (IA.ref || (IA.ref = {}))[code] = { mid: m.id, sid: s.id };
       let att = '';
       try { const a = attStats(m, s, months); att = a.marked ? `asistencia ${Math.round(a.pct * 100)}% (A ${a.A}, T ${a.T}, E ${a.E})` : 'sin asistencia'; } catch (e) { }
       const an = (m.anec || []).filter(e => e.sid === s.id), neg = an.filter(e => e.kind === 'neg').length, pos = an.filter(e => e.kind === 'pos').length;
@@ -17057,7 +17101,12 @@ Ayudas con: analizar notas y asistencia, detectar estudiantes en riesgo, redacta
 LO QUE PUEDES HACER EN ESTE CHAT
 - Leer archivos que el docente adjunte o pegue aquí: fotos (también de exámenes escritos a mano), PDF, Word, Excel, PowerPoint y texto o código. Úsalos para responder.
 - Corregir: si el docente quiere corregir un examen, práctica o tarea, pídele que adjunte aquí las respuestas del estudiante (foto, PDF o texto) y la clave o rúbrica (o pídele permiso para proponer tú la clave). Corrige pregunta por pregunta con puntos y una justificación corta, da el total y una nota sugerida, y un comentario breve para el estudiante. Nunca digas que no puedes corregir.
-- Para guardar una nota corregida en el registro, dile que use el botón «Corregir con IA» (pestaña Herramientas del curso), que propone la nota y la guarda solo cuando él confirma. Desde este chat no se guardan notas.
+- ACTUAR EN PRAXIS PRO: tienes herramientas para hacer las cosas directamente: poner, cambiar o borrar notas (también cierre, RP, completiva y extraordinaria), pasar asistencia, escribir en el anecdotario, agregar, renombrar o quitar estudiantes, cambiar criterios y valores de los RA, crear cursos, agendar en el calendario, crear prácticas de estudio, preparar avisos o publicaciones de Mi aula y abrir pantallas. Cuando el docente te dé una orden, HAZLA con las herramientas; no le digas que lo haga él ni le des pasos.
+  · Los cambios se guardan al instante y el docente tiene un botón «Deshacer». Lo que llega a los estudiantes (avisos y publicar o quitar prácticas en Mi aula) queda pendiente hasta que él pulse «Publicar».
+  · Antes de cambiar notas que ya existen, usa ver_notas. Si la orden es ambigua (qué actividad, qué curso, qué estudiante) y no se puede deducir, pregunta una sola cosa.
+  · Al terminar, di en una o dos líneas qué hiciste. Si algo no se pudo, di qué y por qué.
+- INVESTIGAR: puedes buscar en internet (web_search) para investigar temas de clase, actividades, efemérides, normativas del MINERD o lo que el docente pida. Resume lo encontrado y nombra las fuentes.
+- Para corregir: corrige aquí y, si el docente quiere, pon la nota directamente con poner_notas. También existe el botón «Corregir con IA» (pestaña Herramientas).
 - Los exámenes en línea del Aula se corrigen solos (pestaña Aula); las prácticas de estudio de Mi aula tienen sus resultados en Prácticas de estudio › Resultados, con el botón «Pasar al registro».
 
 PESTAÑAS QUE EXISTEN EN CADA CURSO (usa SOLO estos nombres)
@@ -17069,7 +17118,7 @@ Reglas:
 - Responde en español dominicano neutro, claro y breve. Usa listas cortas y negritas solo cuando ayuden. Nada de relleno ni saludos largos.
 - Para hablar de notas usa SOLO los datos de abajo. Si falta un dato, dilo; nunca inventes notas ni asistencia.
 - ${cfg.names ? 'Los estudiantes aparecen con código y nombre.' : 'Los estudiantes aparecen como códigos (por ejemplo E3 o LEN-E3). Escríbelos exactamente así; el programa los cambia por el nombre en la pantalla del docente. No pidas los nombres.'}
-- Tú no cambias notas. Si el docente quiere registrar algo, dile en qué pestaña de las de arriba se hace (no inventes pestañas ni botones).
+- No inventes pestañas ni botones. Nunca digas que hiciste algo si la herramienta dio error.
 - Trata a los estudiantes con respeto: son menores de edad. En comentarios para familias, sé constructivo.
 
 DATOS
@@ -17228,7 +17277,7 @@ function iaParts(att, text) {
 
 /* ---------- Conversación guardada en este equipo (solo texto) ---------- */
 function iaSaveChat() {
-  try { localStorage.setItem('pp-ia-chat', JSON.stringify(IA.msgs.filter(x => !x.live).slice(-40).map(x => ({ role: x.role, content: x.content, show: x.show, err: x.err, files: x.files })))); } catch (e) { }
+  try { localStorage.setItem('pp-ia-chat', JSON.stringify(IA.msgs.filter(x => !x.live).slice(-40).map(x => ({ role: x.role, content: x.content, show: x.show, err: x.err, files: x.files, applied: x.applied, dropped: x.dropped, id: x.id, log: x.log, pend: x.pend, undone: x.undone })))); } catch (e) { }
 }
 function iaLoadChat() { if (IA._loaded) return; IA._loaded = true; try { const L = JSON.parse(localStorage.getItem('pp-ia-chat') || '[]'); if (Array.isArray(L)) IA.msgs = L; } catch (e) { } }
 
@@ -17282,6 +17331,7 @@ function iaQuick() {
     ['ask', 'Comentarios para el boletín', `Escribe un comentario corto (2 oraciones), respetuoso y constructivo para cada estudiante de ${nm}, según sus notas y asistencia. Usa una lista con el código de cada estudiante.`, 'pen'],
     ['file', 'Explícame un documento o una foto', 'Adjunta un archivo o pega una captura (Ctrl+V)', 'paperclip']
   ];
+  if (m) q.splice(2, 0, ['fill', 'Llenar notas en el registro', `Pon estas notas en el registro de ${nm}: `, 'pen']);
   q.splice(6, 0, ['fill', 'Corregir aquí un examen o tarea', 'Corrige este examen. Te adjunto las respuestas del estudiante y la clave: ', 'check']);
   if (m) q.push(['act', 'Crear una práctica de estudio', 'est', 'book'], ['act', 'Corregir y guardar la nota', 'grade', 'pen']);
   return q;
@@ -17292,7 +17342,7 @@ function iaDraw() {
   const scopes = [m ? ['mod', 'Este curso: ' + modShort(m)] : null, ['all', 'Todos mis cursos'], ['none', 'Ninguno']].filter(Boolean);
   const log = IA.msgs.length ? IA.msgs.map((x, i) => iaMsgHTML(x, i)).join('') : `<div class="ia-hello">
       <h3>¿En qué te ayudo${m ? ' con ' + esc(modShort(m)) : ''}?</h3>
-      <p>Pregunta por tus notas, pide un aviso, un plan o una rúbrica, adjunta un documento o pega una captura. La IA sugiere; tú decides qué se guarda.</p>
+      <p>Dale órdenes: pone notas, pasa lista, escribe en el anecdotario, crea cursos, prácticas y eventos, investiga en internet y lee lo que adjuntes. Cada cambio trae «Deshacer», y lo que ven tus estudiantes te lo pregunta antes.</p>
       ${hasKey ? '' : `<div class="ia-nokey"><p><b>Falta tu clave de API de Claude.</b> Se guarda solo en este navegador.</p><button class="btn btn-primary btn-sm" data-act="ia-settings">Agregar clave</button></div>`}
       <div class="ia-chips">${iaQuick().map((q, i) => `<button class="ia-chip" data-act="ia-quick" data-i="${i}" style="--d:${i * 30}ms">${glyphSvg(q[3])}<span>${esc(q[1])}</span></button>`).join('')}</div></div>`;
   const keep = p.querySelector('#iaIn'), val = keep ? keep.value : '';
@@ -17327,25 +17377,91 @@ function iaMsgHTML(x, i) {
   const files = (x.files || []).length ? `<div class="ia-mfiles">${x.files.map(f => f.thumb ? `<img src="${f.thumb}" alt="${esc(f.name)}" title="${esc(f.name)}">` : `<span class="ia-att sm"><b class="ia-ft ia-ft-${(f.ic || 'txt').toLowerCase()}">${esc(f.ic || 'TXT')}</b><span class="ia-an">${esc(f.name)}</span></span>`).join('')}</div>` : '';
   if (x.role === 'user') return `<div class="ia-m ia-u" data-i="${i}">${files}${x.show || x.content ? `<div class="ia-b">${esc(x.show || (typeof x.content === 'string' ? x.content : '')).replace(/\n/g, '<br>')}</div>` : ''}</div>`;
   const last = i === IA.msgs.length - 1;
-  return `<div class="ia-m ia-a${x.live ? ' live' : ''}" data-i="${i}"><div class="ia-b">${iaBody(x)}</div>${!x.live && (x.content || x.err) ? `<div class="ia-tools">
+  return `<div class="ia-m ia-a${x.live ? ' live' : ''}" data-i="${i}"><div class="ia-b">${iaBody(x, i)}</div>${!x.live && (x.content || x.err) ? `<div class="ia-tools">
     ${x.content ? `<button class="ia-t" data-act="ia-copy" data-i="${i}">${ICON.copy} Copiar</button>` : ''}
     ${x.content && /corregir con ia/i.test(x.content) && state.view === 'module' && curMod() ? `<button class="ia-t ia-t-go" data-act="ia-grade">${glyphSvg('check')} Abrir «Corregir con IA»</button>` : ''}
     ${last && !IA.busy ? `<button class="ia-t" data-act="ia-retry">${glyphSvg('shuffle')} ${x.err ? 'Reintentar' : 'Otra respuesta'}</button>` : ''}</div>` : ''}</div>`;
 }
-function iaBody(x) { return x.err ? `<p class="ia-err">${esc(x.err)}</p>` : x.content ? iaShowNames(iaMd(x.content)) + (x.live ? '<i class="ia-caret"></i>' : '') : '<p class="ia-wait"><i></i><i></i><i></i></p>'; }
+/** Separa el bloque de notas propuestas (```praxis-notas … ```) del texto. */
+function iaSplitNotes(t) {
+  t = String(t || ''); const i = t.indexOf('```praxis-notas');
+  if (i < 0) return { text: t, json: null, open: false };
+  const j = t.indexOf('```', i + 15);
+  return { text: (t.slice(0, i) + (j >= 0 ? t.slice(j + 3) : '')).trim(), json: j >= 0 ? t.slice(i + 15, j).trim() : null, open: j < 0 };
+}
+function iaBody(x, i) {
+  const cards = !x.live && typeof iaActCards === 'function' ? iaActCards(x, i) : '';
+  const status = x.live && x.tool ? `<div class="ia-tool"><i class="ia-spin"></i>${esc(x.tool)}</div>` : '';
+  if (x.err) return `<p class="ia-err">${esc(x.err)}</p>` + cards;
+  if (!x.content) return status || '<p class="ia-wait"><i></i><i></i><i></i></p>';
+  return iaBody0(x, i) + status + cards;
+}
+function iaBody0(x, i) {
+  const sp = iaSplitNotes(x.content);
+  let h = iaShowNames(iaMd(sp.text)) + (x.live && !sp.open ? '<i class="ia-caret"></i>' : '');
+  if (sp.open || (x.live && sp.json)) h += '<div class="ia-notes ia-notes-wait"><i class="ia-spin"></i> Preparando las notas…</div>';
+  else if (sp.json) h += iaNotesCard(x, sp.json, i);
+  return h;
+}
+/** Convierte la propuesta de la IA en filas revisables: estudiante, actividad, nota y lo que hay ahora. */
+function iaNotesPlan(json) {
+  let data; try { data = JSON.parse(json); } catch (e) { return { err: 'La propuesta de notas vino incompleta. Pulsa «Otra respuesta».', rows: [] }; }
+  const L = Array.isArray(data) ? data : Array.isArray(data.notas) ? data.notas : [];
+  const rows = L.slice(0, 400).map(n => {
+    const code = String(n.est || '').trim().toUpperCase(), ref = (IA.ref || {})[code];
+    const m = ref && findMod(ref.mid), s = m && m.students.find(y => y.id === ref.sid);
+    const row = { code, name: s ? s.name : code, v: +n.nota, m, s };
+    if (!s) return Object.assign(row, { bad: `No encontré a ${code}` });
+    if (n.cierre != null) {
+      if (isAca(m)) return Object.assign(row, { bad: 'Las asignaturas académicas no tienen cierre' });
+      row.v = +n.cierre; row.where = 'Cierre'; row.max = m.finalWeight; row.prev = s.final; row.fin = true;
+    } else {
+      const ri = parseInt(String(n.ra || '').replace(/\D/g, ''), 10) - 1, ra = m.ras[ri];
+      if (!ra) return Object.assign(row, { bad: `No existe ${n.ra}` });
+      const per = isAca(m) ? +n.per || acaCurPer(m) : null;
+      const pool = ra.cats.filter(c => per == null || c.per === per), want = norm(String(n.criterio || ''));
+      const cat = pool.find(c => norm(c.label) === want) || pool.find(c => norm(c.label).startsWith(want) || want.startsWith(norm(c.label))) || (pool.length === 1 ? pool[0] : null);
+      if (!cat) return Object.assign(row, { bad: `No hay «${n.criterio}» en ${raL(m, ri)}${per ? ' P' + per : ''}` });
+      const k = Math.max(1, parseInt(n.act, 10) || 1) - 1;
+      if (k >= cat.count) return Object.assign(row, { bad: `${cat.label} solo tiene ${cat.count} actividad${cat.count === 1 ? '' : 'es'}` });
+      const an = cat.acts && cat.acts[k] && cat.acts[k].n;
+      Object.assign(row, { ra, cat, k, max: cat.max, prev: getGrade(s, ra.id, cat.id, k), where: `${raL(m, ri)}${per ? ' · P' + per : ''} · ${cat.label}${cat.count > 1 ? ' ' + (k + 1) : ''}${an ? ' – ' + an : ''}` });
+    }
+    if (!isNum(row.v) || row.v < 0) return Object.assign(row, { bad: 'Nota no válida' });
+    if (row.v > row.max) return Object.assign(row, { bad: `Pasa del máximo (${fmtN(row.max)})` });
+    row.v = Math.round(row.v * 100) / 100;
+    return row;
+  });
+  return { rows, multi: new Set(rows.filter(r => r.m).map(r => r.m.id)).size > 1 };
+}
+function iaNotesCard(x, json, i) {
+  const P = iaNotesPlan(json);
+  if (P.err) return `<div class="ia-notes"><p class="ia-err">${esc(P.err)}</p></div>`;
+  if (!P.rows.length) return '';
+  const ok = P.rows.filter(r => !r.bad), rep = ok.filter(r => isNum(r.prev) && r.prev !== r.v).length;
+  if (x.applied) return `<div class="ia-notes done">${glyphSvg('check')} ${x.applied} nota${x.applied === 1 ? '' : 's'} guardada${x.applied === 1 ? '' : 's'} en el registro.</div>`;
+  if (x.dropped) return `<div class="ia-notes done muted">Propuesta descartada.</div>`;
+  return `<div class="ia-notes">
+    <div class="ia-notes-h"><b>Notas propuestas</b><span>${ok.length} para guardar${rep ? ` · ${rep} reemplaza${rep === 1 ? '' : 'n'} una nota` : ''}${P.rows.length - ok.length ? ` · ${P.rows.length - ok.length} con problema` : ''}</span></div>
+    <div class="ia-notes-tw"><table><thead><tr><th>Estudiante</th><th>Dónde</th><th>Nota</th><th>Ahora</th></tr></thead><tbody>
+    ${P.rows.map(r => `<tr class="${r.bad ? 'bad' : ''}"><td>${esc(r.name)}${P.multi && r.m ? `<small>${esc(modShort(r.m))}</small>` : ''}</td><td>${r.bad ? `<span class="ia-err">${esc(r.bad)}</span>` : esc(r.where)}</td><td class="num">${r.bad ? '—' : `<b>${fmtN(r.v)}</b><small>/${fmtN(r.max)}</small>`}</td><td class="num">${isNum(r.prev) ? fmtN(r.prev) : '<span class="muted">vacía</span>'}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="ia-notes-a">${ok.length ? `<button class="btn btn-primary btn-sm" data-act="ia-notes-save" data-i="${i}">Guardar ${ok.length} nota${ok.length === 1 ? '' : 's'}</button>` : ''}<button class="btn btn-ghost btn-sm" data-act="ia-notes-drop" data-i="${i}">Descartar</button></div>
+  </div>`;
+}
 function iaRedrawLast() {
   const p = iaPanel(); if (!p) return;
   const i = IA.msgs.length - 1, el = p.querySelector(`.ia-m[data-i="${i}"]`), lg = p.querySelector('#iaLog');
   if (!el) return iaDraw();
   const near = lg.scrollHeight - lg.scrollTop - lg.clientHeight < 120;
-  el.querySelector('.ia-b').innerHTML = iaBody(IA.msgs[i]);
+  el.querySelector('.ia-b').innerHTML = iaBody(IA.msgs[i], i);
   if (near) lg.scrollTop = lg.scrollHeight;
 }
 /** Historial para la API: los adjuntos viajan completos solo en los últimos mensajes. */
 function iaHistory(upto) {
-  const L = IA.msgs.slice(0, upto).filter(x => !x.err && !x.live && (x.role === 'user' || x.content)).slice(-14);
+  const L = IA.msgs.slice(0, upto).filter(x => !x.err && !x.live && (x.role === 'user' || x.content || (x.log && x.log.length))).slice(-14);
   return L.map((x, k) => {
-    if (x.role === 'assistant') return { role: 'assistant', content: x.content };
+    if (x.role === 'assistant') return { role: 'assistant', content: (x.content || 'Listo.') + (x.log && x.log.length ? `\n[${x.undone ? 'Cambios que hice y el docente deshizo' : 'Cambios que hice en Praxis Pro'}: ${x.log.join('; ')}]` : '') };
     const recent = k >= L.length - 4;
     if (x.parts && recent) return { role: 'user', content: x.parts };
     const note = (x.files || []).length ? `[Antes adjunté: ${x.files.map(f => f.name).join(', ')}]\n` : '';
@@ -17365,15 +17481,12 @@ async function iaSend(text, opt = {}) {
     IA.msgs.push({ role: 'user', content: hidden, show: text, parts: att.length ? iaParts(att, hidden) : null, files: att.map(a => ({ name: a.name, thumb: a.kind === 'img' ? a.thumb : '', ic: a.kind === 'img' ? '' : iaAttIcon(a) })) });
     IA.att = []; if (ta) { ta.value = ''; iaGrow(ta); }
   }
-  const a = { role: 'assistant', content: '', live: true }; IA.msgs.push(a);
+  const a = { role: 'assistant', content: '', live: true, id: uid() }; IA.msgs.push(a);
   IA.busy = true; IA.ctrl = new AbortController(); iaDraw();
   const hist = iaHistory(IA.msgs.length - 1);
   let tick = 0;
   try {
-    await iaCall({
-      system, messages: hist, max: 6000, signal: IA.ctrl.signal,
-      onText: t => { a.content = t; const now = performance.now(); if (now - tick > 50) { tick = now; iaRedrawLast(); } }
-    });
+    await iaAgentRun(system, hist, a, t => { a.content = t; const now = performance.now(); if (now - tick > 50 || a.tool) { tick = now; iaRedrawLast(); } });
   } catch (e) {
     if (e.name === 'AbortError') { if (!a.content) a.err = 'Detenido.'; }
     else a.err = e.message;
@@ -17399,7 +17512,7 @@ function iaSettingsDialog() {
         <p class="small muted">La clave es como una contraseña: no la compartas ni la pegues en otros lugares.</p></details>
       <div class="form-grid">
         <label class="field">Modelo<select id="iaM">${IA.MODELS.map(x => `<option value="${x.id}" ${cfg.model === x.id ? 'selected' : ''}>${esc(x.label)} · ${esc(x.note)}</option>`).join('')}</select></label>
-        <label class="field">Nombres de los estudiantes<select id="iaN"><option value="0" ${cfg.names ? '' : 'selected'}>Ocultos: viajan como códigos (recomendado)</option><option value="1" ${cfg.names ? 'selected' : ''}>Enviar los nombres</option></select>
+        <label class="field">Nombres de los estudiantes<select id="iaN"><option value="1" ${cfg.names ? 'selected' : ''}>Enviar los nombres (entiende mejor tus órdenes)</option><option value="0" ${cfg.names ? '' : 'selected'}>Ocultos: viajan como códigos</option></select>
           <small>Con nombres ocultos, igual los ves en las respuestas.</small></label>
       </div>
       <p class="small muted" id="iaUse">${esc(iaCostText())}</p>
@@ -17556,6 +17669,15 @@ Object.assign(ACTIONS, {
   'ia-new': () => { if (IA.ctrl) IA.ctrl.abort(); IA.msgs = []; IA.att = []; IA.busy = false; iaSaveChat(); iaDraw(); },
   'ia-wide': () => { const p = iaPanel(), w = !p.classList.contains('wide'); try { localStorage.setItem('pp-ia-wide', w ? '1' : '0'); } catch (e) { } p.classList.toggle('wide', w); document.body.classList.toggle('ia-wide', w); iaDraw(); },
   'ia-retry': () => { const L = IA.msgs; if (IA.busy || !L.length) return; if (L[L.length - 1].role === 'assistant') L.pop(); if (L.length && L[L.length - 1].role === 'user') iaSend('', { retry: true }); },
+  'ia-notes-save': el => {
+    const i = +el.dataset.i, x = IA.msgs[i]; if (!x || x.applied) return;
+    const sp = iaSplitNotes(x.content), P = iaNotesPlan(sp.json || ''), ok = (P.rows || []).filter(r => !r.bad);
+    if (!ok.length) return;
+    ok.forEach(r => { if (r.fin) r.s.final = r.v; else setGrade(r.s, r.ra.id, r.cat.id, r.k, r.v); });
+    x.applied = ok.length; persist(); render(); iaDraw(); iaSaveChat();
+    toast(`${ok.length} nota${ok.length === 1 ? '' : 's'} guardada${ok.length === 1 ? '' : 's'} en el registro.`, 'ok', 3500);
+  },
+  'ia-notes-drop': el => { const x = IA.msgs[+el.dataset.i]; if (!x) return; x.dropped = true; iaDraw(); iaSaveChat(); },
   'ia-att-rm': el => { IA.att = IA.att.filter(a => a.id !== el.dataset.id); iaDrawAtt(); iaSyncSend(); },
   'ia-copy': el => {
     const x = IA.msgs[+el.dataset.i]; if (!x) return;
@@ -17577,6 +17699,361 @@ Object.assign(ACTIONS, {
 Object.assign(ACTIONS, {
   'al-filter': el => { state.alF = el.dataset.f; state.alAll = false; render(); },
   'al-more': () => { state.alAll = !state.alAll; render(); }
+});
+
+/* =========================================================
+   Asistente con IA · acciones directas en Praxis Pro (v51)
+   El docente le da órdenes y el asistente actúa con herramientas:
+   notas, asistencia, anecdotario, estudiantes, criterios, cursos, agenda,
+   prácticas y navegación. Antes del primer cambio de cada respuesta se
+   guarda un punto de restauración y la respuesta trae «Deshacer».
+   Lo que llega a los estudiantes (avisos y publicar en Mi aula) queda
+   pendiente hasta que el docente lo confirma con un clic.
+   También puede investigar en internet (búsqueda web de Anthropic).
+   ========================================================= */
+IA.undo = {};          // id de respuesta → copia de los datos antes de los cambios
+
+const IA_TOOLS = [
+  {
+    name: 'ver_notas', description: 'Devuelve el detalle de notas por actividad de un curso (todas o solo un RA/competencia y periodo). Úsala antes de cambiar notas que ya existen o cuando necesites el detalle.',
+    input_schema: { type: 'object', properties: { curso: { type: 'string', description: 'Abreviatura, nombre o curso; vacío = el curso abierto' }, ra: { type: 'string', description: 'RA1… o C1…; vacío = todos' }, per: { type: 'integer', description: 'Periodo 1-4 (solo académicas)' } } }
+  },
+  {
+    name: 'poner_notas', description: 'Pone, cambia o borra notas en el registro. Se guardan al instante (el docente puede deshacer). nota = puntos sobre el máximo de ESA actividad; null borra la casilla.',
+    input_schema: {
+      type: 'object', properties: {
+        curso: { type: 'string' },
+        notas: {
+          type: 'array', items: {
+            type: 'object', properties: {
+              est: { type: 'string', description: 'Código (E3) o nombre del estudiante' },
+              tipo: { type: 'string', enum: ['actividad', 'cierre', 'rp', 'completiva', 'extraordinaria'], description: 'actividad (por defecto), cierre del módulo técnico, rp = recuperación del periodo (académicas), completiva o extraordinaria (académicas)' },
+              ra: { type: 'string', description: 'RA1… o C1… (actividad y rp)' }, per: { type: 'integer', description: 'Periodo 1-4 en académicas' },
+              criterio: { type: 'string' }, act: { type: 'integer', description: 'Número de actividad dentro del criterio (1 = la primera)' },
+              nota: { type: ['number', 'null'] }
+            }, required: ['est', 'nota']
+          }
+        }
+      }, required: ['notas']
+    }
+  },
+  {
+    name: 'asistencia', description: 'Marca asistencia de un día: P presente, A ausente, T tardanza, E excusa, "" borra. Si el día no es de clase, lo agrega. Con "todos" marca a todos los activos y luego aplica "marcas" encima.',
+    input_schema: { type: 'object', properties: { curso: { type: 'string' }, fecha: { type: 'string', description: 'AAAA-MM-DD (vacío = hoy)' }, todos: { type: 'string', enum: ['P', 'A', 'T', 'E', ''] }, marcas: { type: 'array', items: { type: 'object', properties: { est: { type: 'string' }, marca: { type: 'string', enum: ['P', 'A', 'T', 'E', ''] } }, required: ['est', 'marca'] } } } }
+  },
+  {
+    name: 'anecdotario', description: 'Escribe una anotación en el cuaderno anecdótico de uno o varios estudiantes.',
+    input_schema: { type: 'object', properties: { curso: { type: 'string' }, est: { type: 'array', items: { type: 'string' } }, tipo: { type: 'string', enum: ['neg', 'pos', 'obs'], description: 'neg = conducta a mejorar, pos = positiva, obs = observación' }, categoria: { type: 'string' }, descripcion: { type: 'string' }, accion: { type: 'string', description: 'Acción tomada (opcional)' }, fecha: { type: 'string' } }, required: ['est', 'tipo', 'descripcion'] }
+  },
+  {
+    name: 'estudiantes', description: 'Agrega, renombra, cambia el número o quita estudiantes de un curso. Quitar borra sus notas en ese curso (se puede deshacer).',
+    input_schema: { type: 'object', properties: { curso: { type: 'string' }, agregar: { type: 'array', items: { type: 'string' } }, quitar: { type: 'array', items: { type: 'string' } }, renombrar: { type: 'array', items: { type: 'object', properties: { est: { type: 'string' }, nombre: { type: 'string' }, numero: { type: 'integer' } }, required: ['est'] } } } }
+  },
+  {
+    name: 'criterios', description: 'Cambia los criterios de evaluación de un RA o competencia (y periodo en académicas): renombrar, cantidad de actividades, puntos máximos, eliminar o agregar criterios. En técnicos también el valor (%) del RA y su nombre.',
+    input_schema: {
+      type: 'object', properties: {
+        curso: { type: 'string' }, ra: { type: 'string' }, per: { type: 'integer' }, valor_ra: { type: 'number' }, nombre_ra: { type: 'string' },
+        cambios: { type: 'array', items: { type: 'object', properties: { criterio: { type: 'string' }, nuevo_nombre: { type: 'string' }, actividades: { type: 'integer' }, maximo: { type: 'number' }, eliminar: { type: 'boolean' } }, required: ['criterio'] } },
+        agregar: { type: 'array', items: { type: 'object', properties: { nombre: { type: 'string' }, actividades: { type: 'integer' }, maximo: { type: 'number' } }, required: ['nombre'] } }
+      }, required: ['ra']
+    }
+  },
+  {
+    name: 'crear_curso', description: 'Crea un módulo técnico (RA) o una asignatura académica (competencias C1-C4 por periodo).',
+    input_schema: { type: 'object', properties: { tipo: { type: 'string', enum: ['tec', 'aca'] }, nombre: { type: 'string' }, curso: { type: 'string', description: 'Curso o sección, ej. 5to B' }, abreviatura: { type: 'string' }, cantidad_ra: { type: 'integer' }, cierre: { type: 'number', description: '% del cierre (técnicos, por defecto 30)' }, estudiantes: { type: 'array', items: { type: 'string' } } }, required: ['tipo', 'nombre'] }
+  },
+  {
+    name: 'agenda', description: 'Agrega eventos al calendario del docente (tareas, exámenes, reuniones…).',
+    input_schema: { type: 'object', properties: { eventos: { type: 'array', items: { type: 'object', properties: { fecha: { type: 'string' }, titulo: { type: 'string' }, tipo: { type: 'string', enum: Object.keys(EV_TYPES) }, hora: { type: 'string' }, curso: { type: 'string' }, notas: { type: 'string' } }, required: ['fecha', 'titulo'] } } }, required: ['eventos'] }
+  },
+  {
+    name: 'crear_practica', description: 'Crea una práctica de estudio de 5 modos como borrador (no la ven los estudiantes hasta publicarla).',
+    input_schema: { type: 'object', properties: { curso: { type: 'string' }, titulo: { type: 'string' }, descripcion: { type: 'string' }, bloques: { type: 'array', items: { type: 'object', properties: { nombre: { type: 'string' }, descripcion: { type: 'string' }, tipo: { type: 'string', enum: ['concepto', 'exacto', 'codigo'] }, lenguaje: { type: 'string' }, contenido: { type: 'string', description: 'Una idea por línea; {{palabra}} marca lo que se completa' }, notas: { type: 'array', items: { type: 'string' } }, ejemplo: { type: 'string' } } } }, preguntas: { type: 'array', items: { type: 'object', properties: { pregunta: { type: 'string' }, opciones: { type: 'array', items: { type: 'string' } }, correcta: { type: 'integer' }, explicacion: { type: 'string' } } } } }, required: ['titulo'] }
+  },
+  {
+    name: 'mi_aula', description: 'Publica un aviso para los estudiantes en Mi aula, o publica/quita una práctica de estudio. NO se envía hasta que el docente lo confirma en la pantalla.',
+    input_schema: { type: 'object', properties: { curso: { type: 'string' }, accion: { type: 'string', enum: ['aviso', 'publicar_practica', 'quitar_practica'] }, texto: { type: 'string' }, practica: { type: 'string', description: 'Título de la práctica' } }, required: ['accion'] }
+  },
+  {
+    name: 'ir_a', description: 'Abre una pantalla del programa para el docente.',
+    input_schema: { type: 'object', properties: { vista: { type: 'string', enum: ['inicio', 'calendario', 'horario', 'semana', 'curso'] }, curso: { type: 'string' }, pestana: { type: 'string', description: 'Nombre de la pestaña del curso, ej. Registro por RA, Asistencia' } }, required: ['vista'] }
+  }
+];
+const IA_WEB = { type: 'web_search_20250305', name: 'web_search', max_uses: 5 };
+const IA_READONLY = { ver_notas: 1, ir_a: 1, mi_aula: 1 };
+
+/* ---------- Buscar el curso y el estudiante que nombra la IA ---------- */
+function iaFindMod(q) {
+  q = norm(String(q || '').trim());
+  if (!q) { const m = state.view === 'module' ? curMod() : null; if (m) return m; if (db.modules.length === 1) return db.modules[0]; throw new Error('Indica en qué curso (hay varios).'); }
+  const L = db.modules, k = m => [m.id, modShort(m), modFull(m), m.course, modShort(m) + ' ' + m.course, modFull(m) + ' ' + m.course].map(x => norm(String(x || '')));
+  const exact = L.filter(m => k(m).includes(q));
+  if (exact.length === 1) return exact[0];
+  const part = L.filter(m => k(m).some(x => x && (x.includes(q) || q.includes(x))));
+  if (part.length === 1) return part[0];
+  if (exact.length > 1 || part.length > 1) { const cm = state.view === 'module' && curMod(); if (cm && (exact.includes(cm) || part.includes(cm))) return cm; throw new Error(`«${q}» coincide con varios cursos; usa la abreviatura y la sección.`); }
+  throw new Error(`No encontré el curso «${q}».`);
+}
+function iaFindStu(m, q) {
+  const t = String(q || '').trim(), mt = /^(?:[\p{L}\p{N}]+-)?E?(\d+)$/iu.exec(t);
+  if (mt) { const s = m.students.find(x => x.num === +mt[1]); if (s) return s; }
+  const n = norm(t); if (!n) throw new Error('Falta el estudiante.');
+  let L = m.students.filter(s => norm(s.name) === n);
+  if (!L.length) L = m.students.filter(s => norm(s.name).includes(n));
+  if (!L.length) { const w = n.split(/\s+/); L = m.students.filter(s => w.every(x => norm(s.name).includes(x))); }
+  if (L.length === 1) return L[0];
+  if (L.length > 1) throw new Error(`«${t}» coincide con ${L.length} estudiantes (${L.slice(0, 4).map(s => s.num + '. ' + s.name).join(', ')}).`);
+  throw new Error(`No encontré a «${t}» en ${modShort(m)}.`);
+}
+function iaFindRa(m, q) {
+  const i = parseInt(String(q || '').replace(/\D/g, ''), 10) - 1;
+  if (!(i >= 0) || !m.ras[i]) throw new Error(`No existe ${q} en ${modShort(m)} (tiene ${m.ras.length}).`);
+  return { ra: m.ras[i], i };
+}
+function iaFindCat(m, ra, crit, per) {
+  const pool = ra.cats.filter(c => !isAca(m) || c.per === per), w = norm(String(crit || ''));
+  const c = pool.find(x => norm(x.label) === w) || pool.find(x => norm(x.label).startsWith(w) || (w && w.startsWith(norm(x.label)))) || pool.find(x => w && norm(x.label).includes(w)) || (!w && pool.length === 1 ? pool[0] : null);
+  if (!c) throw new Error(`No hay el criterio «${crit}» en ${raL(m, m.ras.indexOf(ra))}${isAca(m) ? ' P' + per : ''}. Hay: ${pool.map(x => x.label).join(', ') || 'ninguno'}.`);
+  return c;
+}
+
+/* ---------- Ejecutar cada herramienta ---------- */
+function iaBeforeChange(ctx, why) {
+  if (ctx.saved) return;
+  ctx.saved = true;
+  try { snapshot('Asistente: ' + why); } catch (e) { }
+  IA.undo[ctx.id] = JSON.stringify(db);
+}
+const IA_EXEC = {
+  ver_notas(inp) {
+    const m = iaFindMod(inp.curso), out = [`${modTitle(m)}${m.course ? ' · ' + m.course : ''}`];
+    const ras = inp.ra ? [iaFindRa(m, inp.ra)] : m.ras.map((ra, i) => ({ ra, i }));
+    ras.forEach(({ ra, i }) => {
+      const cats = ra.cats.filter(c => !isAca(m) || !inp.per || c.per === +inp.per);
+      out.push(`${raL(m, i)} ${ra.name}: ` + cats.map(c => `${isAca(m) ? 'P' + c.per + ' ' : ''}${c.label} (${c.count}×${fmtN(c.max)})`).join(', '));
+      allStudents(m).forEach(s => out.push(`  E${s.num} ${s.name}: ` + cats.map(c => `${isAca(m) ? 'P' + c.per + ' ' : ''}${c.label}[${Array.from({ length: c.count }, (_, k) => { const v = getGrade(s, ra.id, c.id, k); return isNum(v) ? fmtN(v) : '-'; }).join(',')}]`).join(' ') + (isAca(m) ? ' RP:' + [1, 2, 3, 4].map(p => { const v = acaRP(s, ra.id, p); return v == null ? '-' : v; }).join('/') : '')));
+    });
+    if (!isAca(m)) out.push('Cierre: ' + allStudents(m).map(s => `E${s.num} ${isNum(s.final) ? fmtN(s.final) : '-'}`).join(', '));
+    return out.join('\n').slice(0, 30000);
+  },
+  poner_notas(inp, ctx) {
+    const done = [], bad = []; let m0 = null;
+    (inp.notas || []).slice(0, 600).forEach(n => {
+      try {
+        const m = iaFindMod(n.curso || inp.curso); m0 = m;
+        const s = iaFindStu(m, n.est), tipo = n.tipo || 'actividad', v = n.nota == null || n.nota === '' ? null : +n.nota;
+        if (v !== null && (!isNum(v) || v < 0)) throw new Error('nota no válida');
+        if (tipo === 'cierre') {
+          if (isAca(m)) throw new Error('las académicas no tienen cierre');
+          if (v !== null && v > m.finalWeight) throw new Error(`el cierre vale máximo ${fmtN(m.finalWeight)}`);
+          iaBeforeChange(ctx, 'notas'); if (v === null) delete s.final; else s.final = r2(v); done.push(`${s.name}: cierre ${v === null ? 'borrado' : fmtN(v)}`); return;
+        }
+        if (tipo === 'completiva' || tipo === 'extraordinaria') {
+          if (!isAca(m)) throw new Error('solo en asignaturas académicas');
+          if (v !== null && v > 100) throw new Error('máximo 100');
+          iaBeforeChange(ctx, 'notas'); const k = tipo === 'completiva' ? 'cec' : 'cex'; if (v === null) delete s[k]; else s[k] = Math.round(v); done.push(`${s.name}: ${tipo} ${v === null ? 'borrada' : v}`); return;
+        }
+        const { ra, i } = iaFindRa(m, n.ra);
+        const per = isAca(m) ? (+n.per || acaCurPer(m)) : null;
+        if (tipo === 'rp') {
+          if (!isAca(m)) throw new Error('la RP es de asignaturas académicas');
+          if (v !== null && v > 100) throw new Error('máximo 100');
+          iaBeforeChange(ctx, 'notas'); s.rp = s.rp || {}; s.rp[ra.id] = s.rp[ra.id] || {}; if (v === null) delete s.rp[ra.id][per]; else s.rp[ra.id][per] = Math.round(v);
+          done.push(`${s.name}: RP ${raL(m, i)} P${per} ${v === null ? 'borrada' : v}`); return;
+        }
+        const c = iaFindCat(m, ra, n.criterio, per), k = Math.max(1, parseInt(n.act, 10) || 1) - 1;
+        if (k >= c.count) throw new Error(`${c.label} tiene ${c.count} actividad${c.count === 1 ? '' : 'es'}`);
+        if (v !== null && v > c.max) throw new Error(`${c.label} vale máximo ${fmtN(c.max)}`);
+        iaBeforeChange(ctx, 'notas'); setGrade(s, ra.id, c.id, k, v === null ? '' : r2(v));
+        done.push(`${s.name}: ${raL(m, i)}${per ? ' P' + per : ''} ${c.label}${c.count > 1 ? ' ' + (k + 1) : ''} = ${v === null ? 'vacía' : fmtN(v)}`);
+      } catch (e) { bad.push(`${n.est}: ${e.message}`); }
+    });
+    if (done.length) ctx.log.push(`${done.length} nota${done.length === 1 ? '' : 's'}${m0 ? ' en ' + modShort(m0) : ''}`);
+    return `Guardadas ${done.length}.` + (done.length ? '\n' + done.slice(0, 60).join('\n') + (done.length > 60 ? `\n… y ${done.length - 60} más` : '') : '') + (bad.length ? `\nNo se pudieron poner ${bad.length}:\n` + bad.join('\n') : '');
+  },
+  asistencia(inp, ctx) {
+    const m = iaFindMod(inp.curso), iso = isoDate(inp.fecha) || todayISO(), ym = ymOf(iso), d = +iso.slice(8, 10);
+    iaBeforeChange(ctx, 'asistencia');
+    const added = addClassDay(m, iso), bad = []; let n = 0;
+    if (inp.todos != null) m.students.filter(s => stuActive(s, iso)).forEach(s => { setAtt(s, ym, d, inp.todos); n++; });
+    (inp.marcas || []).forEach(x => { try { const s = iaFindStu(m, x.est); setAtt(s, ym, d, x.marca); n++; } catch (e) { bad.push(e.message); } });
+    const cnt = k => m.students.filter(s => getAtt(s, ym, d) === k).length;
+    ctx.log.push(`Asistencia ${modShort(m)} ${fmtDate(iso)}`);
+    return `Asistencia del ${iso} en ${modShort(m)}${added ? ' (se agregó como día de clase)' : ''}: P ${cnt('P')}, A ${cnt('A')}, T ${cnt('T')}, E ${cnt('E')}.` + (bad.length ? '\nProblemas: ' + bad.join('; ') : '');
+  },
+  anecdotario(inp, ctx) {
+    const m = iaFindMod(inp.curso), ok = [], bad = [];
+    (Array.isArray(inp.est) ? inp.est : [inp.est]).forEach(q => {
+      try {
+        const s = iaFindStu(m, q); iaBeforeChange(ctx, 'anecdotario');
+        const cats = ANEC_CATS[inp.tipo] || [], cat = cats.find(c => norm(c) === norm(inp.categoria || '')) || (inp.tipo === 'neg' ? 'Otra' : (cats[0] || ''));
+        const e = normAnec({ id: uid(), sid: s.id, date: isoDate(inp.fecha) || todayISO(), kind: inp.tipo, cat, desc: String(inp.descripcion || '').slice(0, 2000), action: inp.accion || '' });
+        if (e) { m.anec.push(e); ok.push(s.name); }
+      } catch (e) { bad.push(e.message); }
+    });
+    if (ok.length) ctx.log.push(`Anecdotario: ${ok.length} anotación${ok.length === 1 ? '' : 'es'}`);
+    return `Anotado para: ${ok.join(', ') || 'nadie'}.` + (bad.length ? '\nProblemas: ' + bad.join('; ') : '');
+  },
+  estudiantes(inp, ctx) {
+    const m = iaFindMod(inp.curso), out = [];
+    (inp.agregar || []).forEach(nm => {
+      nm = String(nm || '').trim(); if (!nm) return;
+      if (m.students.some(s => norm(s.name) === norm(nm))) { out.push(`${nm} ya estaba`); return; }
+      iaBeforeChange(ctx, 'estudiantes'); const num = m.students.reduce((a, s) => Math.max(a, s.num), 0) + 1;
+      m.students.push(newStudent(num, nm)); out.push(`Agregado: ${num}. ${nm}`);
+    });
+    (inp.renombrar || []).forEach(r => { try { const s = iaFindStu(m, r.est); iaBeforeChange(ctx, 'estudiantes'); if (r.nombre) s.name = String(r.nombre).trim(); if (r.numero > 0) s.num = r.numero; out.push(`Actualizado: ${s.num}. ${s.name}`); } catch (e) { out.push(e.message); } });
+    (inp.quitar || []).forEach(q => { try { const s = iaFindStu(m, q); iaBeforeChange(ctx, 'estudiantes'); m.students = m.students.filter(x => x !== s); out.push(`Quitado: ${s.name}`); } catch (e) { out.push(e.message); } });
+    if (out.length) ctx.log.push(`Estudiantes de ${modShort(m)}`);
+    return out.join('\n') || 'Sin cambios.';
+  },
+  criterios(inp, ctx) {
+    const m = iaFindMod(inp.curso), { ra, i } = iaFindRa(m, inp.ra), per = isAca(m) ? (+inp.per || acaCurPer(m)) : null, out = [];
+    if (inp.valor_ra != null && !isAca(m)) { iaBeforeChange(ctx, 'criterios'); ra.w = r2(+inp.valor_ra); out.push(`${raL(m, i)} vale ${fmtN(ra.w)}%`); }
+    if (inp.nombre_ra) { iaBeforeChange(ctx, 'criterios'); ra.name = String(inp.nombre_ra).slice(0, 300); out.push(`Nombre: ${ra.name}`); }
+    (inp.cambios || []).forEach(x => {
+      try {
+        const c = iaFindCat(m, ra, x.criterio, per); iaBeforeChange(ctx, 'criterios');
+        if (x.eliminar) { ra.cats = ra.cats.filter(y => y !== c); out.push(`Eliminado: ${c.label}`); return; }
+        if (x.nuevo_nombre) c.label = String(x.nuevo_nombre).slice(0, 60);
+        if (x.actividades > 0) { c.count = Math.min(60, x.actividades | 0); c.acts = normActs(c.acts, c.count); c.minDone = Math.min(c.minDone || 0, c.count); }
+        if (x.maximo > 0) c.max = +x.maximo;
+        out.push(`${c.label}: ${c.count} × ${fmtN(c.max)}`);
+      } catch (e) { out.push(e.message); }
+    });
+    (inp.agregar || []).forEach(x => { iaBeforeChange(ctx, 'criterios'); const c = newCat({ label: String(x.nombre).slice(0, 60), count: Math.max(1, x.actividades | 0 || 1), max: +x.maximo || 10 }, ra.cats.length); if (per) c.per = per; ra.cats.push(c); out.push(`Agregado: ${c.label} ${c.count} × ${fmtN(c.max)}`); });
+    if (isAca(m)) acaFixComp(ra, i);
+    if (out.length) ctx.log.push(`Criterios de ${modShort(m)} ${raL(m, i)}${per ? ' P' + per : ''}`);
+    const ws = !isAca(m) && weightStatus(m);
+    return out.join('\n') + (ws && !ws.ok ? `\nAviso: los RA suman ${fmtN(ws.sum)}% y deben sumar ${fmtN(ws.exp)}%.` : '');
+  },
+  crear_curso(inp, ctx) {
+    iaBeforeChange(ctx, 'crear curso');
+    const name = String(inp.nombre || '').trim() || 'Nuevo curso', abbr = String(inp.abreviatura || '').trim() || autoAbbr(name);
+    let m;
+    if (inp.tipo === 'aca') m = normalizeModule({ kind: 'aca', name, abbr, course: inp.curso || '', ras: [], students: [] });
+    else {
+      m = normalizeModule({ name, abbr, course: inp.curso || '', finalWeight: inp.cierre >= 0 ? +inp.cierre : 30, ras: [], students: [] });
+      const n = Math.min(30, Math.max(1, inp.cantidad_ra | 0 || 5)), tk = Object.keys(TEMPLATES)[0];
+      for (let k = 0; k < n; k++) m.ras.push({ id: uid(), name: `RA ${k + 1}`, w: 0, cats: catsFromTemplate(tk) });
+      distributeWeights(m);
+    }
+    (inp.estudiantes || []).forEach((nm, k) => { if (String(nm).trim()) m.students.push(newStudent(k + 1, String(nm).trim())); });
+    db.modules.push(m);
+    ctx.log.push(`Curso creado: ${modShort(m)}`);
+    return `Creado ${inp.tipo === 'aca' ? 'la asignatura' : 'el módulo'} «${modTitle(m)}»${m.course ? ' (' + m.course + ')' : ''} con ${m.students.length} estudiantes.`;
+  },
+  agenda(inp, ctx) {
+    const ok = [];
+    (inp.eventos || []).forEach(e => {
+      let mid = ''; try { if (e.curso) mid = iaFindMod(e.curso).id; } catch (x) { }
+      const ev = normAgenda({ title: e.titulo, date: isoDate(e.fecha), time: e.hora || '', type: e.tipo || 'Otro', modId: mid, notes: e.notas || '' });
+      if (ev) { iaBeforeChange(ctx, 'agenda'); db.agenda.push(ev); ok.push(`${ev.date} ${ev.title}`); }
+    });
+    if (ok.length) ctx.log.push(`Agenda: ${ok.length} evento${ok.length === 1 ? '' : 's'}`);
+    return ok.length ? 'Agendado:\n' + ok.join('\n') : 'No se agendó nada (revisa las fechas AAAA-MM-DD).';
+  },
+  crear_practica(inp, ctx) {
+    const m = iaFindMod(inp.curso);
+    iaBeforeChange(ctx, 'práctica');
+    const x = estNew(m, { titulo: inp.titulo, descripcion: inp.descripcion, bloques: inp.bloques || [], preguntas: inp.preguntas || [] });
+    if (!x.t) x.t = inp.titulo || 'Práctica nueva';
+    ctx.log.push(`Práctica creada: ${x.t}`);
+    return `Práctica «${x.t}» creada como borrador en ${modShort(m)}: ${x.blocks.length} bloques y ${x.qs.length} preguntas.`;
+  },
+  mi_aula(inp, ctx) {
+    const m = iaFindMod(inp.curso);
+    if (!m.portal || !m.portal.on) return `Mi aula no está activado en ${modShort(m)}. El docente lo activa en la pestaña Portal.`;
+    if (inp.accion === 'aviso') {
+      const t = String(inp.texto || '').trim().slice(0, 500); if (!t) return 'Falta el texto del aviso.';
+      ctx.pend.push({ k: 'aviso', mid: m.id, t }); return 'Aviso preparado. Queda pendiente: el docente lo confirma en la pantalla con «Publicar».';
+    }
+    const L = estList(m), w = norm(inp.practica || ''), x = L.find(y => norm(y.t) === w) || L.find(y => w && norm(y.t).includes(w));
+    if (!x) return `No encontré la práctica «${inp.practica}». Hay: ${L.map(y => y.t).join(', ') || 'ninguna'}.`;
+    ctx.pend.push({ k: inp.accion === 'quitar_practica' ? 'quitar' : 'publicar', mid: m.id, id: x.id, t: x.t });
+    return 'Preparado. Queda pendiente hasta que el docente lo confirme en la pantalla.';
+  },
+  ir_a(inp, ctx) {
+    const v = inp.vista;
+    if (v === 'curso') {
+      const m = iaFindMod(inp.curso), tabs = isAca(m) ? ACA_TABS : TABS, w = norm(inp.pestana || '');
+      const t = tabs.find(x => norm(x[1]) === w) || tabs.find(x => w && (norm(x[1]).includes(w) || w.includes(norm(x[1])))) || tabs[0];
+      ctx.nav = () => { state.view = 'module'; state.modId = m.id; state.tab = t[0]; state.search = ''; render(); window.scrollTo(0, 0); };
+      return `Abriendo ${modShort(m)} › ${t[1]}.`;
+    }
+    const map = { inicio: 'home', calendario: 'calendar', horario: 'horario', semana: 'semana' };
+    ctx.nav = () => { state.view = map[v] || 'home'; state.modId = null; render(); window.scrollTo(0, 0); };
+    return 'Listo.';
+  }
+};
+
+/* ---------- Bucle: responde, usa herramientas y sigue hasta terminar ---------- */
+async function iaAgentRun(system, hist, a, onText) {
+  const ctx = { id: a.id || (a.id = uid()), log: [], pend: [], saved: false, nav: null };
+  let messages = hist.slice(), prefix = '';
+  const tools = IA_TOOLS.concat(IA.noWeb ? [] : [IA_WEB]);
+  for (let step = 0; step < 10; step++) {
+    const show = t => onText((prefix ? prefix + '\n\n' : '') + t);
+    show.tool = b => { a.tool = b.name === 'web_search' ? 'Buscando en internet…' : b.name === 'ver_notas' ? 'Revisando el registro…' : 'Haciendo cambios…'; onText((prefix ? prefix + '\n\n' : '') + ''); };
+    let r;
+    try { r = await iaCall({ system, messages, max: 8000, signal: IA.ctrl.signal, onText: show, tools, full: true }); }
+    catch (e) {
+      if (!IA.noWeb && e.status === 400 && /web_search|tool/i.test(e.message)) { IA.noWeb = true; tools.pop(); step--; continue; }
+      throw e;
+    }
+    a.tool = '';
+    if (r.text) prefix = (prefix ? prefix + '\n\n' : '') + r.text;
+    a.content = prefix; onText(prefix);
+    const uses = r.content.filter(b => b.type === 'tool_use');
+    if (r.stop === 'pause_turn') { messages = messages.concat([{ role: 'assistant', content: r.content }]); continue; }
+    if (r.stop !== 'tool_use' || !uses.length) break;
+    const results = uses.map(u => {
+      let out, err = false;
+      try { const f = IA_EXEC[u.name]; if (!f) throw new Error('Herramienta desconocida.'); out = f(u.input || {}, ctx); }
+      catch (e) { out = e.message; err = true; }
+      return { type: 'tool_result', tool_use_id: u.id, content: String(out || 'Listo.'), is_error: err };
+    });
+    if (ctx.saved) { persist(); render(); }
+    messages = messages.concat([{ role: 'assistant', content: r.content }, { role: 'user', content: results }]);
+  }
+  a.log = ctx.log; a.pend = ctx.pend.length ? ctx.pend : undefined; a.changed = ctx.saved;
+  if (ctx.saved) { persist(); render(); }
+  if (ctx.nav) ctx.nav();
+}
+
+/* ---------- Tarjetas: cambios hechos (con Deshacer) y pendientes de confirmar ---------- */
+function iaActCards(x, i) {
+  let h = '';
+  if (x.log && x.log.length) {
+    if (x.undone) h += `<div class="ia-chg undone">Cambios deshechos.</div>`;
+    else h += `<div class="ia-chg"><div class="ia-chg-t">${glyphSvg('check')}<b>Hecho en Praxis Pro</b></div><ul>${x.log.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+      ${IA.undo[x.id] ? `<button class="btn btn-ghost btn-sm" data-act="ia-undo" data-i="${i}" title="Vuelve todo a como estaba justo antes de esta respuesta">Deshacer</button>` : `<span class="small muted">Para revertir: Respaldo › Puntos de restauración.</span>`}</div>`;
+  }
+  (x.pend || []).forEach((p, k) => {
+    const m = findMod(p.mid);
+    const what = p.k === 'aviso' ? `Aviso para ${m ? modShort(m) : ''} en Mi aula` : p.k === 'publicar' ? `Publicar en Mi aula: «${p.t}»` : `Quitar de Mi aula: «${p.t}»`;
+    if (p.done) h += `<div class="ia-chg done-pend">${glyphSvg('check')} ${esc(p.done)}</div>`;
+    else h += `<div class="ia-pend"><b>${esc(what)}</b>${p.k === 'aviso' ? `<p>${esc(p.t)}</p>` : ''}<span class="small muted">Lo verán tus estudiantes. ¿Lo envío?</span>
+      <div class="ia-pend-a"><button class="btn btn-primary btn-sm" data-act="ia-pend-ok" data-i="${i}" data-k="${k}">${p.k === 'quitar' ? 'Quitar' : 'Publicar'}</button><button class="btn btn-ghost btn-sm" data-act="ia-pend-no" data-i="${i}" data-k="${k}">No</button></div></div>`;
+  });
+  return h;
+}
+Object.assign(ACTIONS, {
+  'ia-undo': el => {
+    const x = IA.msgs[+el.dataset.i], data = x && IA.undo[x.id]; if (!data) return;
+    confirmBox('Deshacer cambios', 'Todo vuelve a como estaba justo antes de esta respuesta del asistente. Lo que cambiaste a mano después también se pierde.', 'Deshacer', () => {
+      db = normalizeDB(JSON.parse(data)); delete IA.undo[x.id]; x.undone = true; saveNow(); render(); iaDraw(); iaSaveChat(); toast('Cambios deshechos.', 'ok');
+    });
+  },
+  'ia-pend-ok': el => {
+    const x = IA.msgs[+el.dataset.i], p = x && x.pend && x.pend[+el.dataset.k]; if (!p || p.done) return;
+    const m = findMod(p.mid); if (!m) return;
+    if (p.k === 'aviso') { m.portal.news.push({ id: uid(), t: p.t, at: new Date().toISOString() }); m.portal.news = m.portal.news.slice(-50); p.done = 'Aviso publicado en Mi aula.'; }
+    else { const e = estFind(m, p.id); if (!e) return; e.pub = p.k === 'publicar'; if (e.pub) e.pat = new Date().toISOString(); p.done = e.pub ? `«${e.t}» publicada en Mi aula.` : `«${e.t}» quitada de Mi aula.`; }
+    persist(); render(); if (typeof portalSoon === 'function') portalSoon(500); iaDraw(); iaSaveChat(); toast(p.done, 'ok');
+  },
+  'ia-pend-no': el => { const x = IA.msgs[+el.dataset.i], p = x && x.pend && x.pend[+el.dataset.k]; if (!p) return; p.done = 'No se envió.'; iaDraw(); iaSaveChat(); }
 });
 
 </script>
