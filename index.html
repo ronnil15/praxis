@@ -2627,6 +2627,61 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px color-mix(in s
 .pt-agenda .pt-formfoot .btn-primary { margin-right: auto; }
 .pt-agst { margin: .6rem 0 0; }
 .pt-item a, .pt-item > div { min-width: 0; overflow-wrap: anywhere; }
+/* v46: asignaturas académicas (MINERD) */
+.nm-kind { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.nm-k { display: flex; gap: .6rem; align-items: flex-start; border: 1.5px solid var(--border); border-radius: 12px; padding: .75rem .85rem; cursor: pointer; background: var(--surface); }
+.nm-k:has(input:checked) { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+.nm-k input { margin-top: .2rem; accent-color: var(--primary); }
+.nm-k b { display: block; font-size: .95rem; }
+.nm-k small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.35; margin-top: .15rem; }
+.grid .out.low, .grid input.cell.low, .tbl .low { color: var(--bad); }
+.grid .rp-h { background: color-mix(in srgb, var(--risk) 10%, var(--surface-2)); }
+input.cell.rp-cell { border-style: dashed; }
+input.cell.rp-cell.filled { border-style: solid; background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
+input.cell.rp-need { border-color: var(--risk); background: color-mix(in srgb, var(--risk) 9%, var(--surface)); }
+.aca-grid .cat-h { white-space: nowrap; }
+.aca-sheet td, .aca-sheet th { padding-left: .15rem; padding-right: .15rem; }
+.aca-sheet input.cell { width: 52px; }
+.aca-sheet .out { min-width: 44px; padding: 0 .35rem; }
+.rp-ci .ci-h b { color: var(--risk); }
+.aca-final { justify-content: space-between; }
+.aca-final .aca-cx { display: flex; flex-direction: column; gap: .25rem; min-width: 190px; }
+.aca-final .aca-cx > span { font-size: .72rem; font-weight: 700; text-transform: uppercase; opacity: .75; }
+.aca-final .aca-cx small { opacity: .8; }
+.aca-final .aca-cx b { color: #fbbf24; font-size: 1rem; }
+.aca-final .big { margin: .2rem 0; }
+@media print { .rp-aca th, .rp-aca td { font-size: 6.6pt; padding: 2px 2px; } }
+.aca-card .ra-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .5rem; }
+.aca-card .cat-row { margin: 0; border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem; }
+.aca-card .cat-items { flex: 1; }
+.aca-card .cat-row { grid-template-columns: 52px minmax(0, 1fr) auto; }
+/* v46: prácticas de estudio */
+.est-hero { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; justify-content: space-between; margin-bottom: 1rem; }
+.est-hero > div:first-child { flex: 1 1 420px; }
+.est-hero h2 { margin-bottom: .3rem; }
+.est-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: .8rem; }
+.est-card { padding: 1rem; display: flex; flex-direction: column; gap: .8rem; }
+.est-top { display: flex; gap: .7rem; align-items: flex-start; }
+.est-ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--primary-light); color: var(--primary); flex: none; }
+.est-ic svg { width: 20px; height: 20px; }
+.est-tt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.est-tt b { font-size: 1rem; overflow-wrap: anywhere; }
+.est-acts { gap: .35rem; }
+.est-ed-top { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+.est-blk, .est-q { padding: .9rem 1rem; margin-bottom: .8rem; }
+.est-blk-h { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: .6rem; }
+.est-blk-h > input[type=text] { flex: 1 1 260px; font-weight: 700; }
+.est-blk-h select { width: auto; }
+.est-blk-b { display: flex; flex-direction: column; gap: .6rem; }
+.est-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: .6rem; }
+textarea.est-code { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .86rem; background: #1e1e1e; color: #d4d4d4; border-color: #333; tab-size: 4; }
+.est-ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .45rem; margin-bottom: .6rem; }
+.est-op { display: flex; align-items: center; gap: .45rem; border: 1.5px solid var(--border); border-radius: 10px; padding: .3rem .5rem; }
+.est-op.on { border-color: var(--ok); background: var(--ok-bg); }
+.est-op input[type=radio] { accent-color: var(--ok); width: 18px; height: 18px; flex: none; }
+.est-op b { font-size: .8rem; color: var(--muted); }
+.est-op input[type=text] { flex: 1; border: 0; background: transparent; min-width: 0; padding: .35rem .2rem; }
+#estPlay { min-height: 300px; }
 
 </style>
 <style id="pageStyle">@page { size: landscape; margin: 0; }</style>
@@ -2836,6 +2891,10 @@ function normalizeModule(m) {
   nm.aulaPins = typeof normAulaPins === 'function' ? normAulaPins(nm.aulaPins) : (nm.aulaPins || {});
   nm.portal = typeof normPortal === 'function' ? normPortal(nm.portal) : (nm.portal || {});
   nm.aulaArch = typeof normAulaArch === 'function' ? normAulaArch(nm.aulaArch) : (Array.isArray(nm.aulaArch) ? nm.aulaArch : []);
+  nm.estudio = Array.isArray(nm.estudio) ? nm.estudio.filter(x => x && x.id && Array.isArray(x.blocks) && Array.isArray(x.qs)) : [];
+  if (!Array.isArray(nm.estDel)) delete nm.estDel;
+  nm.kind = nm.kind === 'aca' ? 'aca' : 'tec';
+  if (nm.kind === 'aca') { nm.finalWeight = 0; nm.requireAllRA = false; if (!Array.isArray(nm.ras) || !nm.ras.length) nm.ras = acaDefaultComps(); }
   nm.ras = (Array.isArray(nm.ras) ? nm.ras : []).map((r, i) => {
     const nr = Object.assign({ id: uid(), name: `RA ${i + 1}`, w: 0, cats: [] }, r);
     nr.id = String(nr.id);
@@ -2850,8 +2909,10 @@ function normalizeModule(m) {
       if (!CAT_COLORS.includes(nc.color)) nc.color = CAT_COLORS[ci % CAT_COLORS.length];
       nc.minDone = Math.max(0, Math.min(nc.count, parseInt(nc.minDone, 10) || 0));
       nc.acts = normActs(nc.acts, nc.count);
+      if (nc.per) nc.per = Math.max(1, Math.min(4, parseInt(nc.per, 10) || 1));
       return nc;
     });
+    if (nm.kind === 'aca') acaFixComp(nr, i);
     return nr;
   });
   nm.students = (Array.isArray(nm.students) ? nm.students : []).map((s, i) => {
@@ -2863,6 +2924,7 @@ function normalizeModule(m) {
     if (!ns.g || typeof ns.g !== 'object') ns.g = {};
     ns.att = normAtt(ns.att);
     ns.rec = normRec(ns.rec);
+    if (nm.kind === 'aca') acaNormStu(ns);
     return ns;
   });
   return nm;
@@ -3025,6 +3087,7 @@ const RA_STATUS = {
 const raMin = (m, ra) => isNum(ra.minPct) ? ra.minPct : m.raPass;
 /** Una actividad cuenta como «realizada» si tiene una nota mayor que 0. */
 function calcRA(m, s, ra) {
+  if (m.kind === 'aca') return calcComp(m, s, ra);
   let obt = 0, max = 0, filled = 0, total = 0;
   const g = s.g[ra.id] || {};
   const missing = [];
@@ -3077,6 +3140,7 @@ function calcCat(s, ra, c) {
   return { obt, filled, max: c.count * c.max };
 }
 function calcStudent(m, s) {
+  if (m.kind === 'aca') return calcStudentAca(m, s);
   let acc = 0, filled = 0, slots = 0;
   const ras = m.ras.map(ra => { const x = calcRA(m, s, ra); acc += x.pts; filled += x.filled; slots += x.total; return x; });
   const finalSet = isNum(s.final);
@@ -3089,6 +3153,7 @@ function calcStudent(m, s) {
 function statusOf(r) {
   const st = db.settings;
   const total = typeof r === 'number' ? r : r.total;
+  if (typeof r === 'object' && r.aca) return acaStatus(r);
   if (total >= st.pass) {
     if (typeof r === 'object' && r.raBlock) return { cls: 'risk', label: 'RA pendientes' };
     return { cls: 'ok', label: 'Aprobado' };
@@ -3113,12 +3178,14 @@ function moduleStats(m) {
   return { res, n, avg: n ? sum / n : 0, ap, rk, rp, progress: slots ? filled / slots : 0, raAvg, raOkCount };
 }
 function weightIssue(m) {
+  if (m.kind === 'aca') return null;
   const sum = m.ras.reduce((a, r) => a + (+r.w || 0), 0);
   const exp = 100 - m.finalWeight;
   return Math.abs(sum - exp) > 0.05 ? { sum: r2(sum), exp: r2(exp) } : null;
 }
 /** Estado de la suma de valores de los RA frente a lo que deben sumar (100 − cierre). */
 function weightStatus(m) {
+  if (m.kind === 'aca') return { sum: 100, exp: 100, diff: 0, ok: true };
   const sum = r2(m.ras.reduce((a, r) => a + (+r.w || 0), 0));
   const exp = r2(100 - m.finalWeight);
   const diff = r2(sum - exp);
@@ -3142,6 +3209,109 @@ function distributeWeights(m) {
   const total = 100 - m.finalWeight;
   const base = Math.floor((total / n) * 100) / 100;
   m.ras.forEach((r, i) => { r.w = i === n - 1 ? r2(total - base * (n - 1)) : base; });
+}
+
+
+/* =========================================================
+   Asignaturas académicas (registro de grado del MINERD)
+   4 grupos de competencias (C1–C4) · P1–P4 con recuperación pedagógica (RP) ·
+   promedio por competencia (PC) · Calificación Final = promedio de las 4 ·
+   Completiva = 50 % CF + 50 % evaluación · Extraordinaria = 30 % CF + 70 % evaluación
+   ========================================================= */
+const ACA_COMPS = [
+  { short: 'Comunicativa', name: 'Comunicativa' },
+  { short: 'Pensamiento lógico · Resolución de problemas', name: 'Pensamiento lógico, creativo y crítico · Resolución de problemas' },
+  { short: 'Científica y tecnológica · Ambiental y de la salud', name: 'Científica y tecnológica · Ambiental y de la salud' },
+  { short: 'Ética y ciudadana · Desarrollo personal y espiritual', name: 'Ética y ciudadana · Desarrollo personal y espiritual' }
+];
+const ACA_PER_COLORS = ['blue', 'green', 'orange', 'violet'];
+const isAca = m => !!m && m.kind === 'aca';
+/** Etiqueta corta de un RA o competencia: «RA 3» o «C3». */
+function raL(m, i) { return isAca(m) ? `C${i + 1}` : `RA ${i + 1}`; }
+function raLs(m, i) { return isAca(m) ? `C${i + 1}` : `RA${i + 1}`; }
+/** Palabra para la unidad de evaluación: «RA» o «competencia». */
+function unitWord(m, plural) { return isAca(m) ? (plural ? 'competencias' : 'competencia') : 'RA'; }
+function acaPerCat(per) { return { id: uid(), label: 'P' + per, per, count: 1, max: 100, color: ACA_PER_COLORS[per - 1], minDone: 0, acts: normActs([], 1) }; }
+function acaDefaultComps() { return ACA_COMPS.map(c => ({ id: uid(), name: c.name, w: 25, desc: '', cats: [1, 2, 3, 4].map(acaPerCat) })); }
+/** Cada competencia tiene exactamente sus 4 periodos (P1–P4). */
+function acaFixComp(ra, i) {
+  ra.w = 25; ra.minPct = null;
+  const byPer = {};
+  ra.cats.forEach(c => { const p = c.per || (/^P([1-4])$/.test(c.label) ? +c.label[1] : 0); if (p && !byPer[p]) { c.per = p; byPer[p] = c; } });
+  ra.cats = [1, 2, 3, 4].map(p => { const c = byPer[p] || acaPerCat(p); c.label = 'P' + p; c.color = ACA_PER_COLORS[p - 1]; return c; });
+}
+function acaNormStu(s) {
+  const rp = {};
+  if (s.rp && typeof s.rp === 'object') Object.keys(s.rp).forEach(k => { const o = s.rp[k]; if (o && typeof o === 'object') { const x = {}; [1, 2, 3, 4].forEach(p => { if (isNum(o[p])) x[p] = Math.max(0, Math.min(100, +o[p])); }); if (Object.keys(x).length) rp[k] = x; } });
+  s.rp = rp;
+  ['cec', 'cex', 'ces'].forEach(k => { if (!isNum(s[k])) s[k] = ''; else s[k] = Math.max(0, Math.min(100, +s[k])); });
+}
+/** Periodo actual según el calendario escolar (1–4); fuera del año, el último que ya empezó. */
+function acaCurPer() {
+  try {
+    const t = todayISO(), ps = (db.cal && db.cal.periods) || [];
+    let cur = 1;
+    ps.slice(0, 4).forEach((p, i) => { if (p.start && p.start <= t) cur = i + 1; });
+    return cur;
+  } catch (e) { return 1; }
+}
+/** Nota de un periodo a partir de sus actividades (0–100). Con una sola actividad de 100 es la nota directa. */
+function acaPerGrade(m, s, ra, c) {
+  const a = (s.g[ra.id] && s.g[ra.id][c.id]) || [];
+  let obt = 0, max = 0, f = 0;
+  for (let i = 0; i < c.count; i++) {
+    if (isNum(a[i])) { obt += a[i]; max += c.max; f++; }
+    else if (m.blankMode === 'zero') max += c.max;
+  }
+  const direct = c.count === 1 && c.max === 100;
+  const p = f ? (direct ? obt : Math.round(obt / max * 100)) : null;
+  return { p, f, total: c.count };
+}
+function acaRP(s, raId, per) { const o = s.rp && s.rp[raId]; return o && isNum(o[per]) ? o[per] : null; }
+function calcComp(m, s, ra) {
+  const per = ra.cats.map(c => {
+    const g = acaPerGrade(m, s, ra, c), rp = acaRP(s, ra.id, c.per);
+    const eff = rp !== null ? Math.max(rp, g.p === null ? 0 : g.p) : g.p;
+    return { per: c.per, cat: c, p: g.p, rp, eff, f: g.f, total: g.total, low: g.p !== null && g.p < m.raPass };
+  });
+  const done = per.filter(x => x.eff !== null);
+  const filled = per.reduce((a, x) => a + x.f, 0), total = per.reduce((a, x) => a + x.total, 0);
+  let pc = null;
+  if (m.blankMode === 'zero') pc = r1(per.reduce((a, x) => a + (x.eff || 0), 0) / 4);
+  else if (done.length) pc = r1(done.reduce((a, x) => a + x.eff, 0) / done.length);
+  const min = m.raPass;
+  let status;
+  if (pc === null) status = 'pend';
+  else if (pc >= min - 1e-9) status = 'ok';
+  else if (m.blankMode === 'ignore' && done.length < 4) status = 'proc';
+  else status = 'no';
+  const pct = pc === null ? 0 : pc / 100;
+  return { aca: true, per, pc, obt: pc === null ? 0 : pc, max: 100, pct, pts: pc === null ? 0 : pc, filled, total, status, pctOk: pc !== null && pc >= min, min, missing: [], origPct: pct, rec: null, periodsDone: done.length };
+}
+function r1(n) { return Math.round(n * 10) / 10; }
+function calcStudentAca(m, s) {
+  const ras = m.ras.map(ra => calcComp(m, s, ra));
+  const vals = ras.filter(x => x.pc !== null).map(x => x.pc);
+  const n = m.blankMode === 'zero' ? ras.length : vals.length;
+  const cfRaw = n ? (m.blankMode === 'zero' ? ras.reduce((a, x) => a + (x.pc || 0), 0) : vals.reduce((a, v) => a + v, 0)) / n : 0;
+  const cf = n ? Math.round(cfRaw) : 0;
+  const pass = m.raPass;
+  const ccf = n && cf < pass && isNum(s.cec) ? Math.round(cf * 0.5 + s.cec * 0.5) : null;
+  const cexf = n && cf < pass && (ccf === null || ccf < pass) && isNum(s.cex) ? Math.round(cf * 0.3 + s.cex * 0.7) : null;
+  const total = cexf !== null ? cexf : ccf !== null ? ccf : cf;
+  const filled = ras.reduce((a, x) => a + x.filled, 0), slots = ras.reduce((a, x) => a + x.total, 0);
+  const complete = ras.length > 0 && ras.every(x => x.periodsDone === 4);
+  return { aca: true, pass, ras, acc: cfRaw, fin: 0, finalSet: false, total, cf, cfRaw, ccf, cexf, n, complete, stage: cexf !== null ? 'ext' : ccf !== null ? 'comp' : 'cf', filled, slots, raOk: ras.filter(raAchieved).length, raBlock: false };
+}
+/** Situación en la asignatura: Aprobado, a completiva, a extraordinaria o Reprobado. */
+function acaStatus(r) {
+  const pass = r.pass || 70;
+  if (!r.n) return { cls: 'neutral', label: 'Sin notas' };
+  if (r.total >= pass) return { cls: 'ok', label: r.stage === 'ext' ? 'Aprobado (extraordinaria)' : r.stage === 'comp' ? 'Aprobado (completiva)' : 'Aprobado' };
+  if (!r.complete) return r.total >= db.settings.risk ? { cls: 'risk', label: 'En riesgo' } : { cls: 'bad', label: 'Bajo 70' };
+  if (r.stage === 'cf') return { cls: 'risk', label: 'A completiva' };
+  if (r.stage === 'comp') return { cls: 'risk', label: 'A extraordinaria' };
+  return { cls: 'bad', label: 'Reprobado' };
 }
 
 /* =========================================================
@@ -3437,7 +3607,7 @@ function allEvents(filterMod) {
         m.students.forEach(s => { if (isNum(getGrade(s, ra.id, c.id, i))) graded++; });
         out.push({
           src: 'act', key: `${m.id}|${ra.id}|${c.id}|${i}`, date: a.d, time: a.h || '', type: typeFromCat(c.label),
-          title: `${c.count > 1 ? c.label + ' ' + (i + 1) : c.label}${a.n ? ': ' + a.n : ''}`, sub: `RA ${ri + 1}`,
+          title: `${c.count > 1 ? c.label + ' ' + (i + 1) : c.label}${a.n ? ': ' + a.n : ''}`, sub: `${raL(m, ri)}`,
           modId: m.id, mod: m, graded, total: m.students.length, done: m.students.length > 0 && graded >= m.students.length
         });
       }
@@ -3756,7 +3926,7 @@ function modCard(m) {
         <button class="btn btn-ghost btn-icon" data-act="del-mod" data-id="${m.id}" title="Eliminar módulo">${ICON.trash}</button>
       </div>
     </div>
-    <div><h3>${esc(modFull(m))}</h3><p class="muted small">${m.course ? esc(m.course) + ' · ' : ''}${m.students.length} estudiantes · ${m.ras.length} RA</p></div>
+    <div><h3>${esc(modFull(m))}</h3><p class="muted small">${m.course ? esc(m.course) + ' · ' : ''}${m.students.length} estudiantes · ${isAca(m) ? 'Asignatura · C1–C4' : m.ras.length + ' RA'}</p></div>
     <div class="mod-metrics">
       <div class="metric"><b>${st.n ? fmt(st.avg) : '—'}</b><span>Promedio</span></div>
       <div class="metric"><b style="color:var(--ok)">${st.ap}</b><span>Aprobados</span></div>
@@ -3769,15 +3939,17 @@ function modCard(m) {
 }
 
 /* ---------- Módulo ---------- */
-const TABS = [['resumen', 'Resumen'], ['panel', 'Panel'], ['registro', 'Registro por RA'], ['estudiante', 'Por estudiante'], ['recuperacion', 'Recuperación'], ['asistencia', 'Asistencia'], ['anecdotario', 'Anecdotario'], ['aula', 'Aula'], ['portal', 'Portal'], ['herramientas', 'Herramientas'], ['planificacion', 'Planificación'], ['config', 'Configuración'], ['reportes', 'Reportes']];
+const TABS = [['resumen', 'Resumen'], ['panel', 'Panel'], ['registro', 'Registro por RA'], ['estudiante', 'Por estudiante'], ['recuperacion', 'Recuperación'], ['asistencia', 'Asistencia'], ['anecdotario', 'Anecdotario'], ['aula', 'Aula'], ['portal', 'Portal'], ['estudio', 'Prácticas de estudio'], ['herramientas', 'Herramientas'], ['planificacion', 'Planificación'], ['config', 'Configuración'], ['reportes', 'Reportes']];
 function renderModule(m) {
-  const body = { resumen: renderResumen, panel: renderPanel, registro: renderRegistro, estudiante: renderEstudiante, recuperacion: renderRecuperacion, asistencia: renderAsistencia, anecdotario: renderAnecdotario, aula: renderAula, portal: renderPortal, herramientas: renderHerramientas, planificacion: renderPlanificacion, config: renderConfig, reportes: renderReportes }[state.tab] || renderResumen;
+  const tabs = isAca(m) ? ACA_TABS : TABS;
+  if (!tabs.some(t => t[0] === state.tab)) state.tab = 'resumen';
+  const body = { resumen: renderResumen, panel: renderPanel, registro: renderRegistro, estudiante: renderEstudiante, recuperacion: renderRecuperacion, asistencia: renderAsistencia, anecdotario: renderAnecdotario, aula: renderAula, portal: renderPortal, estudio: renderEstudio, herramientas: renderHerramientas, planificacion: renderPlanificacion, config: renderConfig, reportes: renderReportes }[state.tab] || renderResumen;
   return `
   <div class="mod-head">
     <button class="btn btn-secondary btn-icon" data-act="go-home" title="Volver al panel">${ICON.back}</button>
-    <div><h1><span class="mod-abbr">${esc(modShort(m))}</span>${esc(modFull(m))}</h1><p class="muted small">${m.course ? esc(m.course) + ' · ' : ''}${m.students.length} estudiantes · ${m.ras.length} RA · Cierre ${fmtN(m.finalWeight)}%</p></div>
+    <div><h1><span class="mod-abbr">${esc(modShort(m))}</span>${esc(modFull(m))}</h1><p class="muted small">${m.course ? esc(m.course) + ' · ' : ''}${m.students.length} estudiantes · ${isAca(m) ? `Asignatura académica · 4 competencias · Periodo actual P${acaCurPer()}` : `${m.ras.length} RA · Cierre ${fmtN(m.finalWeight)}%`}</p></div>
   </div>
-  <nav class="tabs">${TABS.map(([k, l]) => `<button class="tab ${state.tab === k ? 'active' : ''}" data-act="tab" data-id="${k}">${l}</button>`).join('')}</nav>
+  <nav class="tabs">${tabs.map(([k, l]) => `<button class="tab ${state.tab === k ? 'active' : ''}" data-act="tab" data-id="${k}">${l}</button>`).join('')}</nav>
   <div class="tab-body">${body(m)}</div>`;
 }
 function weightAlert(m) {
@@ -3857,10 +4029,11 @@ function raReasonLine(x) {
 
 /* ----- Pestaña Resumen ----- */
 function renderResumen(m) {
+  if (isAca(m)) return renderResumenAca(m);
   const list = visibleStudents(m);
   const st = moduleStats(m);
   const head = `<tr><th class="num-col">No.</th><th>Estudiante</th>
-    ${m.ras.map((r, i) => `<th class="c" title="${esc(r.name)}">RA${i + 1}<br><span style="font-weight:600;text-transform:none">${fmtN(r.w)}%</span></th>`).join('')}
+    ${m.ras.map((r, i) => `<th class="c" title="${esc(r.name)}">${raLs(m, i)}<br><span style="font-weight:600;text-transform:none">${fmtN(r.w)}%</span></th>`).join('')}
     <th class="c" title="RA logrados">RA<br><span style="font-weight:600;text-transform:none">logrados</span></th>
     <th class="c" title="Puntos que suman los RA (sobre ${fmtN(100 - m.finalWeight)})">Puntos RA<br><span style="font-weight:600">de ${fmtN(100 - m.finalWeight)}</span></th>
     <th class="c">Cierre<br><span style="font-weight:600">/${fmtN(m.finalWeight)}</span></th>
@@ -3883,7 +4056,7 @@ function renderResumen(m) {
   }).join('');
   const bars = m.ras.length && st.n ? `<div class="card" style="margin-top:1rem"><div class="toolbar"><strong>Rendimiento promedio por RA</strong><span class="muted small">Logro promedio del curso y cuántos estudiantes ya lograron cada RA</span></div><div class="bars">
     ${m.ras.map((ra, i) => { const p = st.raAvg[i] * 100, col = p >= db.settings.pass ? 'var(--ok)' : p >= db.settings.risk ? '#f59e0b' : 'var(--bad)';
-      return `<div class="bar-row" title="${esc(ra.name)}"><span class="small" style="font-weight:700">RA ${i + 1}</span><div class="track"><div class="fill" style="width:${p.toFixed(1)}%;background:${col}"></div></div><span class="small tabnum r">${p.toFixed(0)}%</span><span class="small muted tabnum" style="white-space:nowrap">${st.raOkCount[i]}/${st.n} logrados</span></div>`; }).join('')}
+      return `<div class="bar-row" title="${esc(ra.name)}"><span class="small" style="font-weight:700">${raL(m, i)}</span><div class="track"><div class="fill" style="width:${p.toFixed(1)}%;background:${col}"></div></div><span class="small tabnum r">${p.toFixed(0)}%</span><span class="small muted tabnum" style="white-space:nowrap">${st.raOkCount[i]}/${st.n} logrados</span></div>`; }).join('')}
   </div></div>` : '';
 
   return `${weightAlert(m)}${statsTiles(m)}
@@ -3908,6 +4081,7 @@ function renderResumen(m) {
 
 /* ----- Pestaña Registro por RA (hoja de cálculo) ----- */
 function renderRegistro(m) {
+  if (isAca(m)) return renderRegistroAca(m);
   if (!m.ras.length) return `<div class="empty"><div class="big">🧩</div><p><strong>Este módulo aún no tiene RA.</strong></p><p class="small">Créalos en la pestaña Configuración.</p><p style="margin-top:1rem"><button class="btn btn-primary" data-act="tab" data-id="config">Ir a Configuración</button></p></div>`;
   if (!m.students.length) return `<div class="empty"><div class="big">👥</div><p><strong>No hay estudiantes.</strong></p><p style="margin-top:1rem"><button class="btn btn-primary" data-act="import-stu">${ICON.upload} Importar lista</button></p></div>`;
   let ra = findRa(m, state.raId); if (!ra) { ra = m.ras[0]; state.raId = ra.id; }
@@ -3915,7 +4089,7 @@ function renderRegistro(m) {
   const list = visibleStudents(m, 'num');
   const pts = raPoints(ra);
 
-  const chips = m.ras.map((r, i) => `<button class="chip ${r.id === ra.id ? 'active' : ''}" data-act="ra-select" data-id="${r.id}" title="${esc(r.name)}">RA ${i + 1} <small>${fmtN(r.w)}%</small></button>`).join('');
+  const chips = m.ras.map((r, i) => `<button class="chip ${r.id === ra.id ? 'active' : ''}" data-act="ra-select" data-id="${r.id}" title="${esc(r.name)}">${raL(m, i)} <small>${fmtN(r.w)}%</small></button>`).join('');
   const h1 = ra.cats.map(c => `<th class="cat-h cat-${c.color}" colspan="${c.count}">${esc(c.label)} <span style="font-weight:600;text-transform:none">· ${c.count}×${fmtN(c.max)}</span></th>`).join('');
   let col = 0;
   const h2 = ra.cats.map(c => Array.from({ length: c.count }, (_, i) => `<th class="item-h cat-${c.color}" data-act="col-menu" data-cat="${c.id}" data-idx="${i}" title="${esc(actFull(c, i))} · clic para nombrar, poner fecha o llenar la columna">${esc(itemLabel(c, i))}<small>/${fmtN(c.max)}</small>${actOf(c, i).n ? `<small class="act-n">${esc(actOf(c, i).n)}</small>` : ''}${actOf(c, i).d ? `<small>${fmtDate(actOf(c, i).d)}</small>` : ''}</th>`).join('')).join('');
@@ -3938,7 +4112,7 @@ function renderRegistro(m) {
   <div class="chips">${chips}</div>
   <div class="card">
     <div class="toolbar">
-      <div style="min-width:200px;flex:1"><strong>RA ${ri + 1}: ${esc(ra.name)}</strong><div class="muted small">Vale ${fmtN(ra.w)}% · ${raItemCount(ra)} actividades · ${fmtN(pts)} puntos en total</div><div class="small" style="color:var(--primary-dark);font-weight:600">Para lograrlo: ${esc(raRequirements(m, ra))}</div>${ra.desc ? `<div class="ra-desc">${esc(ra.desc)}</div>` : ''}</div>
+      <div style="min-width:200px;flex:1"><strong>${raL(m, ri)}: ${esc(ra.name)}</strong><div class="muted small">Vale ${fmtN(ra.w)}% · ${raItemCount(ra)} actividades · ${fmtN(pts)} puntos en total</div><div class="small" style="color:var(--primary-dark);font-weight:600">Para lograrlo: ${esc(raRequirements(m, ra))}</div>${ra.desc ? `<div class="ra-desc">${esc(ra.desc)}</div>` : ''}</div>
       ${searchBox('Filtrar estudiante…')}
       <button class="btn btn-sm btn-ok" data-act="fill" data-scope="ra" data-mode="max" title="Pone la nota máxima en todas las casillas vacías de este RA">${ICON.bolt} Vacías → máximo</button>
       <button class="btn btn-sm btn-secondary" data-act="fill" data-scope="ra" data-mode="zero" title="Pone 0 en todas las casillas vacías de este RA">Vacías → 0</button>
@@ -3956,6 +4130,7 @@ function renderRegistro(m) {
 
 /* ----- Pestaña Por estudiante ----- */
 function renderEstudiante(m) {
+  if (isAca(m)) return renderEstudianteAca(m);
   if (!m.students.length) return `<div class="empty"><div class="big">👥</div><p><strong>No hay estudiantes.</strong></p><p style="margin-top:1rem"><button class="btn btn-primary" data-act="import-stu">${ICON.upload} Importar lista</button></p></div>`;
   const list = allStudents(m);
   let s = findStu(m, state.stuId); if (!s) { s = list[0] || m.students[0]; state.stuId = s.id; }
@@ -3976,7 +4151,7 @@ function renderEstudiante(m) {
         <div class="cat-items">${items}</div><span class="cat-sum" data-out="cat:${s.id}:${ra.id}:${cat.id}">${fmtN(cs.obt)} / ${fmtN(cs.max)}</span></div>`;
     }).join('');
     return `<div class="card ra-card">
-      <div class="ra-card-head"><span class="ra-num">RA ${i + 1}</span><span class="ra-title">${esc(ra.name)}</span><span class="ra-weight">${fmtN(ra.w)}%</span>
+      <div class="ra-card-head"><span class="ra-num">${raL(m, i)}</span><span class="ra-title">${esc(ra.name)}</span><span class="ra-weight">${fmtN(ra.w)}%</span>
         <button class="btn btn-sm btn-ok" data-act="fill" data-scope="stu-ra" data-ra="${ra.id}" data-mode="max" title="Pone la nota máxima en las casillas vacías de este RA">${ICON.bolt} Máximo</button>
         <button class="btn btn-sm btn-ghost" data-act="fill" data-scope="stu-ra" data-ra="${ra.id}" data-mode="clear" title="Borra las notas de este RA para este estudiante">Vaciar</button>
         ${x.status === 'no' || x.rec ? `<button class="btn btn-sm ${x.status === 'rec' ? 'btn-ok' : 'btn-secondary'}" data-act="rec-open" data-sid="${s.id}" data-ra="${ra.id}" title="Registrar la recuperación de este RA">↺ ${x.rec ? 'Recuperación: ' + fmtN(x.rec.score) : 'Recuperación'}</button>` : ''}
@@ -4018,6 +4193,7 @@ function renderEstudiante(m) {
 
 /* ----- Pestaña Configuración ----- */
 function renderConfig(m) {
+  if (isAca(m)) return renderConfigAca(m);
   const wi = weightIssue(m);
   const sum = r2(m.ras.reduce((a, r) => a + (+r.w || 0), 0));
   const otherMods = db.modules.filter(x => x.id !== m.id && x.ras.length);
@@ -4038,7 +4214,7 @@ function renderConfig(m) {
     }).join('');
     return `<div class="card cfg-ra">
       <div class="cfg-ra-head">
-        <span class="ra-num">RA ${i + 1}</span>
+        <span class="ra-num">${raL(m, i)}</span>
         <input type="text" data-cfg-ra="${ra.id}|name" data-key="cr|${ra.id}|name" value="${esc(ra.name)}" placeholder="Nombre o descripción del RA">
         <label class="mini">Valor<div class="w-input" title="Valor del RA en la nota final"><input type="text" inputmode="decimal" data-cfg-ra="${ra.id}|w" data-key="cr|${ra.id}|w" value="${fmtN(ra.w)}"><span>%</span></div></label>
         <label class="mini">Logro mín.<div class="w-input" title="Logro mínimo para este RA. Vacío = usar el del módulo (${fmtN(m.raPass)}%)"><input type="text" inputmode="decimal" data-cfg-ra="${ra.id}|minPct" data-key="cr|${ra.id}|minPct" value="${isNum(ra.minPct) ? fmtN(ra.minPct) : ''}" placeholder="${fmtN(m.raPass)}"><span>%</span></div></label>
@@ -4112,7 +4288,8 @@ function renderConfig(m) {
 
 /* ----- Pestaña Reportes ----- */
 function renderReportes(m) {
-  const ras = m.ras.map((r, i) => `<option value="${r.id}">RA ${i + 1}: ${esc(r.name)}</option>`).join('');
+  if (isAca(m)) return renderReportesAca(m);
+  const ras = m.ras.map((r, i) => `<option value="${r.id}">${raL(m, i)}: ${esc(r.name)}</option>`).join('');
   const stus = allStudents(m).map(s => `<option value="${s.id}">${s.num}. ${esc(s.name)}</option>`).join('');
   const dis = m.students.length ? '' : 'disabled';
   return `${weightAlert(m)}
@@ -4140,7 +4317,11 @@ function renderReportes(m) {
     <div class="card rep-card"><h3>📋 Resultados de la recuperación</h3><p>Nota de cada recuperación, si el RA quedó recuperado y cómo cambió la nota final.</p>
       <button class="btn btn-primary" data-act="print-rec-res" ${dis}>Imprimir / PDF</button></div>
   </div>
-  <div class="section-head"><h2>Asistencia</h2></div>
+  ${reportesComunes(m, dis)}`;
+}
+/** Reportes de asistencia y anecdotario (iguales para módulos técnicos y asignaturas). */
+function reportesComunes(m, dis) {
+  return `<div class="section-head"><h2>Asistencia</h2></div>
   <div class="rep-grid">
     <div class="card rep-card"><h3>${ICON.cal} Registro mensual</h3><p>La planilla del mes con P, A, T y E de cada día, totales y porcentaje por estudiante.</p>
       <select id="rpAttYM">${attMonthsWithDays(m).map(x => `<option value="${x}" ${x === (state.attYM || defaultMonth()) ? 'selected' : ''}>${ymLabel(x)} (${classDays(m, x).length} días)</option>`).join('') || '<option value="">Sin días de clase</option>'}</select>
@@ -4202,6 +4383,392 @@ function renderHomeAgenda() {
     <div class="ag-cols">${block('Hoy', al.today, 'Nada agendado para hoy.')}${block('Mañana', al.tomorrow, 'Nada para mañana.')}${block('Próximos 7 días', al.week, 'Sin actividades esta semana.')}</div>
     ${pend}${over}
   </section>`;
+}
+
+/* =========================================================
+   Asignaturas académicas · pantallas (registro de grado del MINERD)
+   Usa la misma estructura de datos que los módulos técnicos:
+   cada competencia (C1–C4) es un «RA» y cada periodo (P1–P4) es un «criterio»
+   con sus actividades. La recuperación pedagógica va en s.rp[compId][periodo].
+   ========================================================= */
+const ACA_TABS = [['resumen', 'Resumen'], ['panel', 'Panel'], ['registro', 'Notas por periodo'], ['estudiante', 'Por estudiante'], ['asistencia', 'Asistencia'], ['anecdotario', 'Anecdotario'], ['aula', 'Aula'], ['portal', 'Portal'], ['estudio', 'Prácticas de estudio'], ['herramientas', 'Herramientas'], ['planificacion', 'Planificación'], ['config', 'Configuración'], ['reportes', 'Reportes']];
+
+function acaPerState(m) {
+  const v = state.acaPer;
+  return v === 'all' || (v >= 1 && v <= 4) ? v : acaCurPer();
+}
+function acaPerLabel(p) { return ['Primer', 'Segundo', 'Tercer', 'Cuarto'][p - 1] + ' periodo'; }
+/** Celda de la nota del periodo (calculada) o de la recuperación. */
+function acaVal(v) { return v === null || v === undefined || v === '' ? '—' : fmtN(v); }
+function acaLowCls(v, m) { return v !== null && v !== '' && v !== undefined && v < m.raPass ? ' low' : ''; }
+function acaPeriodDates(p) {
+  try { const x = ((db.cal && db.cal.periods) || [])[p - 1]; return x && x.start ? `${fmtDate(x.start)} – ${fmtDate(x.end)}` : ''; } catch (e) { return ''; }
+}
+function acaRpInput(m, s, ra, per, r, col, x) {
+  const v = acaRP(s, ra.id, per);
+  const need = x && x.low && v === null;
+  return `<input class="cell rp-cell${v !== null ? ' filled' : ''}${need ? ' rp-need' : ''}" data-rp="${s.id}|${ra.id}|${per}" data-key="rp|${s.id}|${ra.id}|${per}" ${r !== undefined ? `data-r="${r}" data-c="${col}"` : ''} value="${v === null ? '' : fmtN(v)}" inputmode="decimal" autocomplete="off" title="Recuperación pedagógica del P${per}: escribe la nota final del periodo después de recuperar (la del periodo más lo obtenido en la recuperación).${x && x.p !== null ? ' Nota del periodo: ' + fmtN(x.p) : ''}">`;
+}
+function acaCxInput(m, s, k, r, col) {
+  const v = s[k];
+  return `<input class="cell${isNum(v) ? ' filled' : ''}" data-cx="${s.id}|${k}" data-key="cx|${s.id}|${k}" ${r !== undefined ? `data-r="${r}" data-c="${col}"` : ''} value="${isNum(v) ? fmtN(v) : ''}" inputmode="decimal" autocomplete="off" title="${k === 'cec' ? 'Nota de la evaluación completiva (0–100)' : 'Nota de la evaluación extraordinaria (0–100)'}">`;
+}
+
+/* ----- Resumen ----- */
+function renderResumenAca(m) {
+  const list = visibleStudents(m);
+  const st = moduleStats(m);
+  const anyComp = m.students.some(s => isNum(s.cec) || isNum(s.cex));
+  const head = `<tr><th class="num-col">No.</th><th>Estudiante</th>
+    ${m.ras.map((r, i) => `<th class="c" title="${esc(r.name)}">C${i + 1}<br><span style="font-weight:600;text-transform:none">PC</span></th>`).join('')}
+    <th class="c" title="Calificación final: promedio de las 4 competencias">C.F.</th>
+    ${anyComp ? '<th class="c" title="Calificación completiva final (50 % C.F. + 50 % evaluación)">C.C.F.</th><th class="c" title="Calificación extraordinaria final (30 % C.F. + 70 % evaluación)">C.Ex.F.</th>' : ''}
+    <th class="c">Situación</th><th class="r">Acciones</th></tr>`;
+  const rows = list.map(s => {
+    const c = calcStudent(m, s), stt = statusOf(c);
+    return `<tr class="${stuGone(s) ? 'row-gone' : ''}">
+      <td class="num-col tabnum">${s.num}</td>
+      <td><div class="name-cell"><button class="link" data-act="open-stu" data-id="${s.id}" title="Calificar a este estudiante">${esc(s.name)}</button>${stuTag(s)}${copyBtn(s.name)}</div></td>
+      ${m.ras.map((ra, i) => `<td class="c tabnum small"><span data-out="pc:${s.id}:${ra.id}">${acaVal(c.ras[i].pc)}</span> <span data-out="raic:${s.id}:${ra.id}">${raIcon(c.ras[i])}</span></td>`).join('')}
+      <td class="c"><span class="pill ${c.n ? (c.cf >= m.raPass ? 'ok' : 'bad') : 'neutral'}" data-out="cf:${s.id}">${c.n ? c.cf : '—'}</span></td>
+      ${anyComp ? `<td class="c tabnum" data-out="ccf:${s.id}">${c.ccf === null ? '—' : c.ccf}</td><td class="c tabnum" data-out="cexf:${s.id}">${c.cexf === null ? '—' : c.cexf}</td>` : ''}
+      <td class="c" data-out="status:${s.id}"><span class="badge ${stt.cls}">${stt.label}</span></td>
+      <td class="r"><div class="row" style="justify-content:flex-end">
+        <button class="btn btn-ghost btn-icon" data-act="edit-stu" data-id="${s.id}" title="Editar nombre o número">${ICON.edit}</button>
+        <button class="btn btn-ghost btn-icon" style="color:var(--bad)" data-act="del-stu" data-id="${s.id}" title="Eliminar estudiante">${ICON.trash}</button>
+      </div></td></tr>`;
+  }).join('');
+  const bars = st.n ? `<div class="card" style="margin-top:1rem"><div class="toolbar"><strong>Promedio del curso por competencia</strong><span class="muted small">Promedio de las competencias (PC) y cuántos estudiantes ya alcanzan ${fmtN(m.raPass)}</span></div><div class="bars">
+    ${m.ras.map((ra, i) => { const p = st.raAvg[i] * 100, col = p >= m.raPass ? 'var(--ok)' : p >= db.settings.risk ? '#f59e0b' : 'var(--bad)';
+      return `<div class="bar-row" title="${esc(ra.name)}"><span class="small" style="font-weight:700">C${i + 1}</span><div class="track"><div class="fill" style="width:${p.toFixed(1)}%;background:${col}"></div></div><span class="small tabnum r">${p.toFixed(0)}</span><span class="small muted tabnum" style="white-space:nowrap">${st.raOkCount[i]}/${st.n} logrados</span></div>`; }).join('')}
+  </div></div>` : '';
+  return `${acaStatsTiles(m)}
+  <div class="card">
+    <div class="toolbar">
+      ${searchBox('Buscar por nombre o número…')}
+      <select id="sortSel" style="width:auto" title="Ordenar">
+        <option value="num" ${state.sort === 'num' ? 'selected' : ''}>Orden: número de lista</option>
+        <option value="name" ${state.sort === 'name' ? 'selected' : ''}>Orden: nombre</option>
+        <option value="total" ${state.sort === 'total' ? 'selected' : ''}>Orden: calificación</option>
+      </select>
+      <span class="spacer"></span>
+      ${blankModeNote(m)}
+      <button class="btn btn-secondary" data-act="copy-list" title="Copia la lista (número y nombre)">${ICON.copy} Copiar lista</button>
+      <button class="btn btn-secondary" data-act="import-stu">${ICON.upload} Importar lista</button>
+      <button class="btn btn-primary" data-act="add-stu">${ICON.plus} Agregar</button>
+    </div>
+    ${m.students.length ? `<div class="table-wrap"><table class="tbl"><thead>${head}</thead><tbody>${rows || `<tr><td colspan="12" class="c muted" style="padding:2rem">Ningún estudiante coincide con la búsqueda.</td></tr>`}</tbody></table></div>`
+      : `<div class="empty" style="margin:1rem;border-width:1px"><div class="big">👥</div><p><strong>Esta asignatura no tiene estudiantes.</strong></p><p class="small">Usa «Importar lista» para pegar todos los nombres de una vez.</p></div>`}
+  </div>${bars}
+  <p class="small muted" style="margin-top:.8rem">PC = promedio de los 4 periodos de la competencia (con la recuperación cuando la hay) · C.F. = promedio de las 4 competencias · Mínimo aprobatorio ${fmtN(m.raPass)} · Completiva: 50 % C.F. + 50 % evaluación · Extraordinaria: 30 % C.F. + 70 % evaluación.</p>`;
+}
+function acaStatsTiles(m) {
+  const st = moduleStats(m);
+  const comp = st.res.filter(r => r.n && r.cf < m.raPass).length;
+  return `<div class="stats" id="statsTiles">
+    <div class="stat pri"><span>Promedio del curso</span><b>${st.n ? fmt(st.avg) : '—'}</b></div>
+    <div class="stat ok"><span>Aprobados (≥ ${fmtN(m.raPass)})</span><b>${st.ap}</b></div>
+    <div class="stat risk"><span>Bajo ${fmtN(m.raPass)} en la C.F.</span><b>${comp}</b></div>
+    <div class="stat"><span>Periodo actual</span><b>P${acaCurPer()}</b></div>
+    <div class="stat"><span>Notas registradas</span><b>${Math.round(st.progress * 100)}%</b></div>
+  </div>`;
+}
+
+/* ----- Notas por periodo ----- */
+function renderRegistroAca(m) {
+  if (!m.students.length) return `<div class="empty"><div class="big">👥</div><p><strong>No hay estudiantes.</strong></p><p style="margin-top:1rem"><button class="btn btn-primary" data-act="import-stu">${ICON.upload} Importar lista</button></p></div>`;
+  const per = acaPerState(m), cur = acaCurPer();
+  const chips = [1, 2, 3, 4].map(p => `<button class="chip ${per === p ? 'active' : ''}" data-act="aca-per" data-id="${p}" title="${acaPerLabel(p)}${acaPeriodDates(p) ? ' · ' + acaPeriodDates(p) : ''}">P${p}${p === cur ? ' <small>actual</small>' : ''}</button>`).join('')
+    + `<button class="chip ${per === 'all' ? 'active' : ''}" data-act="aca-per" data-id="all" title="Todas las competencias y periodos, como el registro de grado">Registro completo</button>`;
+  return `<div class="chips">${chips}</div>${per === 'all' ? acaSheet(m) : acaPeriodGrid(m, per)}`;
+}
+function acaPeriodGrid(m, per) {
+  const list = visibleStudents(m, 'num');
+  const cats = m.ras.map(ra => ra.cats.find(c => c.per === per));
+  const dates = acaPeriodDates(per);
+  const h1 = m.ras.map((ra, i) => { const c = cats[i], n = c.count + (c.count > 1 ? 1 : 0) + 1; return `<th class="cat-h cat-${ACA_PER_COLORS[i]}" colspan="${n}" title="${esc(ra.name)}">C${i + 1} · ${esc(ACA_COMPS[i] ? ACA_COMPS[i].short : ra.name)}</th>`; }).join('');
+  const h2 = m.ras.map((ra, i) => {
+    const c = cats[i];
+    const acts = c.count === 1 && c.max === 100
+      ? `<th class="item-h cat-${ACA_PER_COLORS[i]}" data-act="col-menu" data-ra="${ra.id}" data-cat="${c.id}" data-idx="0" title="Nota del P${per} (0–100) · clic para poner nombre o fecha, o llenar la columna">P${per}<small>/100</small></th>`
+      : Array.from({ length: c.count }, (_, k) => `<th class="item-h cat-${ACA_PER_COLORS[i]}" data-act="col-menu" data-ra="${ra.id}" data-cat="${c.id}" data-idx="${k}" title="${esc(actFull(c, k))} · clic para nombrar, poner fecha o llenar la columna">${k + 1}<small>/${fmtN(c.max)}</small>${actOf(c, k).n ? `<small class="act-n">${esc(actOf(c, k).n)}</small>` : ''}${actOf(c, k).d ? `<small>${fmtDate(actOf(c, k).d)}</small>` : ''}</th>`).join('') + `<th class="out-h" title="Nota del periodo calculada de las actividades">P${per}</th>`;
+    return acts + `<th class="out-h rp-h" title="Recuperación pedagógica: solo para quien quedó bajo ${fmtN(m.raPass)}">RP${per}</th>`;
+  }).join('');
+  const rows = list.map((s, r) => {
+    let col = 0;
+    const c = calcStudent(m, s);
+    const cells = m.ras.map((ra, i) => {
+      const cat = cats[i], x = c.ras[i].per.find(p => p.per === per);
+      const ins = Array.from({ length: cat.count }, (_, k) => {
+        const v = getGrade(s, ra.id, cat.id, k), key = `${s.id}|${ra.id}|${cat.id}|${k}`;
+        return `<td><input class="cell${v !== '' ? ' filled' : ''}${cat.count === 1 && cat.max === 100 ? acaLowCls(v === '' ? null : v, m) : ''}" data-g="${key}" data-key="${key}" data-r="${r}" data-c="${col++}" value="${fmtN(v)}" inputmode="decimal" autocomplete="off"></td>`;
+      }).join('');
+      const pOut = cat.count === 1 && cat.max === 100 ? '' : `<td class="out${acaLowCls(x.p, m)}" data-out="per:${s.id}:${ra.id}:${per}">${acaVal(x.p)}</td>`;
+      return ins + pOut + `<td>${acaRpInput(m, s, ra, per, r, col++, x)}</td>`;
+    }).join('');
+    return `<tr class="${stuGone(s) ? 'row-gone' : ''}"><td class="sticky-num">${s.num}</td><td class="sticky-name" title="${esc(s.name)}">${esc(s.name)}${stuTag(s)}</td>${cells}
+      <td class="out" style="color:var(--primary)" data-out="cf:${s.id}">${c.n ? c.cf : '—'}</td><td class="out" data-out="status:${s.id}"><span class="badge ${statusOf(c).cls}">${statusOf(c).label}</span></td></tr>`;
+  }).join('');
+  const direct = cats.every(c => c.count === 1 && c.max === 100);
+  return `<div class="card">
+    <div class="toolbar">
+      <div style="min-width:220px;flex:1"><strong>${acaPerLabel(per)}</strong>${dates ? `<span class="muted small"> · ${dates}</span>` : ''}
+        <div class="muted small">${direct ? 'Escribe la nota de cada competencia (0 a 100).' : 'La nota del periodo sale de sus actividades.'} La casilla <b>RP</b> es para la recuperación pedagógica de quien quedó bajo ${fmtN(m.raPass)}: escribe la nota final del periodo después de recuperar.</div></div>
+      ${searchBox('Filtrar estudiante…')}
+      <button class="btn btn-sm btn-secondary" data-act="aca-acts" data-id="${per}" title="Cambia a nota directa o a varias actividades por periodo">⚙ Actividades del P${per}</button>
+    </div>
+    <div class="grid-wrap"><table class="grid aca-grid" data-grid="grid">
+      <thead><tr><th class="sticky-num" rowspan="2">No.</th><th class="sticky-name" rowspan="2">Estudiante</th>${h1}<th class="out-h" rowspan="2" title="Calificación final (promedio de las competencias con notas)">C.F.</th><th class="out-h" rowspan="2">Situación</th></tr><tr>${h2}</tr></thead>
+      <tbody>${rows || `<tr><td colspan="99" class="muted" style="padding:2rem">Ningún estudiante coincide con la búsqueda.</td></tr>`}</tbody>
+    </table></div>
+  </div>`;
+}
+/** Registro completo: P1 RP1 P2 RP2 P3 RP3 P4 RP4 y PC de cada competencia, C.F., completiva y extraordinaria. */
+function acaSheet(m) {
+  const list = visibleStudents(m, 'num');
+  const h1 = m.ras.map((ra, i) => `<th class="cat-h cat-${ACA_PER_COLORS[i]}" colspan="9" title="${esc(ra.name)}">C${i + 1} · ${esc(ACA_COMPS[i] ? ACA_COMPS[i].short : ra.name)}</th>`).join('');
+  const h2 = m.ras.map(() => [1, 2, 3, 4].map(p => `<th class="item-h">P${p}</th><th class="item-h rp-h">RP${p}</th>`).join('') + '<th class="out-h">PC</th>').join('');
+  const rows = list.map((s, r) => {
+    let col = 0;
+    const c = calcStudent(m, s);
+    const cells = m.ras.map((ra, i) => c.ras[i].per.map(x => `<td class="out${acaLowCls(x.p, m)}" data-out="per:${s.id}:${ra.id}:${x.per}">${acaVal(x.p)}</td><td>${acaRpInput(m, s, ra, x.per, r, col++, x)}</td>`).join('')
+      + `<td class="out" style="color:var(--primary)" data-out="pc:${s.id}:${ra.id}">${acaVal(c.ras[i].pc)}</td>`).join('');
+    return `<tr class="${stuGone(s) ? 'row-gone' : ''}"><td class="sticky-num">${s.num}</td><td class="sticky-name" title="${esc(s.name)}">${esc(s.name)}${stuTag(s)}</td>${cells}
+      <td class="out" style="color:var(--primary);font-size:1rem" data-out="cf:${s.id}">${c.n ? c.cf : '—'}</td>
+      <td>${acaCxInput(m, s, 'cec', r, col++)}</td><td class="out" data-out="ccf:${s.id}">${c.ccf === null ? '—' : c.ccf}</td>
+      <td>${acaCxInput(m, s, 'cex', r, col++)}</td><td class="out" data-out="cexf:${s.id}">${c.cexf === null ? '—' : c.cexf}</td>
+      <td class="out" data-out="status:${s.id}"><span class="badge ${statusOf(c).cls}">${statusOf(c).label}</span></td></tr>`;
+  }).join('');
+  return `<div class="card">
+    <div class="toolbar">
+      <div style="min-width:220px;flex:1"><strong>Registro completo</strong><div class="muted small">Igual que el registro de grado: P = nota del periodo · RP = recuperación pedagógica · PC = promedio de la competencia · C.F. = promedio de las 4. Si la C.F. queda bajo ${fmtN(m.raPass)}, escribe la evaluación completiva (C.E.C.) y, si hace falta, la extraordinaria (C.E.Ex.).</div></div>
+      ${searchBox('Filtrar estudiante…')}
+    </div>
+    <div class="grid-wrap"><table class="grid aca-grid aca-sheet" data-grid="grid">
+      <thead><tr><th class="sticky-num" rowspan="2">No.</th><th class="sticky-name" rowspan="2">Estudiante</th>${h1}<th class="out-h" rowspan="2">C.F.</th><th class="cat-h" colspan="2">Completiva</th><th class="cat-h" colspan="2">Extraordinaria</th><th class="out-h" rowspan="2">Situación</th></tr>
+      <tr>${h2}<th class="item-h" title="Calificación de la evaluación completiva">C.E.C.</th><th class="out-h" title="50 % C.F. + 50 % C.E.C.">C.C.F.</th><th class="item-h" title="Calificación de la evaluación extraordinaria">C.E.Ex.</th><th class="out-h" title="30 % C.F. + 70 % C.E.Ex.">C.Ex.F.</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="99" class="muted" style="padding:2rem">Ningún estudiante coincide con la búsqueda.</td></tr>`}</tbody>
+    </table></div>
+  </div>`;
+}
+
+/* ----- Por estudiante ----- */
+function renderEstudianteAca(m) {
+  if (!m.students.length) return `<div class="empty"><div class="big">👥</div><p><strong>No hay estudiantes.</strong></p><p style="margin-top:1rem"><button class="btn btn-primary" data-act="import-stu">${ICON.upload} Importar lista</button></p></div>`;
+  const list = allStudents(m);
+  let s = findStu(m, state.stuId); if (!s) { s = list[0]; state.stuId = s.id; }
+  const c = calcStudent(m, s), stt = statusOf(c);
+  const pos = list.findIndex(x => x.id === s.id);
+  const opts = list.map(x => `<option value="${x.id}" ${x.id === s.id ? 'selected' : ''}>${x.num}. ${esc(x.name)}</option>`).join('');
+  const cards = m.ras.map((ra, i) => {
+    const xc = c.ras[i];
+    const pers = ra.cats.map(cat => {
+      const x = xc.per.find(p => p.per === cat.per);
+      const items = Array.from({ length: cat.count }, (_, k) => {
+        const v = getGrade(s, ra.id, cat.id, k), key = `${s.id}|${ra.id}|${cat.id}|${k}`;
+        return `<label class="ci" title="${esc(actFull(cat, k))}"><span class="ci-h">${cat.count > 1 ? `<b>${k + 1}</b>` : ''}${actOf(cat, k).d ? `<em>${fmtDate(actOf(cat, k).d)}</em>` : ''}</span><input class="cell${v !== '' ? ' filled' : ''}" data-g="${key}" data-key="${key}" value="${fmtN(v)}" inputmode="decimal" autocomplete="off" title="${esc(actFull(cat, k))} (máx. ${fmtN(cat.max)})"></label>`;
+      }).join('');
+      return `<div class="cat-row cat-${cat.color}"><span class="cat-tag"><span class="cat-dot"></span>P${cat.per}${cat.count > 1 ? ` <span style="font-weight:600;opacity:.8">${cat.count} act. /${fmtN(cat.max)}</span>` : ''}</span>
+        <div class="cat-items">${items}<label class="ci rp-ci" title="Recuperación pedagógica"><span class="ci-h"><b>RP</b></span>${acaRpInput(m, s, ra, cat.per, undefined, undefined, x)}</label></div>
+        <span class="cat-sum" data-out="pereff:${s.id}:${ra.id}:${cat.per}">${acaVal(x.eff)}</span></div>`;
+    }).join('');
+    return `<div class="card ra-card aca-card">
+      <div class="ra-card-head"><span class="ra-num">C${i + 1}</span><span class="ra-title">${esc(ra.name)}</span>
+        <span class="ra-res">PC: <b data-out="pc:${s.id}:${ra.id}">${acaVal(xc.pc)}</b></span>
+        <span data-out="rabadge:${s.id}:${ra.id}">${raBadge(xc)}</span></div>
+      ${ra.desc ? `<div class="ra-desc" style="padding:.5rem 1rem 0">${esc(ra.desc)}</div>` : ''}
+      <div class="ra-body">${pers}</div>
+    </div>`;
+  }).join('');
+  return `<div class="card stu-head">
+    <div class="row-wrap">
+      <span class="badge neutral" data-out="raok-badge:${s.id}">Competencias logradas: ${c.raOk}/${m.ras.length}</span>
+      <button class="btn btn-secondary btn-sm" data-act="stu-nav" data-id="-1" ${pos <= 0 ? 'disabled' : ''}>◀ Anterior</button>
+      <select id="stuSel" style="width:auto;max-width:300px;font-weight:700">${opts}</select>
+      <button class="btn btn-secondary btn-sm" data-act="stu-nav" data-id="1" ${pos >= list.length - 1 ? 'disabled' : ''}>Siguiente ▶</button>
+      ${copyBtn(s.name, 'btn-secondary')}
+      <button class="btn btn-sm btn-secondary" data-act="anec-new" data-sid="${s.id}" title="Agregar una anotación al cuaderno anecdótico">${ICON.note.replace('class="i"', 'class="i i-sm"')} Anotación</button>
+    </div>
+    ${stuSideInfo(m, s)}
+    <div class="stu-total"><span>Calificación final</span><b data-out="total-big:${s.id}" style="color:var(--${stt.cls === 'ok' ? 'ok' : stt.cls === 'risk' ? 'risk' : stt.cls === 'neutral' ? 'muted' : 'bad'})">${c.n ? c.total : '—'}</b><span data-out="status:${s.id}"><span class="badge ${stt.cls}">${stt.label}</span></span></div>
+  </div>
+  ${studentProfile(m, s, c)}
+  <div id="stuGrid" data-grid="linear">
+    ${cards}
+    <div class="card final-card aca-final">
+      <div><span class="small" style="opacity:.7;text-transform:uppercase;font-weight:700">C.F.</span><div class="big" data-out="cf:${s.id}">${c.n ? c.cf : '—'}</div><span class="small muted">Promedio de las competencias</span></div>
+      <label class="aca-cx"><span>Evaluación completiva</span>${acaCxInput(m, s, 'cec')}<small>C.C.F. = 50 % C.F. + 50 % · <b data-out="ccf:${s.id}">${c.ccf === null ? '—' : c.ccf}</b></small></label>
+      <label class="aca-cx"><span>Evaluación extraordinaria</span>${acaCxInput(m, s, 'cex')}<small>C.Ex.F. = 30 % C.F. + 70 % · <b data-out="cexf:${s.id}">${c.cexf === null ? '—' : c.cexf}</b></small></label>
+    </div>
+    <p class="small muted" style="margin:-.4rem 0 1rem;text-align:right">La completiva y la extraordinaria solo cuentan si la C.F. queda bajo ${fmtN(m.raPass)}.</p>
+  </div>
+  <div class="card card-pad"><label class="field">Observaciones (aparecen en el boletín)<textarea data-obs="${s.id}" data-key="obs|${s.id}" placeholder="Comentarios sobre el desempeño, recomendaciones…">${esc(s.obs)}</textarea></label></div>`;
+}
+
+/* ----- Configuración ----- */
+function renderConfigAca(m) {
+  const comps = m.ras.map((ra, i) => `<div class="card cfg-ra">
+      <div class="cfg-ra-head"><span class="ra-num">C${i + 1}</span>
+        <input type="text" data-cfg-ra="${ra.id}|name" data-key="cr|${ra.id}|name" value="${esc(ra.name)}" placeholder="Nombre de la competencia"></div>
+      <div class="ra-desc-edit"><textarea rows="2" data-cfg-ra="${ra.id}|desc" data-key="cr|${ra.id}|desc" placeholder="Competencia específica o indicadores de logro de esta asignatura (opcional). Aparece en el registro, el boletín y Mi aula.">${esc(ra.desc)}</textarea></div>
+      <div class="table-wrap"><table class="tbl cfg-cats">
+        <thead><tr><th>Periodo</th><th class="c" style="width:110px">Actividades</th><th class="c" style="width:110px">Máx. c/u</th><th>Cómo sale la nota</th><th></th></tr></thead>
+        <tbody>${ra.cats.map(c => `<tr><td><b>P${c.per}</b> <span class="muted small">${acaPeriodDates(c.per)}</span></td>
+          <td><input type="text" class="n" inputmode="numeric" data-cfg-cat="${ra.id}|${c.id}|count" data-key="cc|${c.id}|count" value="${c.count}"></td>
+          <td><input type="text" class="n" inputmode="decimal" data-cfg-cat="${ra.id}|${c.id}|max" data-key="cc|${c.id}|max" value="${fmtN(c.max)}"></td>
+          <td class="small muted">${c.count === 1 && c.max === 100 ? 'Nota directa (0–100)' : `Promedio de ${c.count} actividad${c.count > 1 ? 'es' : ''} llevado a 100`}</td>
+          <td class="r"><button class="btn btn-sm btn-ghost" data-act="cfg-acts" data-ra="${ra.id}" data-id="${c.id}" title="Nombre y fecha de cada actividad">📝 Actividades</button></td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`).join('');
+  return `
+  <div class="card card-pad" style="margin-bottom:1rem">
+    <h3 style="font-size:1rem;margin-bottom:.9rem">Datos de la asignatura</h3>
+    <div class="form-grid">
+      <label class="field">Nombre de la asignatura<input type="text" data-cfg-mod="name" data-key="cm|name" value="${esc(modFull(m))}"></label>
+      <label class="field">Abreviatura<input type="text" data-cfg-mod="abbr" data-key="cm|abbr" value="${esc(modShort(m))}" maxlength="20" placeholder="Ej.: LEN"><small>Se usa en el inicio, la agenda y los reportes.</small></label>
+      <label class="field">Curso / sección<input type="text" data-cfg-mod="course" data-key="cm|course" value="${esc(m.course)}" placeholder="Ej.: 4to B"></label>
+      <label class="field">Mínimo aprobatorio<input type="text" inputmode="decimal" data-cfg-mod="raPass" data-key="cm|raPass" value="${fmtN(m.raPass)}"><small>El MINERD usa 70.</small></label>
+      <label class="field">Casillas vacías
+        <select data-cfg-mod="blankMode" data-key="cm|blankMode">
+          <option value="ignore" ${m.blankMode === 'ignore' ? 'selected' : ''}>No cuentan (promedio de lo evaluado)</option>
+          <option value="zero" ${m.blankMode === 'zero' ? 'selected' : ''}>Cuentan como 0 (cierre del año)</option>
+        </select><small>Durante el año usa «No cuentan»; al cerrar, «Cuentan como 0».</small></label>
+    </div>
+  </div>
+  <div class="alert alert-info"><div><strong>Cómo calcula:</strong> nota de cada periodo (0–100) → si quedó bajo ${fmtN(m.raPass)}, la recuperación (RP) la reemplaza → PC = promedio de los 4 periodos de la competencia → C.F. = promedio de las 4 competencias (redondeado). Completiva = 50 % C.F. + 50 % evaluación; extraordinaria = 30 % C.F. + 70 % evaluación. Los periodos y sus fechas salen del <b>Calendario escolar</b>.</div></div>
+  <div class="section-head" style="margin-top:.5rem"><h2>Competencias (${m.ras.length})</h2>
+    <div class="row-wrap">
+      <button class="btn btn-secondary" data-act="aca-preset" data-id="direct" title="Una casilla de 0 a 100 por competencia y periodo">Todo con nota directa</button>
+      <button class="btn btn-secondary" data-act="aca-preset" data-id="acts" title="Varias actividades por periodo; el programa calcula la nota">Usar actividades en todos</button>
+    </div>
+  </div>
+  ${comps}`;
+}
+
+/* ----- Reportes ----- */
+function renderReportesAca(m) {
+  const stus = allStudents(m).map(s => `<option value="${s.id}">${s.num}. ${esc(s.name)}</option>`).join('');
+  const dis = m.students.length ? '' : 'disabled';
+  return `${m.blankMode === 'ignore' ? `<div class="alert alert-warn"><div>La asignatura está en <strong>modo progreso</strong> (las casillas vacías no cuentan). Para el cierre del año, cambia a «Cuentan como 0» en Configuración.</div><button class="btn btn-sm btn-secondary" data-act="tab" data-id="config">Cambiar</button></div>` : ''}
+  <p class="muted small" style="margin-bottom:1rem">Los reportes se abren en la ventana de impresión. Para obtener el PDF, elige <strong>«Guardar como PDF»</strong>.</p>
+  <div class="rep-grid">
+    <div class="card rep-card"><h3>${ICON.print} Registro de calificaciones</h3><p>Como el registro de grado: P1 RP1 … P4 RP4 y PC de cada competencia, C.F., completiva, extraordinaria y situación.</p>
+      <button class="btn btn-primary" data-act="print-general" ${dis}>Imprimir / PDF</button></div>
+    <div class="card rep-card"><h3>${ICON.user} Boletines</h3><p>Una página por estudiante con sus competencias por periodo, la calificación final y las observaciones.</p>
+      <select id="rpStu" ${dis}><option value="all">Todos los estudiantes</option>${stus}</select>
+      <button class="btn btn-primary" data-act="print-boletin" ${dis}>Imprimir / PDF</button></div>
+    <div class="card rep-card"><h3>${ICON.sheet} Notas de un periodo</h3><p>Planilla del periodo con las 4 competencias y sus recuperaciones.</p>
+      <select id="rpPer">${[1, 2, 3, 4].map(p => `<option value="${p}" ${p === acaCurPer() ? 'selected' : ''}>P${p}</option>`).join('')}</select>
+      <button class="btn btn-primary" data-act="print-aca-per" ${dis}>Imprimir / PDF</button></div>
+    <div class="card rep-card"><h3>${ICON.sheet} Exportar a Excel</h3><p>Archivo CSV con todas las notas por periodo, PC, C.F., completiva y extraordinaria.</p>
+      <button class="btn btn-secondary" data-act="csv-resumen" ${dis}>Descargar CSV</button></div>
+    <div class="card rep-card"><h3>⚠️ Bajo ${fmtN(m.raPass)}</h3><p>Estudiantes con competencias o periodos bajo el mínimo, para planificar la recuperación pedagógica y la completiva.</p>
+      <button class="btn btn-primary" data-act="print-riesgo" ${dis}>Imprimir / PDF</button></div>
+  </div>
+  ${reportesComunes(m, dis)}`;
+}
+function acaRegistroRows(m, list, withInputs) {
+  return list.map(s => {
+    const c = calcStudent(m, s), stt = statusOf(c);
+    const att = (() => { try { const a = attStats(m, s, attMonthsWithDays(m)); return a.pct === null ? '' : Math.round(a.pct * 100); } catch (e) { return ''; } })();
+    return `<tr><td>${s.num}</td><td class="l">${esc(s.name)}</td>${c.ras.map(x => x.per.map(p => `<td class="${p.p !== null && p.p < m.raPass ? 'low' : ''}">${acaVal(p.p)}</td><td>${p.rp === null ? '' : fmtN(p.rp)}</td>`).join('') + `<td class="tot">${acaVal(x.pc)}</td>`).join('')}
+      <td class="tot ${c.n && c.cf < m.raPass ? 'low' : ''}">${c.n ? c.cf : '—'}</td><td>${isNum(s.cec) ? fmtN(s.cec) : ''}</td><td>${c.ccf === null ? '' : c.ccf}</td><td>${isNum(s.cex) ? fmtN(s.cex) : ''}</td><td>${c.cexf === null ? '' : c.cexf}</td><td>${att === '' ? '' : att + '%'}</td><td>${stt.cls === 'ok' ? 'A' : stt.label === 'Reprobado' ? 'R' : esc(stt.label)}</td></tr>`;
+  }).join('');
+}
+function printGeneralAca(m) {
+  if (!m.students.length) return toast('No hay estudiantes para imprimir.', 'error');
+  const h1 = m.ras.map((r, i) => `<th colspan="9" title="${esc(r.name)}">C${i + 1}</th>`).join('');
+  const h2 = m.ras.map(() => [1, 2, 3, 4].map(p => `<th>P${p}</th><th>RP${p}</th>`).join('') + '<th>PC</th>').join('');
+  const legend = m.ras.map((r, i) => `<b>C${i + 1}:</b> ${esc(r.name)}`).join(' · ');
+  printHTML(`<section class="rp-page">${reportHead(m, 'Registro de calificaciones por competencias')}
+    <table class="rp-table rp-aca"><thead><tr><th rowspan="2">No.</th><th rowspan="2" class="l">Estudiante</th>${h1}<th rowspan="2">C.F.</th><th colspan="2">Completiva</th><th colspan="2">Extraordinaria</th><th rowspan="2">%A</th><th rowspan="2">Sit.</th></tr>
+    <tr>${h2}<th>C.E.C.</th><th>C.C.F.</th><th>C.E.Ex.</th><th>C.Ex.F.</th></tr></thead><tbody>${acaRegistroRows(m, allStudents(m))}</tbody></table>
+    <div class="rp-foot"><div>${legend}<br>P = nota del periodo · RP = recuperación pedagógica · PC = promedio de la competencia · C.F. = promedio de las competencias · C.C.F. = 50 % C.F. + 50 % C.E.C. · C.Ex.F. = 30 % C.F. + 70 % C.E.Ex. · Mínimo aprobatorio ${fmtN(m.raPass)} · A = aprobado · R = reprobado</div></div>
+    ${signLine()}</section>`, 'landscape');
+}
+function printPeriodAca(m, per) {
+  if (!m.students.length) return toast('No hay estudiantes para imprimir.', 'error');
+  per = +per || acaCurPer();
+  const rows = allStudents(m).map(s => {
+    const c = calcStudent(m, s);
+    return `<tr><td>${s.num}</td><td class="l">${esc(s.name)}</td>${c.ras.map(x => { const p = x.per.find(y => y.per === per); return `<td class="${p.p !== null && p.p < m.raPass ? 'low' : ''}">${acaVal(p.p)}</td><td>${p.rp === null ? '' : fmtN(p.rp)}</td>`; }).join('')}</tr>`;
+  }).join('');
+  printHTML(`<section class="rp-page">${reportHead(m, `Calificaciones del ${acaPerLabel(per).toLowerCase()} (P${per})`)}
+    <table class="rp-table"><thead><tr><th rowspan="2">No.</th><th rowspan="2" class="l">Estudiante</th>${m.ras.map((r, i) => `<th colspan="2" title="${esc(r.name)}">C${i + 1}</th>`).join('')}</tr><tr>${m.ras.map(() => `<th>P${per}</th><th>RP${per}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+    <div class="rp-foot"><div>${m.ras.map((r, i) => `<b>C${i + 1}:</b> ${esc(r.name)}`).join(' · ')}</div></div>${signLine()}</section>`, 'portrait');
+}
+function boletinAca(m, s) {
+  const c = calcStudent(m, s), stt = statusOf(c);
+  const rows = m.ras.map((ra, i) => {
+    const x = c.ras[i];
+    return `<tr><td>C${i + 1}</td><td class="l">${esc(ra.name)}${ra.desc ? `<div class="rp-cats">${esc(ra.desc)}</div>` : ''}</td>${x.per.map(p => `<td class="${p.p !== null && p.p < m.raPass ? 'low' : ''}">${acaVal(p.p)}</td><td>${p.rp === null ? '' : fmtN(p.rp)}</td>`).join('')}<td class="tot">${acaVal(x.pc)}</td></tr>`;
+  }).join('');
+  const att = (() => { try { const a = attStats(m, s, attMonthsWithDays(m)); return a.pct === null ? '—' : Math.round(a.pct * 100) + '%'; } catch (e) { return '—'; } })();
+  return `<section class="rp-page">${reportHead(m, 'Boletín de calificaciones')}
+    <div class="rp-student"><div>Estudiante: <b>${esc(s.name)}</b></div><div>No. de lista: <b>${s.num}</b></div><div>Asistencia: <b>${att}</b></div></div>
+    <table class="rp-table"><thead><tr><th></th><th class="l">Competencia</th>${[1, 2, 3, 4].map(p => `<th>P${p}</th><th>RP${p}</th>`).join('')}<th>PC</th></tr></thead><tbody>${rows}</tbody></table>
+    <table class="rp-table" style="margin-top:.6rem"><thead><tr><th>Calificación final (C.F.)</th><th>Eval. completiva</th><th>C.C.F. (50 % + 50 %)</th><th>Eval. extraordinaria</th><th>C.Ex.F. (30 % + 70 %)</th><th>Situación</th></tr></thead>
+      <tbody><tr><td class="tot">${c.n ? c.cf : '—'}</td><td>${isNum(s.cec) ? fmtN(s.cec) : ''}</td><td>${c.ccf === null ? '' : c.ccf}</td><td>${isNum(s.cex) ? fmtN(s.cex) : ''}</td><td>${c.cexf === null ? '' : c.cexf}</td><td class="tot">${stt.label}</td></tr></tbody></table>
+    <div class="rp-box"><b>Observaciones:</b> ${s.obs ? esc(s.obs).replace(/\n/g, '<br>') : ''}</div>
+    <div class="rp-sign"><div>Firma del docente</div><div>Firma del padre, madre o tutor</div></div></section>`;
+}
+function printRiesgoAca(m) {
+  const list = allStudents(m).map(s => ({ s, c: calcStudent(m, s) })).filter(x => x.c.n && (x.c.total < m.raPass || x.c.ras.some(r => r.per.some(p => p.low && p.rp === null))));
+  if (!list.length) return toast(`Nadie está bajo ${fmtN(m.raPass)}. ¡Excelente!`, 'ok');
+  const rows = list.map(({ s, c }) => {
+    const low = c.ras.map((x, i) => x.per.filter(p => p.low && p.rp === null).map(p => `C${i + 1}·P${p.per} (${fmtN(p.p)})`).join(', ')).filter(Boolean).join(' · ');
+    return `<tr><td>${s.num}</td><td class="l">${esc(s.name)}</td><td class="tot ${c.total < m.raPass ? 'low' : ''}">${c.total}</td><td>${statusOf(c).label}</td><td class="l">${low || '—'}</td></tr>`;
+  }).join('');
+  printHTML(`<section class="rp-page">${reportHead(m, `Estudiantes bajo ${fmtN(m.raPass)}: recuperación pedagógica y completiva`)}
+    <table class="rp-table"><thead><tr><th>No.</th><th class="l">Estudiante</th><th>C.F.</th><th>Situación</th><th class="l">Periodos por recuperar (sin RP)</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="rp-box"><b>Plan de recuperación:</b></div>${signLine()}</section>`, 'portrait');
+}
+function exportCSVAca(m) {
+  if (!m.students.length) return toast('No hay estudiantes para exportar.', 'error');
+  const head = ['No.', 'Estudiante'];
+  m.ras.forEach((ra, i) => { [1, 2, 3, 4].forEach(p => head.push(`C${i + 1} P${p}`, `C${i + 1} RP${p}`)); head.push(`C${i + 1} PC`); });
+  head.push('C.F.', 'C.E.C.', 'C.C.F.', 'C.E.Ex.', 'C.Ex.F.', 'Situación');
+  const lines = [head];
+  allStudents(m).forEach(s => {
+    const c = calcStudent(m, s), row = [s.num, s.name];
+    c.ras.forEach(x => { x.per.forEach(p => row.push(p.p === null ? '' : p.p, p.rp === null ? '' : p.rp)); row.push(x.pc === null ? '' : x.pc); });
+    row.push(c.n ? c.cf : '', isNum(s.cec) ? s.cec : '', c.ccf === null ? '' : c.ccf, isNum(s.cex) ? s.cex : '', c.cexf === null ? '' : c.cexf, statusOf(c).label);
+    lines.push(row);
+  });
+  const csv = '\ufeff' + lines.map(r => r.map(csvCell).join(',')).join('\r\n');
+  downloadFile(`${safeName(m.name)}${m.course ? '_' + safeName(m.course) : ''}_registro_${fileDate()}.csv`, csv, 'text/csv;charset=utf-8');
+  toast('Archivo descargado. Ábrelo con Excel.', 'ok');
+}
+
+/* ----- Diálogo: actividades de un periodo en todas las competencias ----- */
+function acaActsDialog(per) {
+  const m = curMod(); per = +per;
+  const cats = m.ras.map(ra => ra.cats.find(c => c.per === per));
+  const c0 = cats[0];
+  openModal({
+    title: `Actividades del P${per}`, icon: '⚙', sub: 'Se aplica a las 4 competencias de este periodo.',
+    body: `<div class="form-grid">
+      <label class="field">Actividades por competencia<input type="text" id="aaN" inputmode="numeric" value="${c0.count}"><small>1 con máximo 100 = nota directa.</small></label>
+      <label class="field">Máximo de cada actividad<input type="text" id="aaMax" inputmode="decimal" value="${fmtN(c0.max)}"></label>
+    </div><p class="muted small">Si bajas la cantidad, se borran las notas de las actividades que sobran (se guarda un punto de restauración antes).</p>`,
+    actions: [{ label: 'Cancelar' }, { label: 'Nota directa', onClick: () => { acaSetActs(m, [per], 1, 100); } }, {
+      label: 'Guardar', cls: 'btn-primary', onClick: ov => {
+        const n = parseInt(ov.querySelector('#aaN').value, 10), mx = parseNum(ov.querySelector('#aaMax').value);
+        if (!(n >= 1 && n <= 50)) { toast('Escribe entre 1 y 50 actividades.', 'error'); return false; }
+        if (!isNum(mx) || mx <= 0) { toast('El máximo debe ser mayor que 0.', 'error'); return false; }
+        acaSetActs(m, [per], n, mx);
+      }
+    }]
+  });
+}
+function acaSetActs(m, pers, n, mx) {
+  snapshot('Antes de cambiar las actividades de los periodos');
+  m.ras.forEach(ra => ra.cats.forEach(c => {
+    if (!pers.includes(c.per)) return;
+    if (n < c.count) m.students.forEach(s => { const a = s.g[ra.id] && s.g[ra.id][c.id]; if (Array.isArray(a)) a.length = Math.min(a.length, n); });
+    c.count = n; c.max = r2(mx); c.acts = normActs(c.acts, n);
+  }));
+  persist(); render(); toast('Actividades actualizadas.', 'ok');
 }
 
 /* =========================================================
@@ -4311,13 +4878,13 @@ function raStatusChart(m, res) {
     res.forEach(({ c }) => { const st = c.ras[i].status === 'rec' ? 'ok' : c.ras[i].status; cnt[st]++; sum += c.ras[i].pct; });
     const avg = n ? sum / n : 0;
     return `<div class="ra-row">
-      <div class="ra-lbl" title="${esc(ra.name)}"><b>RA ${i + 1}</b><span>${esc(ra.name)}</span></div>
+      <div class="ra-lbl" title="${esc(ra.name)}"><b>${raL(m, i)}</b><span>${esc(ra.name)}</span></div>
       ${stackBar([
         { v: cnt.ok, c: RA_ST_COLOR.ok, label: 'logrado o recuperado' },
         { v: cnt.proc, c: RA_ST_COLOR.proc, label: 'en proceso', ink: '#0f172a' },
         { v: cnt.no, c: RA_ST_COLOR.no, label: 'no logrado' },
         { v: cnt.pend, c: RA_ST_COLOR.pend, label: 'sin evaluar', ink: isDark() ? '#e6e9ef' : '#334155' }], n)}
-      <div class="ra-avg" ${tip(`Logro promedio del curso en el RA ${i + 1}: ${pct0(avg)}`)}>${pct0(avg)}</div>
+      <div class="ra-avg" ${tip(`Logro promedio del curso en el ${raL(m, i)}: ${pct0(avg)}`)}>${pct0(avg)}</div>
     </div>`;
   }).join('');
   return `${vLegend([[VIZ.ok, 'Logrado o recuperado'], [VIZ.risk, 'En proceso'], [VIZ.bad, 'No logrado'], [RA_ST_COLOR.pend, 'Sin evaluar']])}<div class="ra-rows">${rows}</div>`;
@@ -4392,15 +4959,15 @@ function heatmap(m, res) {
   const rows = res.slice().sort((a, b) => b.c.total - a.c.total).map(({ s, c }) => {
     const stt = statusOf(c);
     const cells = c.ras.map((x, i) => {
-      if (x.status === 'pend') return `<td class="hm-cell hm-pend" ${tip(`${s.name} · RA ${i + 1}: sin notas`)}>—</td>`;
+      if (x.status === 'pend') return `<td class="hm-cell hm-pend" ${tip(`${s.name} · ${raL(m, i)}: sin notas`)}>—</td>`;
       const st = RA_STATUS[x.status];
-      return `<td class="hm-cell" style="background:${seqColor(x.pct)};color:${seqInk(x.pct)}" ${tip(`${s.name} · RA ${i + 1}: ${pct0(x.pct)} de logro · ${st.label}${x.status !== 'ok' ? ' (' + raReasons(x).join('; ') + ')' : ''}`)}>${Math.round(x.pct * 100)}<sup>${st.icon}</sup></td>`;
+      return `<td class="hm-cell" style="background:${seqColor(x.pct)};color:${seqInk(x.pct)}" ${tip(`${s.name} · ${raL(m, i)}: ${pct0(x.pct)} de logro · ${st.label}${x.status !== 'ok' ? ' (' + raReasons(x).join('; ') + ')' : ''}`)}>${Math.round(x.pct * 100)}<sup>${st.icon}</sup></td>`;
     }).join('');
     return `<tr><td class="hm-name"><button class="link" data-act="open-stu" data-id="${s.id}">${s.num}. ${esc(s.name)}</button></td>${cells}
       <td class="hm-total"><div class="hm-bar"><div style="width:${Math.min(100, c.total)}%;background:${statusColor(stt.cls)}"></div></div><b>${fmtTotal(c.total)}</b><span class="badge ${stt.cls}">${stt.label}</span></td></tr>`;
   }).join('');
   const scale = `<div class="viz-legend"><span class="muted">Logro del RA:</span>${['0–19%', '20–39%', '40–59%', '60–79%', '80–100%'].map((l, i) => `<span><i style="background:${seqRamp()[i]}"></i>${l}</span>`).join('')}<span><i style="background:#f1f5f9;border:1px dashed #94a3b8"></i>Sin notas</span><span class="muted">· ✓ logrado · … en proceso · ✗ no logrado</span></div>`;
-  return `${scale}<div class="table-wrap"><table class="hm"><thead><tr><th class="hm-name">Estudiante</th>${m.ras.map((r, i) => `<th title="${esc(r.name)}">RA ${i + 1}</th>`).join('')}<th>Nota final</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `${scale}<div class="table-wrap"><table class="hm"><thead><tr><th class="hm-name">Estudiante</th>${m.ras.map((r, i) => `<th title="${esc(r.name)}">${raL(m, i)}</th>`).join('')}<th>Nota final</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 /* ---------- Perfil del estudiante (en la pestaña «Por estudiante») ---------- */
@@ -4409,12 +4976,12 @@ function studentProfile(m, s, c) {
   const st = moduleStats(m);
   const rows = m.ras.map((ra, i) => {
     const x = c.ras[i], avg = st.raAvg[i];
-    return `<div class="hb-row" ${tip(`RA ${i + 1}: ${s.name} ${pct0(x.pct)} · promedio del curso ${pct0(avg)} · ${RA_STATUS[x.status].label}`)}>
-      <span class="hb-lbl">RA ${i + 1}</span>
+    return `<div class="hb-row" ${tip(`${raL(m, i)}: ${s.name} ${pct0(x.pct)} · promedio del curso ${pct0(avg)} · ${RA_STATUS[x.status].label}`)}>
+      <span class="hb-lbl">${raL(m, i)}</span>
       <div class="hb-track"><div class="hb-fill" style="width:${(x.pct * 100).toFixed(1)}%;background:${VIZ.series}"></div><div class="hb-avg" style="left:${(avg * 100).toFixed(1)}%"></div></div>
       <span class="hb-val">${pct0(x.pct)} <span class="ra-ic ${RA_STATUS[x.status].cls}">${RA_STATUS[x.status].icon}</span></span></div>`;
   }).join('');
-  return `<details class="card viz-card" style="margin-bottom:1rem" open><summary class="viz-head"><h3 style="display:inline">Perfil de ${esc(s.name)}</h3><p>Logro en cada RA comparado con el promedio del curso.</p></summary>
+  return `<details class="card viz-card" style="margin-bottom:1rem" open><summary class="viz-head"><h3 style="display:inline">Perfil de ${esc(s.name)}</h3><p>Logro en cada ${isAca(m) ? 'competencia' : 'RA'} comparado con el promedio del curso.</p></summary>
     ${vLegend([[VIZ.series, 'Este estudiante'], [isDark() ? '#e6e9ef' : VIZ.avg, 'Promedio del curso (marca)']])}<div class="hb-list">${rows}</div></details>`;
 }
 
@@ -4554,7 +5121,7 @@ function actSlots(m) {
     for (let i = 0; i < c.count; i++) {
       const a = actOf(c, i);
       const short = `${c.count > 1 ? c.label + ' ' + (i + 1) : c.label}${a.n ? ' – ' + a.n : ''}`;
-      out.push({ key: `${m.id}|${ra.id}|${c.id}|${i}`, ri, short, d: a.d, label: `RA ${ri + 1} · ${short}${a.d ? ' (' + fmtDateY(a.d) + ')' : ''}`, type: typeFromCat(c.label), taken: !!a.d });
+      out.push({ key: `${m.id}|${ra.id}|${c.id}|${i}`, ri, short, d: a.d, label: `${raL(m, ri)} · ${short}${a.d ? ' (' + fmtDateY(a.d) + ')' : ''}`, type: typeFromCat(c.label), taken: !!a.d });
     }
   }));
   return out;
@@ -4568,7 +5135,7 @@ function actOptionsHTML(m, { type = '', selected = '', empty = 'No vincular (sol
     const xs = slots.filter(x => x.ri === ri);
     if (!xs.length) return '';
     let txt = (ra.name || '').trim(); if (!txt || /^RA\s*[\d.]+$/i.test(txt)) txt = (ra.desc || '').trim();
-    return `<optgroup label="RA ${ri + 1}${txt ? ' · ' + esc(txt.length > 60 ? txt.slice(0, 58) + '…' : txt) : ''}">${xs.map(x => `<option value="${esc(x.key)}"${x.key === sel ? ' selected' : ''}${type && x.type === type && !x.taken ? ' class="opt-match"' : ''}>${esc(x.short)}${x.taken ? ' · ya tiene fecha ' + esc(fmtDateY(x.d)) : ''}</option>`).join('')}</optgroup>`;
+    return `<optgroup label="${raL(m, ri)}${txt ? ' · ' + esc(txt.length > 60 ? txt.slice(0, 58) + '…' : txt) : ''}">${xs.map(x => `<option value="${esc(x.key)}"${x.key === sel ? ' selected' : ''}${type && x.type === type && !x.taken ? ' class="opt-match"' : ''}>${esc(x.short)}${x.taken ? ' · ya tiene fecha ' + esc(fmtDateY(x.d)) : ''}</option>`).join('')}</optgroup>`;
   }).join('');
 }
 function resolveAct(key) {
@@ -4593,7 +5160,7 @@ function eventDialog({ date, src, key, sid } = {}) {
     notes: ev ? ev.notes : '', done: ev ? ev.done : false
   };
   const modOpts = `<option value="">General (sin módulo)</option>` + db.modules.map(m => `<option value="${m.id}" ${defMod === m.id ? 'selected' : ''}>${esc(modShort(m))}${m.course ? ' · ' + esc(m.course) : ''}</option>`).join('');
-  const actTitle = act ? `RA ${act.m.ras.indexOf(act.ra) + 1} · ${act.c.count > 1 ? act.c.label + ' ' + (act.i + 1) : act.c.label}` : '';
+  const actTitle = act ? `${raL(act.m, act.m.ras.indexOf(act.ra))} · ${act.c.count > 1 ? act.c.label + ' ' + (act.i + 1) : act.c.label}` : '';
   const body = isAct ? `
     <div class="alert alert-info" style="margin:0"><div><strong>${esc(modShort(act.m))}${act.m.course ? ' · ' + esc(act.m.course) : ''} — ${esc(actTitle)}</strong><br><span class="small">Actividad del registro de notas. ${allEvents(act.m.id).find(e => e.key === key)?.graded || 0} de ${act.m.students.length} estudiantes con nota.</span></div></div>
     <label class="field">Nombre o tema de la actividad<input type="text" id="evTitle" value="${esc(v.title)}" maxlength="80" placeholder="Ej.: Configuración de un router"></label>
@@ -5450,7 +6017,7 @@ function renderPartTool(m, t) {
   return `<section class="card card-pad tool-card">
     <h3 class="tool-h">🎲 Participación</h3>
     <div class="form-grid">
-      <label class="field">RA<select id="tlRa">${m.ras.map((r, i) => `<option value="${r.id}" ${r.id === t.raId ? 'selected' : ''}>RA ${i + 1}: ${esc(r.name)}</option>`).join('')}</select></label>
+      <label class="field">RA<select id="tlRa">${m.ras.map((r, i) => `<option value="${r.id}" ${r.id === t.raId ? 'selected' : ''}>${raL(m, i)}: ${esc(r.name)}</option>`).join('')}</select></label>
       <label class="field">Criterio donde se anota<select id="tlCat">${ra ? ra.cats.map(c => `<option value="${c.id}" ${c.id === t.catId ? 'selected' : ''}>${esc(c.label)} (${c.count} × ${fmtN(c.max)})</option>`).join('') : ''}</select></label>
     </div>
     <label class="check" style="margin:.6rem 0"><input type="checkbox" id="tlPresent" ${t.onlyPresent ? 'checked' : ''}> Solo los presentes hoy (según la asistencia) · sin repetir hasta que pasen todos</label>
@@ -5904,7 +6471,7 @@ function collectedActs(m) {
       m.students.forEach(s => { if (isNum(getGrade(s, ra.id, c.id, i))) graded++; });
       if (!graded) continue;
       const a = actOf(c, i);
-      list.push({ ra, c, i, ri, d: a.d || '', order: ri * 10000 + ci * 100 + i, graded, label: `RA ${ri + 1} · ${c.count > 1 ? c.label + ' ' + (i + 1) : c.label}${a.n ? ' (' + a.n + ')' : ''}` });
+      list.push({ ra, c, i, ri, d: a.d || '', order: ri * 10000 + ci * 100 + i, graded, label: `${raL(m, ri)} · ${c.count > 1 ? c.label + ' ' + (i + 1) : c.label}${a.n ? ' (' + a.n + ')' : ''}` });
     }
   }));
   // Con fecha: por fecha; sin fecha: en el orden del registro, después de las fechadas
@@ -5999,8 +6566,8 @@ function refreshComputed() {
     const stt = statusOf(r);
     switch (k) {
       case 'acc': el.textContent = fmt(r.acc); break;
-      case 'total': el.textContent = fmtTotal(r.total); el.className = 'pill ' + stt.cls; break;
-      case 'total-big': el.textContent = fmtTotal(r.total); el.style.color = `var(--${stt.cls})`; break;
+      case 'total': el.textContent = r.aca ? (r.n ? String(r.total) : '—') : fmtTotal(r.total); el.className = 'pill ' + stt.cls; break;
+      case 'total-big': el.textContent = r.aca ? (r.n ? String(r.total) : '—') : fmtTotal(r.total); el.style.color = `var(--${stt.cls})`; break;
       case 'status': el.innerHTML = `<span class="badge ${stt.cls}">${stt.label}</span>`; break;
       case 'ra': if (i >= 0) el.textContent = el.closest('.grid, .ra-card') ? fmt(r.ras[i].pts, 2) : fmt(r.ras[i].pts); break;
       case 'rapct': if (i >= 0) el.textContent = Math.round(r.ras[i].pct * 100) + '%'; break;
@@ -6009,7 +6576,12 @@ function refreshComputed() {
       case 'rabadge': if (i >= 0) el.innerHTML = raBadge(r.ras[i]); break;
       case 'rareason': if (i >= 0) el.innerHTML = raReasonLine(r.ras[i]); break;
       case 'raok': el.textContent = `${r.raOk}/${m.ras.length}`; break;
-      case 'raok-badge': el.textContent = `RA logrados: ${r.raOk}/${m.ras.length}`; break;
+      case 'raok-badge': el.textContent = `${isAca(m) ? 'Competencias logradas' : 'RA logrados'}: ${r.raOk}/${m.ras.length}`; break;
+      case 'pc': if (i >= 0) el.textContent = acaVal(r.ras[i].pc); break;
+      case 'per': case 'pereff': if (i >= 0) { const x = r.ras[i].per && r.ras[i].per.find(p => p.per === +catId); if (x) { const v = k === 'per' ? x.p : x.eff; el.textContent = acaVal(v); el.classList.toggle('low', v !== null && v < m.raPass); } } break;
+      case 'cf': el.textContent = r.n ? r.cf : '—'; if (el.classList.contains('pill')) el.className = 'pill ' + (r.n ? (r.cf >= m.raPass ? 'ok' : 'bad') : 'neutral'); break;
+      case 'ccf': el.textContent = r.ccf === null || r.ccf === undefined ? '—' : r.ccf; break;
+      case 'cexf': el.textContent = r.cexf === null || r.cexf === undefined ? '—' : r.cexf; break;
       case 'cat': {
         const ra = m.ras[i], cat = ra && findCat(ra, catId);
         if (cat) { const cs = calcCat(findStu(m, sid), ra, cat); el.textContent = `${fmtN(cs.obt)} / ${fmtN(cs.max)}`; }
@@ -6017,7 +6589,8 @@ function refreshComputed() {
       }
     }
   });
-  const tiles = $('#statsTiles'); if (tiles) tiles.outerHTML = statsTiles(m);
+  const tiles = $('#statsTiles'); if (tiles) tiles.outerHTML = isAca(m) ? acaStatsTiles(m) : statsTiles(m);
+  $$('input.rp-cell').forEach(el => { const [sid, raId, per] = el.dataset.rp.split('|'); const r = calc(sid); const i = m.ras.findIndex(x => x.id === raId); const x = r && i >= 0 && r.ras[i].per.find(p => p.per === +per); el.classList.toggle('rp-need', !!(x && x.low && x.rp === null)); });
 }
 
 /* ---------- Captura de notas ---------- */
@@ -6037,6 +6610,18 @@ function commitCell(t, final) {
     max = m.finalWeight;
     getV = () => s.final;
     setV = v => { s.final = isNum(v) ? r2(v) : ''; };
+  } else if (t.dataset.rp) {
+    const [sid, raId, per] = t.dataset.rp.split('|');
+    const s = findStu(m, sid); if (!s || !findRa(m, raId)) return 'invalid';
+    max = 100;
+    getV = () => { const v = acaRP(s, raId, +per); return v === null ? '' : v; };
+    setV = v => { s.rp = s.rp || {}; const o = s.rp[raId] = s.rp[raId] || {}; if (isNum(v)) o[per] = r2(v); else { delete o[per]; if (!Object.keys(o).length) delete s.rp[raId]; } };
+  } else if (t.dataset.cx) {
+    const [sid, k] = t.dataset.cx.split('|');
+    const s = findStu(m, sid); if (!s || !['cec', 'cex', 'ces'].includes(k)) return 'invalid';
+    max = 100;
+    getV = () => s[k];
+    setV = v => { s[k] = isNum(v) ? r2(v) : ''; };
   } else return 'invalid';
 
   const v = parseNum(t.value);
@@ -6063,6 +6648,7 @@ function commitCell(t, final) {
 function maxOfCell(t) {
   const m = curMod();
   if (t.dataset.final) return m.finalWeight;
+  if (t.dataset.rp || t.dataset.cx) return 100;
   const [, raId, catId] = t.dataset.g.split('|');
   const ra = findRa(m, raId); return ra ? findCat(ra, catId).max : '';
 }
@@ -6071,7 +6657,7 @@ function maxOfCell(t) {
 document.addEventListener('input', e => {
   const t = e.target;
   if ((t.dataset.pl || t.dataset.pd || t.dataset.pdAct !== undefined) && onPlanInput(t)) return;
-  if (t.matches('input.cell') && (t.dataset.g || t.dataset.final)) { commitCell(t, false); refreshComputed(); }
+  if (t.matches('input.cell') && (t.dataset.g || t.dataset.final || t.dataset.rp || t.dataset.cx)) { commitCell(t, false); refreshComputed(); }
   else if (t.id === 'search') { state.search = t.value; render(); }
   else if (t.id === 'anecQ') { state.anec.q = t.value; render(); }
   else if (t.matches('[data-cfg-ra$="|w"]')) {
@@ -6085,7 +6671,7 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (onPlanChange(t)) return;
   if (t.matches('[data-rec]')) onRecChange(t);
-  else if (t.matches('input.cell') && !(t.dataset.g || t.dataset.final)) return;
+  else if (t.matches('input.cell') && !(t.dataset.g || t.dataset.final || t.dataset.rp || t.dataset.cx)) return;
   else if (t.matches('input.cell')) {
     const res = commitCell(t, true); refreshComputed();
     if (res === 'clamped') toast(`La nota máxima de esa casilla es ${fmtN(maxOfCell(t))}. Se ajustó automáticamente.`, 'warn', 3200);
@@ -6269,8 +6855,8 @@ const ACTIONS = {
   'rec-remove': el => {
     const m = curMod(), s = findStu(m, el.dataset.sid), ra = findRa(m, el.dataset.ra); if (!s || !ra) return;
     const cur = s.rec && s.rec[ra.id], has = cur && (isNum(cur.score) || cur.act);
-    const run = () => { snapshot('Antes de quitar un estudiante de recuperación'); s.rec[ra.id] = { score: '', date: '', act: '', note: '', ex: true }; persist(); render(); toast(`${s.name} quitado de la recuperación del RA ${m.ras.indexOf(ra) + 1}. Lo ves en «Quitados de la lista».`, 'ok', 3500); };
-    confirmBox('Quitar de la recuperación', `${s.name} saldrá de la lista de recuperación del RA ${m.ras.indexOf(ra) + 1}${has ? ' y se borrará su nota y actividad de recuperación' : ''}. Sus notas del registro no cambian. Puedes devolverlo cuando quieras.`, 'Quitar', run);
+    const run = () => { snapshot('Antes de quitar un estudiante de recuperación'); s.rec[ra.id] = { score: '', date: '', act: '', note: '', ex: true }; persist(); render(); toast(`${s.name} quitado de la recuperación del ${raL(m, m.ras.indexOf(ra))}. Lo ves en «Quitados de la lista».`, 'ok', 3500); };
+    confirmBox('Quitar de la recuperación', `${s.name} saldrá de la lista de recuperación del ${raL(m, m.ras.indexOf(ra))}${has ? ' y se borrará su nota y actividad de recuperación' : ''}. Sus notas del registro no cambian. Puedes devolverlo cuando quieras.`, 'Quitar', run);
   },
   'rec-remove-all': () => {
     const m = curMod(), q = norm(state.search).replace(/^#/, '');
@@ -6356,6 +6942,14 @@ const ACTIONS = {
   'open-mod': el => { state.view = 'module'; state.modId = el.dataset.id; state.tab = 'resumen'; state.raId = null; state.stuId = null; state.search = ''; render(); window.scrollTo(0, 0); },
   'tab': el => { state.tab = el.dataset.id; render(); window.scrollTo(0, 0); },
   'ra-select': el => { state.raId = el.dataset.id; render(); },
+  'aca-per': el => { state.acaPer = el.dataset.id === 'all' ? 'all' : +el.dataset.id; render(); },
+  'aca-acts': el => acaActsDialog(el.dataset.id),
+  'aca-preset': el => {
+    const m = curMod(), direct = el.dataset.id === 'direct';
+    if (direct) confirmBox('Nota directa en todos los periodos', 'Cada competencia tendrá una sola casilla de 0 a 100 por periodo. Si había varias actividades, se conserva solo la primera (se guarda un punto de restauración antes).', 'Aplicar', () => acaSetActs(m, [1, 2, 3, 4], 1, 100), { danger: false });
+    else promptBox('Actividades por periodo', 'Cuántas actividades tendrá cada competencia en cada periodo (máximo 100 puntos cada una)', '4', v => { const n = parseInt(v, 10); if (!(n >= 1 && n <= 50)) return toast('Escribe un número entre 1 y 50.', 'error'); acaSetActs(m, [1, 2, 3, 4], n, 100); }, { icon: '⚙', inputmode: 'numeric' });
+  },
+  'print-aca-per': () => printPeriodAca(curMod(), $('#rpPer').value),
   'open-stu': el => { state.stuId = el.dataset.id; state.tab = 'estudiante'; state.search = ''; render(); window.scrollTo(0, 0); },
   'stu-nav': el => {
     const m = curMod(), list = allStudents(m);
@@ -6386,10 +6980,10 @@ const ACTIONS = {
     const modeTxt = { max: 'la nota máxima en las casillas vacías', zero: '0 en las casillas vacías', clear: 'borrar las notas' }[mode];
     if (scope === 'ra') {
       const ra = findRa(m, state.raId), ids = visibleStudents(m, 'num').map(s => s.id);
-      const run = () => doFill(m, { stuIds: ids, raIds: [ra.id], mode }, `Antes de rellenar RA ${m.ras.indexOf(ra) + 1}`);
+      const run = () => doFill(m, { stuIds: ids, raIds: [ra.id], mode }, `Antes de rellenar ${raL(m, m.ras.indexOf(ra))}`);
       const who = state.search ? `${ids.length} estudiantes filtrados` : 'todos los estudiantes';
-      if (mode === 'clear') confirmBox('Vaciar RA', `Se borrarán todas las notas del RA ${m.ras.indexOf(ra) + 1} para ${who}.`, 'Vaciar', run);
-      else confirmBox('Rellenar RA', `Se pondrá ${modeTxt} del RA ${m.ras.indexOf(ra) + 1} para ${who}.`, 'Rellenar', run, { danger: false });
+      if (mode === 'clear') confirmBox('Vaciar RA', `Se borrarán todas las notas del ${raL(m, m.ras.indexOf(ra))} para ${who}.`, 'Vaciar', run);
+      else confirmBox('Rellenar RA', `Se pondrá ${modeTxt} del ${raL(m, m.ras.indexOf(ra))} para ${who}.`, 'Rellenar', run, { danger: false });
     } else if (scope === 'stu-ra') {
       const ra = findRa(m, el.dataset.ra);
       const run = () => doFill(m, { stuIds: [state.stuId], raIds: [ra.id], mode }, 'Antes de rellenar RA del estudiante');
@@ -6398,7 +6992,7 @@ const ACTIONS = {
       doFill(m, { stuIds: [state.stuId], raIds: m.ras.map(r => r.id), mode }, 'Antes de completar al estudiante');
     }
   },
-  'col-menu': el => columnMenu(el.dataset.cat, +el.dataset.idx),
+  'col-menu': el => { if (el.dataset.ra) state.raId = el.dataset.ra; columnMenu(el.dataset.cat, +el.dataset.idx); },
   'cfg-acts': el => activitiesDialog(el.dataset.ra, el.dataset.id),
 
   /* Configuración */
@@ -6527,6 +7121,7 @@ function copyStructure(src, m) {
     };
   });
   m.finalWeight = src.finalWeight; m.finalLabel = src.finalLabel; m.raPass = src.raPass; m.requireAllRA = src.requireAllRA;
+  m.kind = src.kind === 'aca' ? 'aca' : 'tec'; if (m.kind === 'aca') { m.ras.forEach((r, i) => { r.cats.forEach(c => { const x = /^P([1-4])$/.exec(c.label); if (x) c.per = +x[1]; }); acaFixComp(r, i); }); m.students.forEach(acaNormStu); }
   const valid = new Map(m.ras.map(r => [r.id, new Map(r.cats.map(c => [c.id, c]))]));
   m.students.forEach(s => {
     Object.keys(s.g).forEach(rid => {
@@ -6580,7 +7175,7 @@ function onCfgMod(t) {
 }
 function onCfgRa(t) {
   const m = curMod(), [raId, f] = t.dataset.cfgRa.split('|'), ra = findRa(m, raId); if (!ra) return;
-  if (f === 'name') ra.name = t.value.trim() || `RA ${m.ras.indexOf(ra) + 1}`;
+  if (f === 'name') ra.name = t.value.trim() || `${raL(m, m.ras.indexOf(ra))}`;
   else if (f === 'desc') { ra.desc = t.value.trim(); persist(); return; }
   else if (f === 'w') {
     const v = parseNum(t.value);
@@ -6646,28 +7241,54 @@ function onCfgCat(t) {
 function newModuleDialog() {
   const others = db.modules.filter(m => m.ras.length);
   openModal({
-    title: 'Nuevo módulo', icon: '📘', sub: 'Se crean los RA con sus criterios y los pesos ya repartidos.',
-    body: `<div class="form-grid">
-      <label class="field" style="grid-column:1/-1">Nombre completo del módulo<input type="text" id="nmName" placeholder="Ej.: Desarrollo de aplicaciones y sistemas de información"></label>
+    title: 'Nuevo módulo o asignatura', icon: '📘', sub: 'Elige cómo se califica: por RA (técnico) o por competencias y periodos (académico).',
+    body: `<div class="nm-kind" role="radiogroup">
+        <label class="nm-k"><input type="radio" name="nmKind" value="tec" checked><span><b>Módulo técnico</b><small>Resultados de aprendizaje (RA) con criterios y cierre</small></span></label>
+        <label class="nm-k"><input type="radio" name="nmKind" value="aca"><span><b>Asignatura académica</b><small>Competencias C1–C4 por periodo (P1–P4), como el registro del MINERD</small></span></label>
+      </div>
+      <div class="form-grid">
+      <label class="field" style="grid-column:1/-1"><span id="nmNameL">Nombre completo del módulo</span><input type="text" id="nmName" placeholder="Ej.: Desarrollo de aplicaciones y sistemas de información"></label>
       <label class="field">Abreviatura o acrónimo<input type="text" id="nmAbbr" maxlength="20" placeholder="Ej.: D.A.S"><small>Se sugiere sola; puedes cambiarla.</small></label>
       <label class="field">Curso / sección<input type="text" id="nmCourse" placeholder="Ej.: 4to A"></label>
-      <label class="field">Cantidad de RA<input type="text" id="nmRas" inputmode="numeric" value="5"></label>
-      <label class="field">Valor del cierre (%)<input type="text" id="nmFinal" inputmode="decimal" value="30"></label>
+      <label class="field nm-tec">Cantidad de RA<input type="text" id="nmRas" inputmode="numeric" value="5"></label>
+      <label class="field nm-tec">Valor del cierre (%)<input type="text" id="nmFinal" inputmode="decimal" value="30"></label>
+      <label class="field nm-aca" hidden style="grid-column:1/-1">Nota de cada periodo
+        <select id="nmAcaMode"><option value="1">Nota directa (una casilla de 0 a 100 por competencia y periodo)</option><option value="3">Por actividades: 3 por periodo</option><option value="4">Por actividades: 4 por periodo</option><option value="5">Por actividades: 5 por periodo</option></select>
+        <small>Se puede cambiar después en Configuración o en cada periodo.</small></label>
     </div>
-    <label class="field">Criterios de cada RA
+    <label class="field nm-tec">Criterios de cada RA
       <select id="nmTpl">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="tpl:${k}">${esc(t.label)}</option>`).join('')}
       ${others.map(m => `<option value="mod:${m.id}">Copiar estructura de: ${esc(m.name)}${m.course ? ' (' + esc(m.course) + ')' : ''}</option>`).join('')}</select>
       <small>Luego puedes cambiar criterios, cantidad de actividades y máximos en Configuración.</small>
     </label>`,
     onOpen: ov => {
       const n = ov.querySelector('#nmName'), a = ov.querySelector('#nmAbbr'); let touched = false;
+      ov.querySelectorAll('input[name=nmKind]').forEach(r => r.addEventListener('change', () => {
+        const aca = ov.querySelector('input[name=nmKind]:checked').value === 'aca';
+        ov.querySelectorAll('.nm-tec').forEach(x => { x.hidden = aca; });
+        ov.querySelectorAll('.nm-aca').forEach(x => { x.hidden = !aca; });
+        ov.querySelector('#nmNameL').textContent = aca ? 'Nombre de la asignatura' : 'Nombre completo del módulo';
+        n.placeholder = aca ? 'Ej.: Lengua Española' : 'Ej.: Desarrollo de aplicaciones y sistemas de información';
+        a.placeholder = aca ? 'Ej.: LEN' : 'Ej.: D.A.S';
+      }));
       a.addEventListener('input', () => { touched = !!a.value.trim(); });
       n.addEventListener('input', () => { if (!touched) a.value = n.value.trim().length > 14 ? autoAbbr(n.value) : ''; });
     },
     actions: [{ label: 'Cancelar' }, {
       label: 'Crear módulo', cls: 'btn-primary', onClick: ov => {
         const name = ov.querySelector('#nmName').value.trim();
-        if (!name) { toast('Escribe el nombre del módulo.', 'error'); ov.querySelector('#nmName').focus(); return false; }
+        const aca = ov.querySelector('input[name=nmKind]:checked').value === 'aca';
+        if (!name) { toast(aca ? 'Escribe el nombre de la asignatura.' : 'Escribe el nombre del módulo.', 'error'); ov.querySelector('#nmName').focus(); return false; }
+        if (aca) {
+          const abbr = ov.querySelector('#nmAbbr').value.trim() || autoAbbr(name);
+          const m = normalizeModule({ kind: 'aca', name, abbr, course: ov.querySelector('#nmCourse').value.trim(), ras: [], students: [] });
+          const k = parseInt(ov.querySelector('#nmAcaMode').value, 10) || 1;
+          if (k > 1) m.ras.forEach(ra => ra.cats.forEach(c => { c.count = k; c.max = 100; c.acts = normActs([], k); }));
+          db.modules.push(m); persist();
+          state.view = 'module'; state.modId = m.id; state.tab = 'resumen'; state.search = '';
+          render(); toast('Asignatura creada. Ahora importa la lista de estudiantes.', 'ok', 3200);
+          return;
+        }
         const nRas = parseInt(ov.querySelector('#nmRas').value, 10);
         const fin = parseNum(ov.querySelector('#nmFinal').value);
         const tpl = ov.querySelector('#nmTpl').value;
@@ -6691,7 +7312,7 @@ function duplicateModule(id) {
   const src = findMod(id); if (!src) return;
   promptBox('Duplicar estructura', 'Nombre del nuevo módulo (se copian los RA y criterios, sin estudiantes ni notas)', src.name + ' (copia)', name => {
     if (!name) return;
-    const m = normalizeModule({ name, abbr: src.abbr, course: src.course, blankMode: src.blankMode, ras: [], students: [] });
+    const m = normalizeModule({ name, abbr: src.abbr, course: src.course, blankMode: src.blankMode, kind: src.kind, ras: [], students: [] });
     copyStructure(src, m);
     db.modules.push(m); persist(); render(); toast('Módulo duplicado.', 'ok');
   }, { icon: '📋' });
@@ -6800,7 +7421,7 @@ function columnMenu(catId, idx) {
   const base = { stuIds: ids, raIds: [ra.id], catId, idx };
   const act = actOf(cat, idx);
   const md = openModal({
-    title: name + (act.n ? ` – ${act.n}` : ''), icon: '⚡', sub: `RA ${m.ras.indexOf(ra) + 1} · máximo ${fmtN(cat.max)} puntos · ${ids.length} estudiantes`,
+    title: name + (act.n ? ` – ${act.n}` : ''), icon: '⚡', sub: `${raL(m, m.ras.indexOf(ra))} · máximo ${fmtN(cat.max)} puntos · ${ids.length} estudiantes`,
     body: `<div class="form-grid" style="grid-template-columns:1fr 150px">
         <label class="field">Nombre o tema de la actividad<input type="text" id="cmName" value="${esc(act.n)}" placeholder="Ej.: Configuración de un router" maxlength="80"></label>
         <label class="field">Fecha<input type="date" id="cmDate" value="${esc(act.d)}"></label>
@@ -6854,7 +7475,7 @@ function activitiesDialog(raId, catId) {
   }).join('');
   const md = openModal({
     title: `Actividades de «${cat.label}»`, icon: '📝', wide: true,
-    sub: `RA ${m.ras.indexOf(ra) + 1}: ${ra.name} · actividades de ${fmtN(cat.max)} puntos`,
+    sub: `${raL(m, m.ras.indexOf(ra))}: ${ra.name} · actividades de ${fmtN(cat.max)} puntos`,
     body: `<p class="muted small">El nombre y la fecha aparecen en el registro, en los reportes y en Excel. Puedes dejar en blanco las que aún no planificas. Con ${ICON.trash.replace('class="i"', 'class="i i-sm" style="vertical-align:-2px"')} quitas una actividad (y sus notas); las demás se renumeran.</p>
       <div class="act-list" id="actList"></div>
       <div class="row-wrap" style="margin-top:.7rem"><button type="button" class="btn btn-sm btn-secondary" id="actAdd">＋ Agregar actividad</button><span class="muted small" id="actCount"></span></div>
@@ -7256,6 +7877,11 @@ function libMatch(m) {
   return best;
 }
 function planFromModule(m) {
+  if (isAca(m)) {
+    const W = calWeeks(), ps = (db.cal && db.cal.periods) || [];
+    const units = [0, 1, 2, 3].map(i => { const pid = ps[i] && ps[i].id; const n = pid ? W.filter(w => w.p === pid).length : 0; return { code: `U${i + 1}`, text: `Unidad de aprendizaje ${i + 1} · P${i + 1}`, level: 'Medio', ceLevel: 'Medio', points: 25, seq: Array.from({ length: Math.max(1, n || 8) }, () => normWeek({})) }; });
+    return normPlan({ name: modFull(m), abbr: modShort(m), course: m.course, title: modFull(m), hw: 4, hy: 160, ras: units });
+  }
   return normPlan({ name: modFull(m), abbr: modShort(m), course: m.course, hw: 6, hy: 234,
     ras: m.ras.map(r => ({ code: (r.name.match(/\((RA\d+\.\d+)\)/) || [])[1] || r.name.slice(0, 12), text: r.desc || r.name, points: r.w, seq: [normWeek({}), normWeek({}), normWeek({})] })) });
 }
@@ -7270,8 +7896,16 @@ const plTA = (path, val, ph = '', min = 2, cls = '') => `<textarea class="pl-ta 
 const plIn = (path, val, ph = '', attrs = '') => `<input type="text" class="pl-in" data-pl="${path}" data-key="pl-${path}" value="${esc(val)}" placeholder="${esc(ph)}" ${attrs}>`;
 
 /* ---------- Pestaña Planificación del módulo ---------- */
-function renderPlanificacion(m) {
+function renderPlanificacion(m) { return isAca(m) ? plAcaWords(renderPlanificacionBase(m)) : renderPlanificacionBase(m); }
+function renderPlanificacionBase(m) {
   const st = plState();
+  if (!m.plan && isAca(m)) return `${!db.cal || !db.cal.periods.length ? `<div class="alert alert-warn"><div><strong>Falta el calendario escolar.</strong> Las fechas de la planificación salen de él (periodos, feriados y recesos).</div><button class="btn btn-sm btn-primary" data-act="cal-load">Cargar el calendario escolar</button></div>` : ''}<section class="card card-pad pl-empty">
+      <h2>Planificación de esta asignatura</h2>
+      <p class="muted">Plan anual por unidades de aprendizaje, secuencia didáctica semana a semana (inicio, desarrollo y cierre), indicadores de logro, contenidos conceptuales, procedimentales y actitudinales, y el plan de cada clase, con fechas automáticas del calendario escolar y listos para imprimir en PDF.</p>
+      <div class="pl-picks">
+        <div class="pl-pick rec"><div><b>Una unidad por periodo</b><br><span class="small muted">4 unidades (P1–P4) con las semanas de clase de cada periodo</span></div><button class="btn btn-sm btn-primary" data-act="pl-blank">Crear</button></div>
+        <div class="pl-pick"><div><b>Importar archivo</b><br><span class="small muted">Una planificación exportada desde Praxis Pro (.json)</span></div><button class="btn btn-sm btn-secondary" data-act="pl-import">Importar</button></div>
+      </div></section>`;
   const calBanner = !db.cal || !db.cal.periods.length ? `<div class="alert alert-warn"><div><strong>Falta el calendario escolar.</strong> Las fechas de la planificación salen de él (periodos, feriados y recesos).</div><div class="row-wrap"><button class="btn btn-sm btn-warn" data-act="cal-load">Cargar calendario ${esc(PLAN_LIB.calendar.year)}</button><button class="btn btn-sm btn-secondary" data-act="pl-sub" data-id="calendario">Configurar</button></div></div>` : '';
   if (!m.plan) {
     const best = libMatch(m);
@@ -7318,13 +7952,13 @@ function plAnual(m, P) {
   const T = planTotals(P), W = calWeeks(), s = db.settings;
   const diff = T.avail - T.weeks;
   const ti = weekIndexOf(todayISO()), at = W.length && todayISO() >= W[0].first && todayISO() <= W[W.length - 1].last ? planWeekAt(P, ti) : null;
-  const ptsOk = Math.abs(T.points - 70) < 0.01;
+  const aca = isAca(m), ptsOk = aca || Math.abs(T.points - 70) < 0.01;
   return `
   <div class="pl-stats">
     <div class="stat"><span>Horas según la malla</span><b>${fmtN(P.hy)} h</b><small>${fmtN(P.hw)} h por semana</small></div>
     <div class="stat ${diff ? 'warn' : ''}"><span>Horas reales</span><b>${T.hours} h</b><small>${T.days} días en ${T.weeks} semanas</small></div>
     <div class="stat ${diff ? 'bad' : 'ok'}"><span>Semanas del año</span><b>${T.weeks} <small>de ${T.avail}</small></b><small>${diff > 0 ? `Sobran ${diff} sin planificar` : diff < 0 ? `${-diff} quedan fuera del calendario` : 'Cubre todo el año escolar'}</small></div>
-    <div class="stat ${ptsOk ? 'ok' : 'warn'}"><span>Puntos de los RA</span><b>${fmtN(T.points)} <small>de 70</small></b><small>${at ? `Esta semana: ${esc(at.ra.code)} (semana ${at.k + 1} de ${at.ra.seq.length})` : '+ 30 de cierre'}</small></div>
+    ${aca ? `<div class="stat"><span>Esta semana</span><b>${at ? esc(at.ra.code) : '—'}</b><small>${at ? `semana ${at.k + 1} de ${at.ra.seq.length}` : 'Fuera del año escolar'}</small></div>` : `<div class="stat ${ptsOk ? 'ok' : 'warn'}"><span>Puntos de los RA</span><b>${fmtN(T.points)} <small>de 70</small></b><small>${at ? `Esta semana: ${esc(at.ra.code)} (semana ${at.k + 1} de ${at.ra.seq.length})` : '+ 30 de cierre'}</small></div>`}
   </div>
   ${diff ? `<div class="alert ${diff < 0 ? 'alert-bad' : 'alert-warn'}"><div>${diff < 0 ? `La planificación tiene <b>${-diff}</b> semana(s) más de las que tiene el calendario: las últimas quedan fuera del año escolar. Quita semanas en algún RA.` : `Quedan <b>${diff}</b> semana(s) del calendario sin planificar. Agrégalas a algún RA.`}</div></div>` : ''}
   ${!ptsOk ? `<div class="alert alert-warn"><div>Los puntos de los RA suman <b>${fmtN(T.points)}</b>; deben sumar 70.</div></div>` : ''}
@@ -7345,7 +7979,7 @@ function plAnual(m, P) {
     <p class="small muted">Institución: <b>${esc(s.school || '—')}</b> · Docente: <b>${esc(s.teacher || '—')}</b> (se cambian en Ajustes) · Inicio: <b>${T.win[0] && T.win[0].start ? dLong(T.win[0].start) : '—'}</b> · Término: <b>${T.win.length && T.win[T.win.length - 1].end ? dLong(T.win[T.win.length - 1].end) : '—'}</b></p>
   </section>
 
-  <div class="section-head"><h2>Matriz por resultados de aprendizaje</h2><div class="row-wrap"><button class="btn btn-sm btn-secondary" data-act="pl-sync-pts" title="Copia los puntos de cada RA al valor del RA en Configuración">Usar estos puntos en Configuración</button></div></div>
+  <div class="section-head"><h2>Matriz por resultados de aprendizaje</h2>${aca ? '' : `<div class="row-wrap"><button class="btn btn-sm btn-secondary" data-act="pl-sync-pts" title="Copia los puntos de cada RA al valor del RA en Configuración">Usar estos puntos en Configuración</button></div>`}</div>
   <div class="pl-ras">${P.ras.map((r, i) => plRaCard(m, P, r, i, T.win[i])).join('')}</div>
   <section class="card card-pad">
     <h3 style="margin-bottom:.6rem">Distribución de horas, semanas y puntos</h3>
@@ -7626,8 +8260,8 @@ function printPlanAnual(m) {
   const cal = db.cal ? `<h2 class="pl-rp-h">Calendario escolar ${esc(db.cal.year)}</h2><table class="rp-table pl-rp"><thead><tr><th>Periodo</th><th>Inicio</th><th>Fin</th><th>Días de clase</th><th>Días por competencia fundamental</th></tr></thead><tbody>
     ${db.cal.periods.map(p => `<tr><td><b>${esc(p.id)}</b></td><td>${dLong(p.start)}</td><td>${dLong(p.end)}</td><td>${calWeeks().reduce((a, w) => a + w.days.filter(d => periodOf(d) === p.id).length, 0)}</td><td>${COMP_KEYS.map(([k]) => `${k} ${(db.cal.comp[p.id] || {})[k] || 0}`).join(' · ')} · Entrega ${p.entrega}</td></tr>`).join('')}</tbody></table>
     <p class="pl-rp-note"><b>Feriados:</b> ${db.cal.holidays.map(h => `${dLong(h.date)} (${esc(h.name)})`).join(' · ') || '—'} · <b>Recesos:</b> ${db.cal.breaks.map(b => `${esc(b.name)}: ${dLong(b.start)} al ${dLong(b.end)}`).join(' · ') || '—'}</p>` : '';
-  printHTML(`<section class="rp-page">${plHead(m, P, 'Planificación anual por competencias')}${datos}${matriz}${dist}${cal}
-    <div class="rp-sign"><div>Docente</div><div>Coordinación académica</div></div></section>`, 'landscape');
+  printHTML(plW(m, `<section class="rp-page">${plHead(m, P, 'Planificación anual por competencias')}${datos}${matriz}${dist}${cal}
+    <div class="rp-sign"><div>Docente</div><div>Coordinación académica</div></div></section>`), 'landscape');
 }
 function seqTableHTML(m, P, ri) {
   const r = P.ras[ri], T = planTotals(P), w = T.win[ri], times = plTimes(P.hw);
@@ -7640,7 +8274,7 @@ function seqTableHTML(m, P, ri) {
 }
 function printSecuencia(m, which) {
   const P = m.plan, idx = which === 'all' ? P.ras.map((_, i) => i) : [+which];
-  printHTML(idx.map(i => seqTableHTML(m, P, i)).join(''), 'landscape');
+  printHTML(plW(m, idx.map(i => seqTableHTML(m, P, i)).join('')), 'landscape');
 }
 function printSemana() {
   const st = plState(), W = calWeeks(), w = W[st.week]; if (!w) return;
@@ -7658,7 +8292,7 @@ function printDia(m) {
   const P = m.plan, iso = plState().date, { day, at, w } = dayPlan(m, P, iso);
   const ra = at ? at.ra : null;
   const ces = ra ? day.ce.split(/,\s*/).map(c => { const f = ra.ces.find(x => x[0] === c.trim()); return f ? `<b>${esc(f[0])}</b> ${esc(f[1])}` : esc(c); }).join('<br>') : esc(day.ce);
-  printHTML(`<section class="rp-page">${plHead(m, P, 'Plan de clase', ` · Fecha: <b>${esc(cap(longDate(iso)))}</b>`)}
+  printHTML(plW(m, `<section class="rp-page">${plHead(m, P, 'Plan de clase', ` · Fecha: <b>${esc(cap(longDate(iso)))}</b>`)}
     <table class="rp-table pl-rp"><tbody>
       <tr><th class="l" style="width:22%">Semana</th><td class="l">${w ? esc(weekLabel(w)) : ''} · Periodo ${w ? esc(w.p) : ''}</td></tr>
       <tr><th class="l">Resultado de aprendizaje</th><td class="l">${ra ? `<b>${esc(ra.code)}:</b> ${esc(ra.text)}` : ''}</td></tr>
@@ -7668,7 +8302,7 @@ function printDia(m) {
     <table class="rp-table pl-rp" style="margin-top:8px"><thead><tr><th style="width:14%">Momento</th><th style="width:10%">Tiempo</th><th>Actividades</th></tr></thead><tbody>
       ${day.mom.map(x => `<tr><td><b>${esc(x.m)}</b></td><td>${x.min} min</td><td class="l">${esc(x.act)}</td></tr>`).join('')}</tbody></table>
     <table class="rp-table pl-rp" style="margin-top:8px"><tbody><tr><th class="l" style="width:22%">Evaluación</th><td class="l">${esc(day.eval)}</td></tr><tr><th class="l">Recursos</th><td class="l">${esc(day.res)}</td></tr><tr><th class="l">Reflexión del docente</th><td class="l" style="height:60px">${esc(day.refl)}</td></tr></tbody></table>
-    <div class="rp-sign"><div>Docente</div><div>Coordinación académica</div></div></section>`, 'portrait');
+    <div class="rp-sign"><div>Docente</div><div>Coordinación académica</div></div></section>`), 'portrait');
 }
 
 /* ---------- Eventos ---------- */
@@ -7831,6 +8465,21 @@ Object.assign(ACTIONS, {
   },
   'cal-del': el => { const C = db.cal, k = el.dataset.k, i = +el.dataset.i; C[k].splice(i, 1); db.cal = normCal(C); calTouch(); persist(); render(); },
 });
+
+/* Asignaturas académicas: la misma planificación con el vocabulario del nivel secundario
+   (unidades de aprendizaje, indicadores de logro, competencias fundamentales). */
+const PL_ACA_WORDS = [
+  ['Matriz por resultados de aprendizaje (RA)', 'Matriz por unidades de aprendizaje'], ['Matriz por resultados de aprendizaje', 'Matriz por unidades de aprendizaje'],
+  ['Secuencia por RA', 'Secuencia por unidad'], ['Distribución de los RA en el año', 'Distribución de las unidades en el año'], ['Toca un RA para ver su secuencia', 'Toca una unidad para ver su secuencia'],
+  ['la secuencia didáctica de cada RA', 'la secuencia didáctica de cada unidad'], ['Nivel de dominio del RA', 'Competencia fundamental que se prioriza'], ['Nivel de dominio de los CE', 'Nivel de desempeño esperado'],
+  ['Resultado de aprendizaje', 'Situación de aprendizaje y competencias específicas'], ['Criterios de evaluación', 'Indicadores de logro'], ['Módulo formativo', 'Asignatura'],
+  ['Bachillerato técnico en', 'Área curricular'], ['Unidad(es) de competencia', 'Competencias fundamentales'], ['Horas según la malla', 'Horas según el plan de estudio'], ['Horas al año (malla)', 'Horas al año (plan de estudio)'],
+  ['Horas reales = días de clase × horas por semana ÷ 5. 70 puntos en los RA + 30 de cierre.', 'Horas reales = días de clase × horas por semana ÷ 5.'], ['70 puntos en los RA + 30 de cierre (proyecto final). ', ''],
+  ['Semana ${k + 1} del RA', 'Semana de la unidad'], [' del RA</b>', ' de la unidad</b>'], ['>RA<', '>Unidad<'], [' CE<', ' IL<'], [' CE ', ' IL '], ['RA / CE', 'Unidad / IL'],
+  [' · <span title="No hay un RA con este código en Configuración">sin enlace</span>', ''], ['a algún RA', 'a alguna unidad'], ['en algún RA', 'en alguna unidad'], ['en otro RA', 'en otra unidad'], ['Con los ', 'Con las ']
+];
+function plW(m, html) { return isAca(m) ? plAcaWords(html) : html; }
+function plAcaWords(html) { let h = html; PL_ACA_WORDS.forEach(([a, b]) => { h = h.split(a).join(b); }); return h.replace(/(>[^<]*?)\bRA\b/g, '$1unidad'); }
 
 /* =========================================================
    Mi horario de clases
@@ -9315,7 +9964,7 @@ function aulaScore(ex, num) {
 }
 /** Casilla del registro a la que va la nota. */
 function aulaTarget(m, ex) { const a = ex.actKey && resolveAct(ex.actKey); return a && a.m === m ? a : null; }
-function aulaTargetLabel(m, t) { return `RA ${m.ras.indexOf(t.ra) + 1} · ${t.c.count > 1 ? t.c.label + ' ' + (t.i + 1) : t.c.label}`; }
+function aulaTargetLabel(m, t) { return `${raL(m, m.ras.indexOf(t.ra))} · ${t.c.count > 1 ? t.c.label + ' ' + (t.i + 1) : t.c.label}`; }
 function aulaScaled(m, ex, sc) { const t = aulaTarget(m, ex); if (!sc.total) return null; return t ? r2(sc.got / sc.total * t.c.max) : null; }
 /** Estudiante del módulo que corresponde a una entrega. */
 function aulaStudent(m, ex, num) {
@@ -10410,7 +11059,7 @@ function aulaImportDialog() {
         <h4>Pídele el examen a la IA</h4><p class="muted small">Llena esto, copia las instrucciones y pégalas en ChatGPT, Claude, Gemini o la que uses.</p>
         <div class="form-grid">
           <label class="field">Tema<input type="text" id="imTopic" maxlength="200" placeholder="Ej.: Modelo OSI y TCP/IP"></label>
-          <label class="field">RA (opcional)<select id="imRa"><option value="">—</option>${m.ras.map((r, i) => `<option value="${i}">RA ${i + 1}${r.desc ? ' · ' + esc(r.desc.slice(0, 50)) : ''}</option>`).join('')}</select></label>
+          <label class="field">RA (opcional)<select id="imRa"><option value="">—</option>${m.ras.map((r, i) => `<option value="${i}">${raL(m, i)}${r.desc ? ' · ' + esc(r.desc.slice(0, 50)) : ''}</option>`).join('')}</select></label>
           <label class="field">Tipo<select id="imKind">${Object.keys(AULA_KINDS).map(k => `<option>${k}</option>`).join('')}</select></label>
         </div>
         <div class="imp-mix">
@@ -11020,12 +11669,12 @@ function portalAuthErr(e) {
 
 /* ---------- Lo que ve cada estudiante ---------- */
 /** Versión de esta app: Mi aula se actualiza sola si un estudiante la tiene abierta con una versión anterior. */
-const PRAXIS_BUILD = +'45' || 0;
+const PRAXIS_BUILD = +'46' || 0;
 function portalMeta(m) {
   const P = m.portal;
   return { owner: Cloud.user.uid, mod: modShort(m), modName: modFull(m), course: m.course || '', teacher: (db.settings && db.settings.teacher) || '', v: 1, drv: typeof driveId === 'function' ? driveId() : '', rem: P.rem !== false, tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
     news: P.news.slice(-30).map(n => ({ id: n.id, t: n.t, at: n.at })), docs: P.docs.map(d => ({ id: d.id, t: d.t, url: d.url, k: d.k, ra: d.ra, at: d.at })),
-    ex: portalOpenExams(m), ag: 1, ...(PRAXIS_BUILD ? { pv: PRAXIS_BUILD } : {}) };
+    ex: portalOpenExams(m), ag: 1, st: typeof estMeta === 'function' ? estMeta(m) : [], ...(PRAXIS_BUILD ? { pv: PRAXIS_BUILD } : {}) };
 }
 /* ---------- Agenda de Mi aula: calendario y horario del curso ---------- */
 // Firestore no acepta listas dentro de listas: el calendario y el horario viajan como texto JSON
@@ -11113,11 +11762,12 @@ function portalPayload(m, s) {
   const P = m.portal, r = calcStudent(m, s);
   const ras = m.ras.map((ra, i) => {
     const v = P.ras[ra.id];
-    if (!portalSees(v, s)) return { n: i + 1, name: portalRaTitle(ra), hid: 1 };
-    const x = r.ras[i], o = { n: i + 1, name: portalRaTitle(ra), w: +ra.w || 0, pts: r2(x.pts), pct: Math.round(x.pct * 100), st: x.status, stl: RA_STATUS[x.status].label };
+    if (!portalSees(v, s)) return { n: i + 1, lb: raLs(m, i), name: portalRaTitle(ra), hid: 1 };
+    const x = r.ras[i], o = { n: i + 1, lb: raLs(m, i), name: portalRaTitle(ra), w: +ra.w || 0, pts: r2(x.pts), pct: Math.round(x.pct * 100), st: x.status, stl: RA_STATUS[x.status].label };
+    if (x.aca) { o.aca = 1; o.w = 100; o.pc = x.pc; o.pts = x.pc === null ? 0 : x.pc; o.per = x.per.map(p => ({ n: p.per, p: p.p, rp: p.rp })); }
     if (v.v === 'detail') {
       o.acts = [];
-      ra.cats.forEach(c => { for (let k = 0; k < c.count; k++) {
+      ra.cats.forEach(c => { if (x.aca && c.count === 1 && c.max === 100) return; for (let k = 0; k < c.count; k++) {
         const key = `${m.id}|${ra.id}|${c.id}|${k}`; if (P.hide[key]) continue;
         const a = actOf(c, k), g = getGrade(s, ra.id, c.id, k);
         o.acts.push({ l: `${c.count > 1 ? c.label + ' ' + (k + 1) : c.label}${a.n ? ' · ' + a.n : ''}`, g: g === '' ? null : g, max: c.max });
@@ -11126,7 +11776,7 @@ function portalPayload(m, s) {
     return o;
   });
   const st = statusOf(r);
-  const tot = portalSees(P.tot, s) ? { total: r2(r.total), acc: r2(r.acc), fin: r.finalSet ? r2(r.fin) : null, cond: st.label, cls: st.cls } : null;
+  const tot = portalSees(P.tot, s) ? (r.aca ? { aca: 1, total: r.n ? r.total : 0, cf: r.n ? r.cf : null, ccf: r.ccf, cexf: r.cexf, cond: st.label, cls: st.cls } : { total: r2(r.total), acc: r2(r.acc), fin: r.finalSet ? r2(r.fin) : null, cond: st.label, cls: st.cls }) : null;
   const pend = (m.aula || []).filter(ex => ex.pub && aulaIsOpen(ex) && aulaAssigned(m, ex).some(x => x.id === s.id)).map(ex => ({
     eid: ex.id, t: ex.title, k: ex.kind, file: aulaIsFile(ex) ? 1 : 0, until: ex.until || '', due: ex.due || '', url: aulaLinkPortal(ex), code: 0, dur: ex.dur || 0, instr: String(ex.instr || '').slice(0, 600), mat: aulaIsFile(ex) ? (ex.mat || []).slice(0, 10) : [], pts: aulaTotal(ex),
     done: Object.keys(ex.resp).some(k => { const x = aulaStudent(m, ex, k); return x && x.id === s.id; }) ? 1 : 0
@@ -11182,6 +11832,7 @@ async function portalSync(m, force) {
   const P = m.portal; let n = 0, fails = 0;
   try { n += await portalRetry(() => portalPushMeta(m, force)); portalStatSet(m, 'meta', ''); } catch (e) { fails++; portalStatSet(m, 'meta', aulaErr(e)); console.warn('Portal', e); }
   try { n += await portalRetry(() => portalPushAgenda(m, force)); portalStatSet(m, 'ag', ''); portalStatSet(m, 'agAt', Date.now()); } catch (e) { fails++; portalStatSet(m, 'ag', aulaErr(e)); console.warn('Agenda de Mi aula', e); }
+  if (typeof portalPushEstudio === 'function') { try { n += await portalRetry(() => portalPushEstudio(m, force)); portalStatSet(m, 'st', ''); } catch (e) { fails++; portalStatSet(m, 'st', aulaErr(e)); console.warn('Prácticas de Mi aula', e); } }
   const ref = Cloud.fs.collection('portal').doc(P.pid).collection('s'), FV = firebase.firestore.FieldValue;
   P.pst = P.pst || {};
   const jobs = m.students.filter(s => P.accts[s.id] && P.accts[s.id].uid);
@@ -11286,16 +11937,16 @@ function portalNotasHTML(m) {
   const seg = (id, v, opts) => `<div class="seg seg-sm pt-seg">${opts.map(([k, l]) => `<button type="button" data-act="portal-vis" data-id="${id}" data-v="${k}" class="${v.v === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   const row = (id, title, sub, v, opts) => `<tr><td><b>${esc(title)}</b>${sub ? `<div class="muted small">${esc(sub)}</div>` : ''}</td><td>${seg(id, v, opts)}</td>
     <td>${v.v === 'off' ? '<span class="muted">—</span>' : `<button type="button" class="btn btn-sm btn-ghost" data-act="portal-to" data-id="${id}">${v.to === 'all' ? AI.cap : AI.user} ${esc(portalToLabel(m, v))}</button>`}</td></tr>`;
-  const raRows = m.ras.map((ra, i) => row(ra.id, `RA ${i + 1}`, portalRaTitle(ra), portalVis(m, ra.id), [['off', 'No mostrar'], ['total', 'Solo total'], ['detail', 'Detallado']])).join('');
+  const raRows = m.ras.map((ra, i) => row(ra.id, `${raL(m, i)}`, portalRaTitle(ra), portalVis(m, ra.id), [['off', 'No mostrar'], ['total', 'Solo total'], ['detail', 'Detallado']])).join('');
   const det = m.ras.map((ra, i) => {
     const v = P.ras[ra.id]; if (!v || v.v !== 'detail') return '';
     const items = []; ra.cats.forEach(c => { for (let k = 0; k < c.count; k++) { const key = `${m.id}|${ra.id}|${c.id}|${k}`, a = actOf(c, k); items.push(`<label class="check pt-act"><input type="checkbox" data-ph="${esc(key)}" ${P.hide[key] ? '' : 'checked'}> ${esc(c.count > 1 ? c.label + ' ' + (k + 1) : c.label)}${a.n ? ' <span class="muted">· ' + esc(a.n) + '</span>' : ''}</label>`); } });
-    return `<details class="pt-det"><summary><b>RA ${i + 1}</b> · actividades visibles <span class="muted small">(${items.length - ra.cats.reduce((n, c) => n + Array.from({ length: c.count }, (_, k) => P.hide[`${m.id}|${ra.id}|${c.id}|${k}`] ? 1 : 0).reduce((x, y) => x + y, 0), 0)} de ${items.length})</span></summary><div class="pt-acts">${items.join('')}</div></details>`;
+    return `<details class="pt-det"><summary><b>${raL(m, i)}</b> · actividades visibles <span class="muted small">(${items.length - ra.cats.reduce((n, c) => n + Array.from({ length: c.count }, (_, k) => P.hide[`${m.id}|${ra.id}|${c.id}|${k}`] ? 1 : 0).reduce((x, y) => x + y, 0), 0)} de ${items.length})</span></summary><div class="pt-acts">${items.join('')}</div></details>`;
   }).join('');
-  return `<section class="card pt-sec"><div class="pt-sec-h"><div><h3>Notas por RA</h3><p class="muted small">Lo que no publiques, el estudiante no lo ve. Cada estudiante solo ve sus propias notas.</p></div>
+  return `<section class="card pt-sec"><div class="pt-sec-h"><div><h3>Notas por ${isAca(m) ? 'competencia' : 'RA'}</h3><p class="muted small">Lo que no publiques, el estudiante no lo ve. Cada estudiante solo ve sus propias notas.</p></div>
       <div class="row-wrap"><button class="btn btn-sm btn-ghost" data-act="portal-all" data-id="detail">Mostrar todo detallado</button><button class="btn btn-sm btn-ghost" data-act="portal-all" data-id="off">Ocultar todo</button></div></div>
-    <div class="table-wrap"><table class="tbl pt-tbl"><thead><tr><th>RA</th><th>Qué ven</th><th>Para</th></tr></thead><tbody>${raRows}
-      ${row('_tot', 'Acumulado general', 'Suma de los RA, el cierre y su condición (Aprobado, En riesgo…)', P.tot, [['off', 'No mostrar'], ['on', 'Mostrar']])}</tbody></table></div></section>
+    <div class="table-wrap"><table class="tbl pt-tbl"><thead><tr><th>${isAca(m) ? 'Competencia' : 'RA'}</th><th>Qué ven</th><th>Para</th></tr></thead><tbody>${raRows}
+      ${row('_tot', isAca(m) ? 'Calificación final' : 'Acumulado general', isAca(m) ? 'C.F., completiva, extraordinaria y su situación' : 'Suma de los RA, el cierre y su condición (Aprobado, En riesgo…)', P.tot, [['off', 'No mostrar'], ['on', 'Mostrar']])}</tbody></table></div></section>
     ${det ? `<section class="card pt-sec"><h3>Actividades que se ven en los RA detallados</h3><p class="muted small">Quita la marca a una actividad para que no aparezca (por ejemplo, una que todavía estás corrigiendo).</p>${det}</section>` : ''}
     <section class="card pt-sec"><h3>Exámenes y prácticas del Aula</h3><p class="muted small">Los que estén habilitados le aparecen en «Pendientes» a quien deba hacerlos. Su nota se ve aquí arriba, dentro de su RA, cuando pase al registro. El resultado detallado (preguntas, rúbrica y comentario) se elige en cada examen, en «Resultado para el estudiante».</p></section>`;
 }
@@ -11319,7 +11970,7 @@ function portalUserCell(m, s) {
   return `<input type="text" class="pt-user" data-pu="${s.id}" value="${esc(portalUserDefault(m, s))}" maxlength="40" spellcheck="false" aria-label="Usuario de ${esc(s.name)}">`;
 }
 function portalAvisosHTML(m) {
-  const P = m.portal, raOpts = m.ras.map((ra, i) => `<option value="${i + 1}">RA ${i + 1}</option>`).join('');
+  const P = m.portal, raOpts = m.ras.map((ra, i) => `<option value="${i + 1}">${raL(m, i)}</option>`).join('');
   const DK = { pdf: 'PDF', doc: 'DOC', ppt: 'PPT', xls: 'XLS', video: 'VID', link: 'WEB' };
   return `${typeof pushCardHTML === 'function' ? pushCardHTML(m) : ''}${portalAgendaCardHTML(m)}<div class="pt-two">
     <section class="card pt-sec"><h3><span class="pt-ic">${AI.alert}</span>Avisos</h3>
@@ -11423,7 +12074,7 @@ function portalPreviewHTML(m, d) {
     <div class="pp-h"><b>Hola, ${esc(String(d.name).split(' ')[0])}</b><span>${esc(modShort(m))} · ${esc(m.course || '')} · Nº ${d.num}</span></div>
     ${d.tot ? `<div class="pp-tot"><b>${fmtN(d.tot.total)}</b><span>Acumulado · ${esc(d.tot.cond)}</span></div>` : ''}
     <h4>Pendientes</h4>${d.pend.length ? d.pend.map(p => `<div class="pp-row"><span>${esc(p.k)} · ${esc(p.t)}</span><small>${p.done ? 'entregado' : p.file ? 'entregar archivo' : 'abierto'}</small></div>`).join('') : '<p class="muted small">Nada pendiente.</p>'}
-    <h4>Mis notas</h4>${ras.length ? ras.map(r => `<div class="pp-ra"><div class="pp-row"><b>RA ${r.n}</b><span>${fmtN(r.pts)} / ${fmtN(r.w)} · ${esc(r.stl)}</span></div>${(r.acts || []).map(a => `<div class="pp-row pp-sub"><span>${esc(a.l)}</span><span>${a.g === null ? '—' : fmtN(a.g) + ' / ' + fmtN(a.max)}</span></div>`).join('')}</div>`).join('') : '<p class="muted small">No ve ninguna nota todavía.</p>'}
+    <h4>Mis notas</h4>${ras.length ? ras.map(r => `<div class="pp-ra"><div class="pp-row"><b>${esc(r.lb || 'RA ' + r.n)}</b><span>${r.aca ? `PC ${r.pc === null ? '—' : fmtN(r.pc)} · ${r.per.map(p => `P${p.n} ${p.p === null ? '—' : fmtN(p.p)}${p.rp !== null ? ' (RP ' + fmtN(p.rp) + ')' : ''}`).join(' · ')}` : `${fmtN(r.pts)} / ${fmtN(r.w)}`} · ${esc(r.stl)}</span></div>${(r.acts || []).map(a => `<div class="pp-row pp-sub"><span>${esc(a.l)}</span><span>${a.g === null ? '—' : fmtN(a.g) + ' / ' + fmtN(a.max)}</span></div>`).join('')}</div>`).join('') : '<p class="muted small">No ve ninguna nota todavía.</p>'}
     ${d.ras.some(r => r.hid) ? `<p class="muted small">${d.ras.filter(r => r.hid).length} RA sin publicar (le aparecen con candado).</p>` : ''}</div>`;
 }
 async function portalCards(m, sids) {
@@ -14058,6 +14709,18 @@ const HELP = [
     <li><b>Recuperación</b> muestra quién necesita recuperar cada RA y guarda la nota de recuperación aparte.</li>
     <li>Las <b>alertas tempranas</b> del Inicio te avisan de ausencias seguidas, bajadas de nota y RA en riesgo.</li>
     <li>La inteligencia artificial nunca cambia una nota sin que tú lo confirmes.</li></ul>` },
+  { id: 'aca', ic: 'chart', t: 'Asignaturas académicas (por periodo)', b: `<ul>
+    <li>En <b>Nuevo módulo</b> elige <b>Asignatura académica</b>: se crean las 4 competencias (C1–C4) con sus periodos P1–P4, como el registro de grado del MINERD.</li>
+    <li>En <b>Notas por periodo</b> eliges P1, P2, P3 o P4 y escribes la nota (0–100). Si quieres, cada periodo puede tener varias actividades y el programa calcula la nota.</li>
+    <li><b>RP</b> es la recuperación pedagógica: para quien quedó bajo 70, escribe la nota final del periodo después de recuperar.</li>
+    <li>PC = promedio de los 4 periodos de la competencia · C.F. = promedio de las 4 competencias. Si queda bajo 70: completiva (50 % C.F. + 50 %) y extraordinaria (30 % C.F. + 70 %), en <b>Registro completo</b>.</li>
+    <li>Tienen lo mismo que los módulos técnicos: planificación por unidades, asistencia, anecdotario, Aula, Mi aula, prácticas de estudio, herramientas y reportes (registro, boletines y Excel).</li></ul>` },
+  { id: 'estudio', ic: 'spark', t: 'Prácticas de estudio (5 modos)', b: `<ol>
+    <li>En el módulo o asignatura, pestaña <b>Prácticas de estudio › Crear con IA</b>: escribe el tema, pega tus apuntes si quieres y copia las instrucciones.</li>
+    <li>Pégalas en tu IA (Claude, ChatGPT, Gemini…) y pega aquí lo que te responda. También puedes crearla a mano.</li>
+    <li>Revisa los bloques y las preguntas, pulsa <b>Probar</b> y luego <b>Publicar en Mi aula</b>.</li>
+    <li>El estudiante la abre en <b>Mi aula › Estudio › Practicar</b> y estudia en 5 modos: Estudiar, Completar, Ordenar, De memoria y Preguntas.</li></ol>
+    <p>Para escoger tú las palabras que se completan, escríbelas entre llaves dobles: <code>{{palabra}}</code>.</p>` },
   { id: 'plan', ic: 'cal', t: 'Horario, planificación y asistencia', b: `<ul>
     <li><b>Mi horario</b>: marca tus horas de clase; la planificación y la asistencia se ordenan según el horario.</li>
     <li><b>Planificación</b> (en cada módulo): anual, semanal y diaria, con PDF listo para imprimir.</li>
@@ -14722,23 +15385,24 @@ function reportHead(m, title) {
   return `<div class="rp-head"><div>
       <div class="rp-school">${esc(s.school || 'Centro educativo')}</div>
       <h1>${esc(title)}</h1>
-      <div class="rp-meta">Módulo: <b>${esc(modTitle(m))}</b>${m.course ? ` · Curso: <b>${esc(m.course)}</b>` : ''} · Docente: <b>${esc(s.teacher || '')}</b>${s.year ? ` · Año escolar: <b>${esc(s.year)}</b>` : ''}</div>
+      <div class="rp-meta">${isAca(m) ? 'Asignatura' : 'Módulo'}: <b>${esc(modTitle(m))}</b>${m.course ? ` · Curso: <b>${esc(m.course)}</b>` : ''} · Docente: <b>${esc(s.teacher || '')}</b>${s.year ? ` · Año escolar: <b>${esc(s.year)}</b>` : ''}</div>
     </div><div class="rp-date">${today()}<br>${m.blankMode === 'zero' ? 'Nota definitiva' : 'Reporte de progreso'}</div></div>`;
 }
 const signLine = () => `<div class="rp-sign"><div>Firma del docente</div><div>Coordinación / Dirección</div></div>`;
 
 function printGeneral(m) {
+  if (isAca(m)) return printGeneralAca(m);
   if (!m.students.length) return toast('No hay estudiantes para imprimir.', 'error');
   const st = moduleStats(m);
   const list = allStudents(m);
-  const head = `<tr><th>No.</th><th class="l">Estudiante</th>${m.ras.map((r, i) => `<th title="${esc(r.name)}">RA${i + 1}<br>${fmtN(r.w)}%</th>`).join('')}
+  const head = `<tr><th>No.</th><th class="l">Estudiante</th>${m.ras.map((r, i) => `<th title="${esc(r.name)}">${raLs(m, i)}<br>${fmtN(r.w)}%</th>`).join('')}
     <th>RA<br>logrados</th><th>Acum.<br>${fmtN(100 - m.finalWeight)}%</th><th>${esc(m.finalLabel)}<br>${fmtN(m.finalWeight)}%</th><th>Total</th><th>Condición</th></tr>`;
   const rows = list.map(s => {
     const c = calcStudent(m, s), stt = statusOf(c);
     return `<tr><td>${s.num}</td><td class="l">${esc(s.name)}</td>${c.ras.map(x => `<td class="${x.status === 'no' ? 'low' : ''}">${fmt(x.pts)} ${RA_STATUS[x.status].icon}</td>`).join('')}
       <td>${c.raOk}/${m.ras.length}</td><td>${fmt(c.acc)}</td><td>${c.finalSet ? fmt(c.fin) : '—'}</td><td class="tot ${stt.cls !== 'ok' ? 'low' : ''}">${fmtTotal(c.total)}</td><td>${stt.label}</td></tr>`;
   }).join('');
-  const legend = m.ras.map((r, i) => `<b>RA${i + 1}:</b> ${esc(r.name)}`).join(' · ');
+  const legend = m.ras.map((r, i) => `<b>${raLs(m, i)}:</b> ${esc(r.name)}`).join(' · ');
   printHTML(`<section class="rp-page">${reportHead(m, 'Registro de calificaciones')}
     <table class="rp-table"><thead>${head}</thead><tbody>${rows}</tbody></table>
     <div class="rp-foot"><div>${legend}<br>✓ Logrado · … En proceso · ✗ No logrado · — Sin evaluar · Logro mínimo por RA: ${fmtN(m.raPass)}%${m.requireAllRA ? ' · Para aprobar se exigen todos los RA logrados' : ''}</div><div style="white-space:nowrap">Estudiantes: <b>${st.n}</b> · Promedio: <b>${fmt(st.avg)}</b> · Aprobados: <b>${st.ap}</b> · En riesgo: <b>${st.rk}</b> · Reprobados: <b>${st.rp}</b></div></div>
@@ -14746,12 +15410,13 @@ function printGeneral(m) {
 }
 
 function boletinHTML(m, s) {
+  if (isAca(m)) return boletinAca(m, s);
   const c = calcStudent(m, s), stt = statusOf(c);
   const rows = m.ras.map((ra, i) => {
     const x = c.ras[i];
     const cats = ra.cats.map(cat => { const cs = calcCat(s, ra, cat); return `${esc(cat.label)} ${fmtN(cs.obt)}/${fmtN(cs.max)}`; }).join(' · ');
     const why = x.status === 'ok' ? '' : `<div class="rp-cats" style="color:${x.status === 'rec' ? '#15803d' : '#b91c1c'}">${esc(raReasons(x).join(' · '))}</div>`;
-    return `<tr><td>RA ${i + 1}</td><td class="l">${esc(ra.name)}<div class="rp-cats">${cats}</div>${why}</td><td>${fmtN(ra.w)}%</td><td>${fmtN(x.obt)} / ${fmtN(x.max)}</td><td>${Math.round(x.pct * 100)}%</td><td class="${x.status === 'no' ? 'low' : ''}">${RA_STATUS[x.status].icon} ${RA_STATUS[x.status].label}</td><td class="tot">${fmt(x.pts, 2)}</td></tr>`;
+    return `<tr><td>${raL(m, i)}</td><td class="l">${esc(ra.name)}<div class="rp-cats">${cats}</div>${why}</td><td>${fmtN(ra.w)}%</td><td>${fmtN(x.obt)} / ${fmtN(x.max)}</td><td>${Math.round(x.pct * 100)}%</td><td class="${x.status === 'no' ? 'low' : ''}">${RA_STATUS[x.status].icon} ${RA_STATUS[x.status].label}</td><td class="tot">${fmt(x.pts, 2)}</td></tr>`;
   }).join('');
   return `<section class="rp-page">${reportHead(m, 'Boletín de calificaciones')}
     <div class="rp-student"><div>Estudiante: <b>${esc(s.name)}</b></div><div>No. de lista: <b>${s.num}</b></div></div>
@@ -14780,13 +15445,14 @@ function printRA(m, raId) {
     const cells = ra.cats.map(c => Array.from({ length: c.count }, (_, i) => `<td>${fmtN(getGrade(s, ra.id, c.id, i))}</td>`).join('')).join('');
     return `<tr><td>${s.num}</td><td class="l">${esc(s.name)}</td>${cells}<td>${fmtN(x.obt)}/${fmtN(x.max)}</td><td>${Math.round(x.pct * 100)}%</td><td class="tot">${fmt(x.pts, 2)}</td><td class="${x.status === 'no' ? 'low' : ''}">${RA_STATUS[x.status].label}</td></tr>`;
   }).join('');
-  printHTML(`<section class="rp-page">${reportHead(m, `Detalle del RA ${ri + 1}: ${ra.name}`)}
+  printHTML(`<section class="rp-page">${reportHead(m, `Detalle del ${raL(m, ri)}: ${ra.name}`)}
     <p style="font-size:9pt;margin:0 0 6px">Valor del RA: <b>${fmtN(ra.w)}%</b> · Total de puntos: <b>${fmtN(raPoints(ra))}</b> · Para lograrlo: <b>${esc(raRequirements(m, ra))}</b></p>${ra.desc ? `<p style="font-size:9pt;margin:0 0 6px"><i>${esc(ra.desc)}</i></p>` : ''}
     <table class="rp-table"><thead><tr><th rowspan="2">No.</th><th rowspan="2" class="l">Estudiante</th>${h1}<th rowspan="2">Puntos</th><th rowspan="2">Logro</th><th rowspan="2">Aporte</th><th rowspan="2">Estado</th></tr><tr>${h2}</tr></thead><tbody>${rows}</tbody></table>
     ${signLine()}</section>`, 'landscape');
 }
 
 function printRiesgo(m) {
+  if (isAca(m)) return printRiesgoAca(m);
   const pass = db.settings.pass;
   const list = allStudents(m).map(s => ({ s, c: calcStudent(m, s) }))
     .filter(x => x.c.total < pass || x.c.ras.some(r => r.status === 'no')).sort((a, b) => a.c.total - b.c.total);
@@ -14810,11 +15476,12 @@ function csvCell(v) {
   return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 function exportCSV(m, detail) {
+  if (isAca(m)) return exportCSVAca(m);
   if (!m.students.length) return toast('No hay estudiantes para exportar.', 'error');
   const head = ['No.', 'Estudiante'];
   m.ras.forEach((ra, i) => {
-    if (detail) ra.cats.forEach(c => { for (let k = 0; k < c.count; k++) head.push(`RA${i + 1} ${actFull(c, k)} (/${fmtN(c.max)})`); });
-    head.push(`RA${i + 1} aporte (${fmtN(ra.w)}%)`, `RA${i + 1} estado`);
+    if (detail) ra.cats.forEach(c => { for (let k = 0; k < c.count; k++) head.push(`${raLs(m, i)} ${actFull(c, k)} (/${fmtN(c.max)})`); });
+    head.push(`${raLs(m, i)} aporte (${fmtN(ra.w)}%)`, `${raLs(m, i)} estado`);
   });
   head.push('RA logrados', `Puntos de los RA (de ${fmtN(100 - m.finalWeight)})`, `${m.finalLabel} (${fmtN(m.finalWeight)}%)`, 'Total', 'Condición');
   if (detail) head.push('Observaciones');
@@ -14874,6 +15541,619 @@ function flushAll() {
 document.addEventListener('visibilitychange', () => { if (document.hidden) flushAll(); });
 window.addEventListener('pagehide', flushAll);
 boot();
+
+/* =========================================================
+   Prácticas de estudio (5 modos) · editor del docente y publicación en Mi aula
+   Cada práctica: m.estudio[] = { id, t, d, blocks, qs, pub, at, upd, h }
+   Mi aula la lee de portal/{pid}/cfg/st-{id} (texto JSON) y la lista de portal/{pid}.st
+   ========================================================= */
+const EST_KINDS = [['concept', 'Concepto (con tus palabras)'], ['exact', 'Exacto (ley, fórmula, definición)'], ['code', 'Código']];
+const EST_LANGS = ['C#', 'JavaScript', 'Python', 'Java', 'SQL', 'HTML', 'CSS', 'PHP', 'PSeInt', 'C++', 'Otro'];
+
+function estList(m) { if (!Array.isArray(m.estudio)) m.estudio = []; return m.estudio; }
+function estFind(m, id) { return estList(m).find(x => x.id === id); }
+function estNew(m, data) {
+  const base = PracticaKit.norm(data || {});
+  const x = Object.assign(base, { id: uid(), pub: false, at: new Date().toISOString(), upd: Date.now() });
+  if (!x.t) x.t = 'Práctica nueva';
+  estList(m).unshift(x);
+  return x;
+}
+function estSave(m, x) { x.upd = Date.now(); persist(); }
+function estBlank() { return { n: '', d: '', k: 'concept', lang: '', c: '', notes: [], ej: '' }; }
+function estQBlank() { return { q: '', o: ['', '', '', ''], a: 0, why: '' }; }
+function estCanPublish(m) { return !!(m.portal && m.portal.on && m.portal.pid && typeof aulaCloudOK === 'function' && aulaCloudOK()); }
+
+/* ---------- Pestaña ---------- */
+function renderEstudio(m) {
+  const L = estList(m), st = state.est || (state.est = {});
+  const x = st.id && estFind(m, st.id);
+  if (x) return renderEstEditor(m, x);
+  const portalOn = !!(m.portal && m.portal.on);
+  const cards = L.map(x => `<article class="card est-card">
+      <div class="est-top"><span class="est-ic">${AI.spark}</span><div class="est-tt"><b>${esc(x.t || 'Sin título')}</b><span class="muted small">${x.blocks.length} bloque${x.blocks.length === 1 ? '' : 's'} · ${x.qs.length} pregunta${x.qs.length === 1 ? '' : 's'}${x.d ? ' · ' + esc(x.d) : ''}</span></div>
+        <span class="badge ${x.pub ? 'ok' : 'neutral'}">${x.pub ? 'En Mi aula' : 'Borrador'}</span></div>
+      <div class="row-wrap est-acts">
+        <button class="btn btn-sm btn-primary" data-act="est-edit" data-id="${x.id}">${ICON.edit} Editar</button>
+        <button class="btn btn-sm btn-secondary" data-act="est-try" data-id="${x.id}" title="Pruébala como la verá el estudiante">▶ Probar</button>
+        <button class="btn btn-sm ${x.pub ? 'btn-ghost' : 'btn-ok'}" data-act="est-pub" data-id="${x.id}" title="${portalOn ? '' : 'Activa Mi aula en la pestaña Portal para publicar'}">${x.pub ? 'Quitar de Mi aula' : 'Publicar en Mi aula'}</button>
+        <button class="btn btn-sm btn-ghost" data-act="est-dup" data-id="${x.id}" title="Duplicar">${ICON.copy}</button>
+        <button class="btn btn-sm btn-ghost" data-act="est-export" data-id="${x.id}" title="Descargar (.json) para usarla en otro curso">${ICON.download}</button>
+        <button class="btn btn-sm btn-ghost" style="color:var(--bad)" data-act="est-del" data-id="${x.id}" title="Eliminar">${ICON.trash}</button>
+      </div></article>`).join('');
+  return `<section class="card card-pad est-hero">
+      <div><h2>Prácticas de estudio</h2><p class="muted">Tus estudiantes practican cualquier tema en 5 modos: <b>Estudiar</b> (con «Tapar» para recitar), <b>Completar</b> (fácil, medio y difícil), <b>Ordenar</b>, <b>De memoria</b> y <b>Preguntas</b> de comprensión. Sirve para teoría, leyes, fórmulas y código. Sus mejores resultados quedan guardados en su teléfono.</p>
+      ${portalOn ? '' : `<p class="small" style="color:var(--risk);font-weight:600">Para que la vean en Mi aula, activa Mi aula en la pestaña Portal. Mientras, puedes crearlas y probarlas aquí.</p>`}</div>
+      <div class="row-wrap"><button class="btn btn-primary" data-act="est-new">${ICON.plus} Nueva práctica</button><button class="btn btn-secondary" data-act="est-ai">${AI.spark} Crear con IA</button><button class="btn btn-ghost" data-act="est-import">${ICON.upload} Importar</button></div>
+    </section>
+    ${L.length ? `<div class="est-grid">${cards}</div>` : `<div class="empty"><div class="big">🧠</div><p><strong>Todavía no hay prácticas.</strong></p><p class="small">Crea una a mano o con «Crear con IA»: pegas tus apuntes o el tema, copias las instrucciones en tu IA favorita y pegas lo que te responda.</p></div>`}`;
+}
+
+/* ---------- Editor ---------- */
+function renderEstEditor(m, x) {
+  const blocks = x.blocks.map((b, i) => `<div class="card est-blk">
+      <div class="est-blk-h"><span class="ra-num">${i + 1}</span>
+        <input type="text" data-est="blocks.${i}.n" data-key="est|${i}|n" value="${esc(b.n)}" placeholder="Nombre del bloque (ej.: ¿Qué es un algoritmo?)">
+        <select data-est="blocks.${i}.k" data-key="est|${i}|k">${EST_KINDS.map(([k, l]) => `<option value="${k}" ${b.k === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        ${b.k === 'code' ? `<input type="text" list="estLangs" data-est="blocks.${i}.lang" data-key="est|${i}|lang" value="${esc(b.lang)}" placeholder="Lenguaje" style="max-width:130px">` : ''}
+        <div class="row"><button class="btn btn-ghost btn-icon" data-act="est-bmove" data-id="${i}" data-dir="-1" ${i === 0 ? 'disabled' : ''} title="Subir">${ICON.up}</button><button class="btn btn-ghost btn-icon" data-act="est-bmove" data-id="${i}" data-dir="1" ${i === x.blocks.length - 1 ? 'disabled' : ''} title="Bajar">${ICON.down}</button><button class="btn btn-ghost btn-icon" style="color:var(--bad)" data-act="est-bdel" data-id="${i}" title="Quitar bloque">${ICON.trash}</button></div>
+      </div>
+      <div class="est-blk-b">
+        <label class="field">Descripción (una línea)<input type="text" data-est="blocks.${i}.d" data-key="est|${i}|d" value="${esc(b.d)}" placeholder="De qué trata"></label>
+        <label class="field">Contenido para memorizar ${b.k === 'concept' ? '' : '<small>Se copia tal cual: sin corregir ni cambiar nombres.</small>'}<textarea class="${b.k === 'code' ? 'est-code' : ''}" rows="${Math.min(16, Math.max(4, b.c.split('\n').length + 1))}" data-est="blocks.${i}.c" data-key="est|${i}|c" spellcheck="${b.k === 'code' ? 'false' : 'true'}" placeholder="${b.k === 'code' ? 'Pega el código' : 'Una idea por línea. Para elegir tú las palabras que se completan, escríbelas entre llaves dobles: {{palabra}}'}">${esc(b.c)}</textarea></label>
+        <div class="est-two">
+          <label class="field">Notas (una por línea, de 2 a 5)<textarea rows="3" data-est="blocks.${i}.notes" data-key="est|${i}|notes" placeholder="Lo importante explicado corto">${esc(b.notes.join('\n'))}</textarea></label>
+          <label class="field">Ejemplo de la vida diaria (opcional)<textarea rows="3" data-est="blocks.${i}.ej" data-key="est|${i}|ej" placeholder="Ej.: una receta de cocina es un algoritmo…">${esc(b.ej)}</textarea></label>
+        </div>
+      </div></div>`).join('');
+  const L = 'ABCD';
+  const qs = x.qs.map((q, i) => `<div class="card est-q">
+      <div class="est-blk-h"><span class="ra-num">P${i + 1}</span><input type="text" data-est="qs.${i}.q" data-key="estq|${i}|q" value="${esc(q.q)}" placeholder="Pregunta (por qué, para qué, qué pasa si…)">
+        <button class="btn btn-ghost btn-icon" style="color:var(--bad)" data-act="est-qdel" data-id="${i}" title="Quitar pregunta">${ICON.trash}</button></div>
+      <div class="est-ops">${[0, 1, 2, 3].map(k => `<label class="est-op ${q.a === k ? 'on' : ''}"><input type="radio" name="estA${i}" data-est-a="${i}" value="${k}" ${q.a === k ? 'checked' : ''} title="Marcar como correcta"><b>${L[k]}</b><input type="text" data-est="qs.${i}.o.${k}" data-key="estq|${i}|o${k}" value="${esc(q.o[k] || '')}" placeholder="Opción ${L[k]}"></label>`).join('')}</div>
+      <label class="field">Explicación (se ve después de responder)<input type="text" data-est="qs.${i}.why" data-key="estq|${i}|why" value="${esc(q.why)}" placeholder="Por qué la correcta es la correcta"></label>
+    </div>`).join('');
+  const nb = x.blocks.length, nq = x.qs.length;
+  return `<div class="est-ed-top"><button class="btn btn-secondary" data-act="est-back">${ICON.back} Mis prácticas</button>
+      <span class="badge ${x.pub ? 'ok' : 'neutral'}">${x.pub ? 'En Mi aula · los cambios se envían solos' : 'Borrador'}</span><span class="spacer"></span>
+      <button class="btn btn-secondary" data-act="est-try" data-id="${x.id}">▶ Probar</button>
+      <button class="btn ${x.pub ? 'btn-ghost' : 'btn-ok'}" data-act="est-pub" data-id="${x.id}">${x.pub ? 'Quitar de Mi aula' : 'Publicar en Mi aula'}</button></div>
+    <section class="card card-pad">
+      <div class="form-grid"><label class="field" style="grid-column:1/-1">Título<input type="text" data-est="t" data-key="est|t" value="${esc(x.t)}" placeholder="Ej.: Algoritmos y PSeInt"></label>
+      <label class="field" style="grid-column:1/-1">Para qué es (opcional)<input type="text" data-est="d" data-key="est|d" value="${esc(x.d)}" placeholder="Ej.: Repaso para el examen del RA 2"></label></div>
+      <p class="small muted">${nb < 4 ? `Recomendado: de 4 a 12 bloques pequeños (tienes ${nb}).` : nb > 12 ? `Tienes ${nb} bloques: mejor divídela en dos prácticas.` : `✓ ${nb} bloques.`} ${nq < 10 ? `Recomendado: de 10 a 15 preguntas (tienes ${nq}).` : `✓ ${nq} preguntas.`}</p>
+    </section>
+    <div class="section-head"><h2>Bloques (${nb})</h2><button class="btn btn-primary" data-act="est-badd">${ICON.plus} Agregar bloque</button></div>
+    ${blocks || '<div class="empty"><p>Agrega el primer bloque: un concepto, una definición, un proceso, una fórmula o un método de código.</p></div>'}
+    <div class="section-head"><h2>Preguntas (${nq})</h2><button class="btn btn-primary" data-act="est-qadd">${ICON.plus} Agregar pregunta</button></div>
+    ${qs || '<div class="empty"><p>Las preguntas comprueban si entienden el tema (por qué, para qué, qué pasa si), con 4 opciones y su explicación.</p></div>'}
+    <datalist id="estLangs">${EST_LANGS.map(l => `<option value="${l}">`).join('')}</datalist>`;
+}
+function estCur() { const m = curMod(); const x = m && state.est && estFind(m, state.est.id); return { m, x }; }
+document.addEventListener('input', e => {
+  const t = e.target; if (!t.dataset || t.dataset.est === undefined) return;
+  const { m, x } = estCur(); if (!x) return;
+  const path = t.dataset.est.split('.');
+  let o = x; for (let i = 0; i < path.length - 1; i++) { o = o[/^\d+$/.test(path[i]) ? +path[i] : path[i]]; if (!o) return; }
+  const k = path[path.length - 1];
+  if (k === 'notes') o.notes = t.value.split('\n').map(s => s.slice(0, 400)).filter((s, i, a) => s.trim() || i < a.length - 1).slice(0, 8);
+  else if (k === 'k') return;
+  else o[/^\d+$/.test(k) ? +k : k] = t.value.slice(0, k === 'c' ? 12000 : 800);
+  estSave(m, x);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.est && /\.k$/.test(t.dataset.est)) { const { m, x } = estCur(); if (!x) return; x.blocks[+t.dataset.est.split('.')[1]].k = t.value; estSave(m, x); render(); }
+  else if (t.dataset && t.dataset.estA !== undefined) { const { m, x } = estCur(); if (!x) return; x.qs[+t.dataset.estA].a = +t.value; estSave(m, x); render(); }
+  else if (t.dataset && t.dataset.est && /notes$/.test(t.dataset.est)) { const { m, x } = estCur(); if (!x) return; const b = x.blocks[+t.dataset.est.split('.')[1]]; b.notes = b.notes.filter(s => s.trim()); estSave(m, x); }
+});
+
+/* ---------- Probar (igual que en Mi aula) ---------- */
+function estTry(m, x) {
+  const ov = openModal({ title: x.t || 'Práctica', icon: '▶', xl: true, sub: 'Así la verá el estudiante en Mi aula. Tus resultados de prueba solo se guardan en este equipo.', body: '<div id="estPlay"></div>', actions: [{ label: 'Cerrar', cls: 'btn-primary' }] });
+  setTimeout(() => { const el = document.getElementById('estPlay'); if (el) PracticaKit.mount(el, Object.assign({}, x, { id: 'doc-' + x.id })); }, 30);
+  return ov;
+}
+
+/* ---------- Crear con IA (instrucciones para copiar y respuesta para pegar) ---------- */
+function estPrompt(o) {
+  return `ROL
+Eres el asistente de práctica de los estudiantes de ${o.grado || '[grado]'}${o.centro ? ' de ' + o.centro : ''}, en ${o.materia || '[asignatura o módulo]'}. Escribes en español, con frases cortas y lenguaje sencillo, como un buen profesor que explica con paciencia.
+
+TAREA
+Prepara una práctica de estudio sobre: ${o.tema || '[tema]'}.
+${o.material ? 'Usa SOLO este material del profesor (no inventes datos):\n"""\n' + o.material + '\n"""\n' : 'Prepara tú el contenido, correcto y adecuado a su nivel.\n'}
+CÓMO ORGANIZAR EL CONTENIDO
+- Divide el tema en ${o.nb || '4 a 12'} BLOQUES pequeños: un concepto, una definición, un proceso con pasos, una clasificación, una línea de tiempo, una fórmula o un método de código.
+- Cada bloque lleva: nombre, una descripción de una línea, el contenido para memorizar (una idea o paso por línea), de 2 a 5 notas cortas que expliquen lo importante y, cuando ayude, un ejemplo de la vida diaria.
+- Si es CÓDIGO, una LEY, una FÓRMULA o un texto que se debe saber palabra por palabra, cópialo EXACTAMENTE como viene en el material: sin corregirlo, sin cambiar nombres y sin "mejorarlo".
+- Si son CONCEPTOS, respeta la información del material y no inventes datos.
+- En los bloques de concepto o exactos, encierra entre llaves dobles {{así}} las palabras clave que el estudiante debe completar (términos, nombres, fechas, cifras).
+- Escribe de ${o.nq || '10 a 15'} PREGUNTAS de opción múltiple que comprueben si se ENTIENDE el tema (por qué, para qué, qué pasa si), con 4 opciones, la correcta y una explicación corta.
+
+FORMATO DE LA RESPUESTA
+Responde SOLO con un objeto JSON válido, sin texto antes ni después, con esta forma:
+{
+  "titulo": "…",
+  "descripcion": "…",
+  "bloques": [
+    { "nombre": "…", "descripcion": "…", "tipo": "concepto | exacto | codigo", "lenguaje": "solo si es código, ej. C#", "contenido": "línea 1\\nlínea 2", "notas": ["…", "…"], "ejemplo": "…" }
+  ],
+  "preguntas": [
+    { "pregunta": "…", "opciones": ["…", "…", "…", "…"], "correcta": 0, "explicacion": "…" }
+  ]
+}
+"correcta" es la posición de la opción correcta (0 = la primera).`;
+}
+function estAIDialog(m) {
+  const s = db.settings || {};
+  openModal({
+    title: 'Crear práctica con IA', icon: '✨', wide: true, sub: '1) Escribe el tema y pega tu material (opcional) · 2) Copia las instrucciones y pégalas en tu IA (Claude, ChatGPT, Gemini…) · 3) Pega aquí lo que te responda.',
+    body: `<div class="form-grid">
+        <label class="field" style="grid-column:1/-1">Tema<input type="text" id="eaTema" placeholder="Ej.: Algoritmos, diagramas de flujo y PSeInt"></label>
+        <label class="field">Grado o curso<input type="text" id="eaGrado" value="${esc(m.course || '')}" placeholder="Ej.: 4to de secundaria"></label>
+        <label class="field">Bloques<select id="eaNb"><option value="4 a 6">4 a 6</option><option value="6 a 8" selected>6 a 8</option><option value="8 a 12">8 a 12</option></select></label>
+        <label class="field">Preguntas<select id="eaNq"><option value="10">10</option><option value="12" selected>12</option><option value="15">15</option></select></label>
+      </div>
+      <label class="field">Tu material (apuntes, resumen o código) <small>Si lo dejas vacío, la IA prepara el contenido del tema.</small><textarea id="eaMat" rows="5" placeholder="Pega aquí tus apuntes, un resumen o el código"></textarea></label>
+      <button class="btn btn-primary" type="button" id="eaCopy">${ICON.copy} Copiar instrucciones para la IA</button>
+      <label class="field" style="margin-top:1rem">Respuesta de la IA<textarea id="eaResp" rows="7" placeholder="Pega aquí todo lo que te respondió la IA (el bloque que empieza con { y termina con })"></textarea></label>`,
+    onOpen: ov => {
+      ov.querySelector('#eaCopy').onclick = () => {
+        const g = id => ov.querySelector(id).value.trim();
+        const txt = estPrompt({ tema: g('#eaTema'), grado: g('#eaGrado'), materia: modFull(m), centro: s.school || '', material: g('#eaMat').slice(0, 20000), nb: g('#eaNb'), nq: g('#eaNq') });
+        if (!g('#eaTema') && !g('#eaMat')) { toast('Escribe el tema o pega tu material primero.', 'error'); return; }
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Instrucciones copiadas. Pégalas en tu IA y luego pega aquí su respuesta.', 'ok', 4500)).catch(() => {
+          const ta = ov.querySelector('#eaResp'); ta.value = txt; ta.select(); toast('No se pudo copiar solo: quedaron seleccionadas en el cuadro de abajo; cópialas con Ctrl+C y luego borra el cuadro.', 'warn', 6000);
+        });
+      };
+    },
+    actions: [{ label: 'Cancelar' }, {
+      label: 'Crear práctica', cls: 'btn-primary', onClick: ov => {
+        const raw = ov.querySelector('#eaResp').value.trim();
+        if (!raw) { toast('Pega la respuesta de la IA.', 'error'); return false; }
+        let data; try { data = PracticaKit.parse(raw); } catch (e) { toast('No pude leer la respuesta: ' + e.message + ' Pídele a la IA que responda solo con el JSON.', 'error', 7000); return false; }
+        const x = estNew(m, data);
+        if (!x.blocks.length && !x.qs.length) { estList(m).shift(); toast('La respuesta no trae bloques ni preguntas. Revisa que sea la respuesta completa.', 'error', 6000); return false; }
+        if (!x.t) x.t = ov.querySelector('#eaTema').value.trim() || 'Práctica nueva';
+        persist(); state.est = { id: x.id }; render(); window.scrollTo(0, 0);
+        toast(`Práctica creada: ${x.blocks.length} bloques y ${x.qs.length} preguntas. Revísala, pruébala y publícala.`, 'ok', 5000);
+      }
+    }]
+  });
+}
+
+/* ---------- Publicar en Mi aula ---------- */
+/** Envía las prácticas publicadas (solo las que cambiaron) y borra las que se quitaron. */
+async function portalPushEstudio(m, force) {
+  const L = estList(m), col = Cloud.fs.collection('portal').doc(m.portal.pid).collection('cfg');
+  let n = 0;
+  for (const x of L) {
+    if (x.pub) {
+      const data = { id: x.id, t: x.t, d: x.d, blocks: x.blocks, qs: x.qs }, j = JSON.stringify(data), h = aulaHash(j, 32);
+      if (!force && h === x.h) continue;
+      await withTimeout(col.doc('st-' + x.id).set({ j, upd: firebase.firestore.FieldValue.serverTimestamp() }), 20000);
+      x.h = h; n++;
+    } else if (x.h) { await withTimeout(col.doc('st-' + x.id).delete(), 15000); delete x.h; n++; }
+  }
+  (m.estDel || []).slice().forEach(async id => { try { await col.doc('st-' + id).delete(); m.estDel = (m.estDel || []).filter(z => z !== id); } catch (e) { } });
+  return n;
+}
+function estMeta(m) { return estList(m).filter(x => x.pub).map(x => ({ id: x.id, t: x.t, d: x.d || '', n: x.blocks.length, q: x.qs.length, at: x.pat || x.at, u: x.upd || 0 })); }
+
+Object.assign(ACTIONS, {
+  'est-new': () => { const m = curMod(); const x = estNew(m, { t: '' }); x.t = ''; x.blocks.push(estBlank()); persist(); state.est = { id: x.id }; render(); setTimeout(() => { const i = document.querySelector('[data-est="t"]'); if (i) i.focus(); }, 60); },
+  'est-ai': () => estAIDialog(curMod()),
+  'est-edit': el => { state.est = { id: el.dataset.id }; render(); window.scrollTo(0, 0); },
+  'est-back': () => { state.est = {}; render(); },
+  'est-try': el => { const m = curMod(), x = estFind(m, el.dataset.id); if (x) estTry(m, x); },
+  'est-badd': () => { const { m, x } = estCur(); if (!x) return; x.blocks.push(estBlank()); estSave(m, x); render(); setTimeout(() => { const i = document.querySelector(`[data-est="blocks.${x.blocks.length - 1}.n"]`); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 60); },
+  'est-bdel': el => { const { m, x } = estCur(); if (!x) return; const i = +el.dataset.id, b = x.blocks[i]; const go = () => { x.blocks.splice(i, 1); estSave(m, x); render(); }; if (b && (b.c.trim() || b.n.trim())) confirmBox('Quitar bloque', `¿Quitar el bloque «${b.n || i + 1}»?`, 'Quitar', go); else go(); },
+  'est-bmove': el => { const { m, x } = estCur(); if (!x) return; const i = +el.dataset.id, j = i + (+el.dataset.dir); if (j < 0 || j >= x.blocks.length) return; const t = x.blocks[i]; x.blocks[i] = x.blocks[j]; x.blocks[j] = t; estSave(m, x); render(); },
+  'est-qadd': () => { const { m, x } = estCur(); if (!x) return; x.qs.push(estQBlank()); estSave(m, x); render(); setTimeout(() => { const i = document.querySelector(`[data-est="qs.${x.qs.length - 1}.q"]`); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 60); },
+  'est-qdel': el => { const { m, x } = estCur(); if (!x) return; x.qs.splice(+el.dataset.id, 1); estSave(m, x); render(); },
+  'est-dup': el => { const m = curMod(), x = estFind(m, el.dataset.id); if (!x) return; const y = estNew(m, JSON.parse(JSON.stringify(x))); y.t = x.t + ' (copia)'; persist(); render(); toast('Práctica duplicada (como borrador).', 'ok'); },
+  'est-del': el => {
+    const m = curMod(), x = estFind(m, el.dataset.id); if (!x) return;
+    confirmBox('Eliminar práctica', `¿Eliminar «${x.t}»?${x.pub ? ' También desaparece de Mi aula.' : ''}`, 'Eliminar', () => {
+      if (x.h) { m.estDel = (m.estDel || []).concat(x.id); }
+      m.estudio = estList(m).filter(y => y !== x); persist(); render(); toast('Práctica eliminada.', 'ok');
+    });
+  },
+  'est-pub': el => {
+    const m = curMod(), x = estFind(m, el.dataset.id); if (!x) return;
+    if (!x.pub) {
+      if (!estCanPublish(m)) return toast('Para publicar, activa Mi aula en la pestaña Portal (con tu cuenta y internet).', 'warn', 5000);
+      if (!x.blocks.length && !x.qs.length) return toast('Agrega al menos un bloque o una pregunta.', 'error');
+      const bad = x.qs.findIndex(q => !q.q.trim() || q.o.filter(o => String(o).trim()).length < 2);
+      if (bad >= 0) return toast(`La pregunta ${bad + 1} está incompleta (pregunta y al menos 2 opciones).`, 'error', 4500);
+      x.pub = true; x.pat = new Date().toISOString(); persist(); render(); portalSoon(800);
+      toast('Publicada: tus estudiantes la verán en Mi aula › Estudio en unos segundos.', 'ok', 4500);
+    } else { x.pub = false; persist(); render(); portalSoon(800); toast('Quitada de Mi aula.', 'ok'); }
+  },
+  'est-export': el => { const m = curMod(), x = estFind(m, el.dataset.id); if (!x) return; downloadFile(`${safeName(x.t || 'practica')}.json`, JSON.stringify({ app: 'Praxis Pro', kind: 'practica', t: x.t, d: x.d, blocks: x.blocks, qs: x.qs }, null, 1), 'application/json'); },
+  'est-import': () => {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json,.txt';
+    inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; f.text().then(t => { const m = curMod(); let d; try { d = PracticaKit.parse(t); } catch (e) { return toast('El archivo no es una práctica válida.', 'error'); } const x = estNew(m, d); if (!x.blocks.length && !x.qs.length) { estList(m).shift(); return toast('El archivo no trae bloques ni preguntas.', 'error'); } persist(); state.est = { id: x.id }; render(); toast('Práctica importada como borrador.', 'ok'); }); };
+    inp.click();
+  }
+});
+
+/* =====================================================================
+   Práctica interactiva · 5 modos: Estudiar, Completar, Ordenar, De memoria y Preguntas
+   La usan Praxis Pro (vista previa del docente) y Mi aula (estudiantes).
+   Datos: { id, t, d, blocks:[{ n, d, k:'concept'|'exact'|'code', lang, c, notes:[], ej }], qs:[{ q, o:[4], a, why }] }
+   En el contenido, {{palabra}} marca a mano lo que debe completarse.
+   © Ronnil Javier Miranda Fernández · Praxis Pro
+   ===================================================================== */
+(function (G) {
+  'use strict';
+  var CSS = [
+    '.pk{--pk-acc:var(--acc,var(--primary,#4f46e5));--pk-s1:var(--s1,var(--surface,#fff));--pk-s2:var(--s2,var(--surface-2,#f4f6f9));--pk-line:var(--line,var(--border,#e2e8f0));--pk-ink:var(--ink,#0f172a);--pk-mut:var(--mut,var(--muted,#64748b));--pk-ok:var(--ok,#15803d);--pk-bad:var(--bad,#b91c1c);color:var(--pk-ink);font-size:16px;line-height:1.5}',
+    '.pk *{box-sizing:border-box}.pk [hidden]{display:none!important}',
+    '.pk-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}',
+    '.pk-sel{flex:1;min-width:220px;font:inherit;font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--pk-line);background:var(--pk-s1);color:var(--pk-ink)}',
+    '.pk-best{font-size:13px;color:var(--pk-mut);width:100%}.pk-best b{color:var(--pk-ink)}',
+    '.pk-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;border-radius:14px;background:var(--pk-s2);border:1px solid var(--pk-line);margin-bottom:14px;scrollbar-width:none}',
+    '.pk-tabs::-webkit-scrollbar{display:none}',
+    '.pk-tab{flex:1 0 auto;display:flex;align-items:center;gap:7px;justify-content:center;font:inherit;font-size:14.5px;font-weight:600;padding:9px 14px;border:0;border-radius:10px;background:transparent;color:var(--pk-mut);cursor:pointer;white-space:nowrap}',
+    '.pk-tab i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;background:color-mix(in srgb,currentColor 14%,transparent)}',
+    '.pk-tab.on{background:var(--pk-s1);color:var(--pk-acc);box-shadow:0 1px 3px rgba(0,0,0,.12)}.pk-tab.on i{background:var(--pk-acc);color:#fff}',
+    '.pk-card{background:var(--pk-s1);border:1px solid var(--pk-line);border-radius:16px;padding:16px;margin-bottom:12px}',
+    '.pk-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}.pk-h b{font-size:18px}.pk-h small{color:var(--pk-mut)}',
+    '.pk-desc{color:var(--pk-mut);margin:0 0 12px;font-size:15px}',
+    '.pk-study{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:14px}@media(max-width:760px){.pk-study{grid-template-columns:1fr}}',
+    '.pk-lines{display:flex;flex-direction:column;gap:4px}',
+    '.pk-ln{padding:6px 10px;border-radius:9px;font-size:17px;transition:filter .2s,background .2s;cursor:default;white-space:pre-wrap;overflow-wrap:anywhere}',
+    '.pk-cover .pk-ln{filter:blur(6px);cursor:pointer;user-select:none;background:color-mix(in srgb,var(--pk-acc) 7%,transparent)}.pk-cover .pk-ln.open{filter:none;background:transparent}',
+    '.pk-code{background:#1e1e1e;color:#d4d4d4;border-radius:12px;padding:12px 0;font:14.5px/1.6 ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;overflow-x:auto}',
+    '.pk-code .pk-ln{font:inherit;padding:1px 14px;border-radius:0;white-space:pre;overflow-wrap:normal}.pk-cover .pk-code .pk-ln{background:rgba(255,255,255,.04)}',
+    '.pk-code .kw{color:#569cd6}.pk-code .kc{color:#c586c0}.pk-code .st{color:#ce9178}.pk-code .nu{color:#b5cea8}.pk-code .cm{color:#6a9955;font-style:italic}.pk-code .fn{color:#dcdcaa}.pk-code .ty{color:#4ec9b0}.pk-code .va{color:#9cdcfe}.pk-code .tg{color:#569cd6}.pk-code .at{color:#9cdcfe}',
+    '.pk-notes{display:flex;flex-direction:column;gap:8px}',
+    '.pk-note{border-left:3px solid var(--pk-acc);background:color-mix(in srgb,var(--pk-acc) 6%,transparent);border-radius:0 10px 10px 0;padding:8px 12px;font-size:15px}',
+    '.pk-ej{border-left-color:#f59e0b;background:color-mix(in srgb,#f59e0b 9%,transparent)}.pk-ej b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#b45309}',
+    '.pk-chk{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;cursor:pointer;user-select:none}.pk-chk input{width:18px;height:18px;accent-color:var(--pk-acc)}',
+    '.pk-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}',
+    '.pk-b{font:inherit;font-size:14.5px;font-weight:600;padding:9px 15px;border-radius:11px;border:1px solid var(--pk-line);background:var(--pk-s1);color:var(--pk-ink);cursor:pointer}',
+    '.pk-b:hover{border-color:var(--pk-acc)}.pk-b.pri{background:var(--pk-acc);border-color:var(--pk-acc);color:#fff}.pk-b:disabled{opacity:.5;cursor:default}',
+    '.pk-seg{display:inline-flex;border:1px solid var(--pk-line);border-radius:11px;overflow:hidden}.pk-seg button{font:inherit;font-size:14px;font-weight:600;border:0;padding:8px 14px;background:var(--pk-s1);color:var(--pk-mut);cursor:pointer}.pk-seg button.on{background:var(--pk-acc);color:#fff}',
+    '.pk-fill{font-size:17px;line-height:2.1}.pk-fill .pk-ln{line-height:2.1}',
+    '.pk-in{font:inherit;font-size:.95em;border:0;border-bottom:2px solid var(--pk-acc);background:color-mix(in srgb,var(--pk-acc) 8%,transparent);color:inherit;padding:0 4px;border-radius:5px 5px 0 0;min-width:2.4em;text-align:center;outline:none}',
+    '.pk-code .pk-in{background:rgba(255,255,255,.08);color:#fff;border-bottom-color:#569cd6}',
+    '.pk-in:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--pk-acc) 35%,transparent)}.pk-in.ok{border-bottom-color:var(--pk-ok);background:color-mix(in srgb,var(--pk-ok) 16%,transparent)}.pk-in.bad{border-bottom-color:var(--pk-bad);background:color-mix(in srgb,var(--pk-bad) 16%,transparent)}',
+    '.pk-res{margin-top:12px;padding:10px 14px;border-radius:12px;font-weight:700;background:var(--pk-s2)}.pk-res.ok{color:var(--pk-ok);background:color-mix(in srgb,var(--pk-ok) 10%,var(--pk-s1))}.pk-res.bad{color:var(--pk-bad);background:color-mix(in srgb,var(--pk-bad) 9%,var(--pk-s1))}',
+    '.pk-pool,.pk-ans{display:flex;flex-direction:column;gap:6px;min-height:52px;padding:8px;border-radius:12px;border:1.5px dashed var(--pk-line)}',
+    '.pk-ans{border-style:solid;background:var(--pk-s2);margin-bottom:10px}',
+    '.pk-pc{font:inherit;font-size:15.5px;text-align:left;padding:9px 12px;border-radius:10px;border:1px solid var(--pk-line);background:var(--pk-s1);color:var(--pk-ink);cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}',
+    '.pk-pc.code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:14px;white-space:pre}.pk-pc:hover{border-color:var(--pk-acc)}',
+    '.pk-pc.ok{border-color:var(--pk-ok);background:color-mix(in srgb,var(--pk-ok) 10%,var(--pk-s1))}.pk-pc.bad{border-color:var(--pk-bad);background:color-mix(in srgb,var(--pk-bad) 9%,var(--pk-s1))}',
+    '.pk-pc em{font-style:normal;font-weight:800;color:var(--pk-acc);margin-right:8px}',
+    '.pk-ta{width:100%;min-height:200px;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--pk-line);background:var(--pk-s1);color:var(--pk-ink);resize:vertical}',
+    '.pk-ta.code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:14.5px;background:#1e1e1e;color:#d4d4d4;border-color:#333;tab-size:4}',
+    '.pk-cmp{display:flex;flex-direction:column;gap:5px;margin-top:12px}.pk-cl{border-radius:9px;padding:6px 10px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}',
+    '.pk-cl.ok{background:color-mix(in srgb,var(--pk-ok) 10%,transparent)}.pk-cl.miss{background:color-mix(in srgb,var(--pk-bad) 9%,transparent)}.pk-cl.diff{background:color-mix(in srgb,#f59e0b 12%,transparent)}',
+    '.pk-cl small{display:block;font-weight:700;font-size:12px;opacity:.8}.pk-cl code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:14px}',
+    '.pk-kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pk-kw span{padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600}.pk-kw .ok{background:color-mix(in srgb,var(--pk-ok) 14%,transparent);color:var(--pk-ok)}.pk-kw .miss{background:color-mix(in srgb,var(--pk-bad) 12%,transparent);color:var(--pk-bad)}',
+    '.pk-hint{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--pk-s2);font-size:15px;white-space:pre-wrap}',
+    '.pk-q{font-size:18px;font-weight:700;margin:4px 0 12px}.pk-qn{font-size:13px;font-weight:700;color:var(--pk-mut);text-transform:uppercase;letter-spacing:.05em}',
+    '.pk-op{display:flex;gap:10px;align-items:flex-start;width:100%;font:inherit;font-size:16px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--pk-line);background:var(--pk-s1);color:var(--pk-ink);cursor:pointer;margin-bottom:8px}',
+    '.pk-op b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--pk-s2);font-size:13px}',
+    '.pk-op:hover:not(:disabled){border-color:var(--pk-acc)}.pk-op:disabled{cursor:default}.pk-op.ok{border-color:var(--pk-ok);background:color-mix(in srgb,var(--pk-ok) 10%,var(--pk-s1))}.pk-op.ok b{background:var(--pk-ok);color:#fff}.pk-op.bad{border-color:var(--pk-bad);background:color-mix(in srgb,var(--pk-bad) 9%,var(--pk-s1))}.pk-op.bad b{background:var(--pk-bad);color:#fff}',
+    '.pk-why{padding:10px 14px;border-radius:12px;background:var(--pk-s2);font-size:15px;margin:4px 0 6px}.pk-why b{display:block}',
+    '.pk-prog{height:6px;border-radius:99px;background:var(--pk-s2);overflow:hidden;margin:6px 0 14px}.pk-prog i{display:block;height:100%;background:var(--pk-acc);border-radius:99px;transition:width .3s}',
+    '.pk-score{text-align:center;padding:18px 8px}.pk-score b{display:block;font-size:44px;line-height:1;color:var(--pk-acc)}',
+    '.pk-empty{color:var(--pk-mut);padding:14px;text-align:center}',
+    '@media(max-width:560px){.pk{font-size:15.5px}.pk-card{padding:12px}.pk-ln{font-size:16px}.pk-code{font-size:13px}.pk-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:3px;overflow:visible}.pk-tab{flex-direction:column;gap:3px;padding:7px 2px;font-size:11.5px;white-space:normal;line-height:1.15;text-align:center}}'
+  ].join('');
+  var MODES = [['est', 'Estudiar'], ['comp', 'Completar'], ['ord', 'Ordenar'], ['mem', 'De memoria'], ['preg', 'Preguntas']];
+  var STOP = ' a al algo algun alguna alguno ante antes aqui asi aun cada como con contra cual cuales cuando de del desde donde dos el ella ellas ellos en entre era eran es esa ese eso esta este esto estos estas fue fueron ha hace hacia han hay la las le les lo los mas me mi muy nada ni no nos o otra otro para pero por porque que quien se ser si sin sobre son su sus tambien tanto te tiene tienen todo todos tu un una uno unos unas y ya cuyo cuya donde tal tan les sea sean puede pueden debe deben esto estas ';
+  var KW = 'abstract as async await base bool boolean break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile while function let elif def import from pass lambda None True False and or not with yield raise except print select insert update delete into values create table where join inner left right on group by order having drop alter primary key foreign references distinct count sum avg max min union all exists between like limit set begin end procedure declare as is null integer varchar date algoritmo finalgoritmo proceso finproceso definir como entero real caracter cadena logico leer escribir si entonces sino finsi mientras hacer finmientras para hasta con paso finpara segun finsegun repetir que funcion finfuncion subproceso finsubproceso verdadero falso mod'.split(' ');
+  var KWSET = {}; KW.forEach(function (k) { KWSET[k] = 1; });
+  var CTRL = { 'if': 1, 'else': 1, 'for': 1, 'foreach': 1, 'while': 1, 'do': 1, 'switch': 1, 'case': 1, 'return': 1, 'break': 1, 'continue': 1, 'try': 1, 'catch': 1, 'finally': 1, 'throw': 1, 'elif': 1, 'si': 1, 'sino': 1, 'entonces': 1, 'finsi': 1, 'mientras': 1, 'finmientras': 1, 'para': 1, 'finpara': 1, 'repetir': 1, 'hasta': 1, 'segun': 1, 'finsegun': 1, 'hacer': 1, 'goto': 1, 'yield': 1 };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fold(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function injectCSS() { if (document.getElementById('pk-css')) return; var st = document.createElement('style'); st.id = 'pk-css'; st.textContent = CSS; document.head.appendChild(st); }
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+
+  /* ---------- Contenido: líneas y piezas ---------- */
+  function isCode(b) { return b && b.k === 'code'; }
+  function codeArg(b) { return isCode(b) ? (b.lang || 'code') : false; }
+  function rawLines(b) { var L = String(b.c || '').replace(/\r/g, '').split('\n'); while (L.length && !L[L.length - 1].trim()) L.pop(); while (L.length && !L[0].trim()) L.shift(); return L; }
+  function plain(s) { return String(s || '').replace(/\{\{([^{}]*)\}\}/g, '$1'); }
+  /** Piezas de una línea: [{t, c, w, mk}] (c = color en código, w = se puede ocultar, mk = marcada con {{ }}). */
+  function pieces(line, code) {
+    var out = [], i = 0, s = String(line), n = s.length, lg = typeof code === 'string' ? code.toLowerCase() : '';
+    var hashC = /python|py|ruby|bash|shell|r$/.test(lg), dashC = /sql/.test(lg);
+    function push(t, c, w, mk) { if (t) out.push({ t: t, c: c || '', w: !!w, mk: !!mk }); }
+    while (i < n) {
+      if (s.substr(i, 2) === '{{') { var e = s.indexOf('}}', i + 2); if (e > 0) { var inner = s.slice(i + 2, e); push(inner, code ? wordClass(inner, s, e + 2) : '', true, true); i = e + 2; continue; } }
+      var ch = s[i];
+      if (code) {
+        if ((s.substr(i, 2) === '//' && !hashC && !dashC) || (hashC && ch === '#') || (dashC && s.substr(i, 2) === '--')) { push(s.slice(i), 'cm'); break; }
+        if (s.substr(i, 4) === '<!--') { var he = s.indexOf('-->', i + 4); he = he < 0 ? n : he + 3; push(s.slice(i, he), 'cm'); i = he; continue; }
+        if (s.substr(i, 2) === '/*') { var ce = s.indexOf('*/', i + 2); ce = ce < 0 ? n : ce + 2; push(s.slice(i, ce), 'cm'); i = ce; continue; }
+        if (ch === '"' || ch === "'" || ch === '`') { var j = i + 1; while (j < n && s[j] !== ch) { if (s[j] === '\\') j++; j++; } push(s.slice(i, j + 1), 'st'); i = j + 1; continue; }
+        if (ch === '<' && /[A-Za-z\/!]/.test(s[i + 1] || '')) { var te = i + 1; while (te < n && /[A-Za-z0-9\/!-]/.test(s[te])) te++; push(s.slice(i, te), 'tg'); i = te; continue; }
+      }
+      var m = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ_][A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]*/.exec(s.slice(i));
+      if (m) { var wd = m[0]; push(wd, code ? wordClass(wd, s, i + wd.length) : '', true); i += wd.length; continue; }
+      var d = /^\d+(?:[.,]\d+)?/.exec(s.slice(i));
+      if (d) { push(d[0], code ? 'nu' : '', true); i += d[0].length; continue; }
+      var k = i + 1; while (k < n && !/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ_0-9"'`{\/#<-]/.test(s[k])) k++;
+      push(s.slice(i, k), ''); i = k;
+    }
+    return out;
+  }
+  function wordClass(w, s, after) {
+    var lw = w.toLowerCase();
+    if (KWSET[lw]) return CTRL[lw] ? 'kc' : 'kw';
+    if (/^\d/.test(w)) return 'nu';
+    var rest = s.slice(after).replace(/^\s+/, '');
+    if (rest[0] === '(') return 'fn';
+    if (/^[A-Z][a-z]/.test(w)) return 'ty';
+    return 'va';
+  }
+  /** Palabras que se pueden completar en un bloque. */
+  function candidates(b) {
+    var code = codeArg(b), L = rawLines(b).map(function (l) { return pieces(l, code); }), marked = [], auto = [];
+    L.forEach(function (ps, li) { ps.forEach(function (p, pi) {
+      if (!p.w) return;
+      if (p.mk) marked.push([li, pi]);
+      else if (code ? (p.c !== 'cm' && p.c !== 'st' && p.t.length >= 2) : (p.t.length >= 5 && STOP.indexOf(' ' + fold(p.t) + ' ') < 0) || /^\d/.test(p.t)) auto.push([li, pi]);
+    }); });
+    return { lines: L, list: marked.length ? marked : auto };
+  }
+
+  /* ---------- Reproductor ---------- */
+  function Player(el, set, opts) {
+    injectCSS();
+    this.el = el; this.set = set || { blocks: [], qs: [] }; this.o = opts || {};
+    this.bi = 0; this.mode = 'est'; this.cover = false; this.level = 'f';
+    this.key = 'pk:' + (this.set.id || this.set.t || 'x');
+    this.best = lsGet(this.key) || { b: {}, q: null };
+    if (!this.set.blocks || !this.set.blocks.length) this.mode = 'preg';
+    this.render();
+  }
+  var P = Player.prototype;
+  P.save = function (mode, pct) {
+    pct = Math.round(pct);
+    if (mode === 'preg') { if (this.best.q == null || pct > this.best.q) this.best.q = pct; }
+    else { var b = this.best.b[this.bi] = this.best.b[this.bi] || {}; if (b[mode] == null || pct > b[mode]) b[mode] = pct; }
+    lsSet(this.key, this.best);
+    var bl = this.el.querySelector('[data-pk-best]'); if (bl) bl.innerHTML = this.bestLine();
+    if (mode === 'mem') this.refreshSel();
+  };
+  P.bestLine = function () {
+    if (this.mode === 'preg') return this.best.q == null ? 'Todavía no has hecho las preguntas.' : 'Tu mejor resultado en Preguntas: <b>' + this.best.q + ' %</b>';
+    var b = this.best.b[this.bi] || {}, parts = [['comp', 'Completar'], ['ord', 'Ordenar'], ['mem', 'De memoria']].map(function (x) { return x[1] + ' <b>' + (b[x[0]] == null ? '—' : b[x[0]] + ' %') + '</b>'; });
+    return 'Tus mejores resultados en este bloque: ' + parts.join(' · ');
+  };
+  P.refreshSel = function () {
+    var sel = this.el.querySelector('[data-pk-sel]'), self = this; if (!sel) return;
+    Array.prototype.forEach.call(sel.options, function (op, i) { var done = (self.best.b[i] || {}).mem === 100; op.textContent = (done ? '✓ ' : '') + (i + 1) + '. ' + (self.set.blocks[i].n || 'Bloque ' + (i + 1)); });
+  };
+  P.render = function () {
+    var self = this, B = this.set.blocks || [], hasQ = (this.set.qs || []).length;
+    var h = '<div class="pk">';
+    if (B.length) h += '<div class="pk-top"><select class="pk-sel" data-pk-sel aria-label="Bloque">' + B.map(function (b, i) { return '<option value="' + i + '"' + (i === self.bi ? ' selected' : '') + '>' + ((self.best.b[i] || {}).mem === 100 ? '✓ ' : '') + (i + 1) + '. ' + esc(b.n || 'Bloque ' + (i + 1)) + '</option>'; }).join('') + '</select><div class="pk-best" data-pk-best>' + this.bestLine() + '</div></div>';
+    h += '<div class="pk-tabs" role="tablist">' + MODES.map(function (m, i) { var dis = m[0] === 'preg' ? !hasQ : !B.length; return dis ? '' : '<button type="button" class="pk-tab' + (self.mode === m[0] ? ' on' : '') + '" data-pk-mode="' + m[0] + '"><i>' + (i + 1) + '</i>' + m[1] + '</button>'; }).join('') + '</div>';
+    h += '<div data-pk-body></div></div>';
+    this.el.innerHTML = h;
+    var sel = this.el.querySelector('[data-pk-sel]'); if (sel) sel.onchange = function () { self.bi = +sel.value; self.body(); };
+    Array.prototype.forEach.call(this.el.querySelectorAll('[data-pk-mode]'), function (b) { b.onclick = function () { self.mode = b.getAttribute('data-pk-mode'); Array.prototype.forEach.call(self.el.querySelectorAll('[data-pk-mode]'), function (x) { x.classList.toggle('on', x === b); }); self.body(); }; });
+    this.body();
+  };
+  P.block = function () { return (this.set.blocks || [])[this.bi]; };
+  P.body = function () {
+    var box = this.el.querySelector('[data-pk-body]'); if (!box) return;
+    var bl = this.el.querySelector('[data-pk-best]'); if (bl) bl.innerHTML = this.bestLine();
+    var sel = this.el.querySelector('[data-pk-sel]'); if (sel) sel.parentNode.style.display = this.mode === 'preg' ? 'none' : '';
+    ({ est: this.vEst, comp: this.vComp, ord: this.vOrd, mem: this.vMem, preg: this.vPreg }[this.mode] || this.vEst).call(this, box);
+  };
+  P.head = function (b) { return '<div class="pk-h"><b>' + esc(b.n || 'Bloque ' + (this.bi + 1)) + '</b>' + (isCode(b) ? '<small>' + esc(b.lang || 'Código') + '</small>' : '') + '</div>' + (b.d ? '<p class="pk-desc">' + esc(b.d) + '</p>' : ''); };
+  function lineHTML(ps, code) { return ps.map(function (p) { return code && p.c ? '<span class="' + p.c + '">' + esc(p.t) + '</span>' : esc(p.t); }).join('') || ' '; }
+
+  /* 1. Estudiar */
+  P.vEst = function (box) {
+    var b = this.block(), code = isCode(b), self = this;
+    var lines = rawLines(b).map(function (l) { return '<div class="pk-ln">' + lineHTML(pieces(l, codeArg(b)), code) + '</div>'; }).join('');
+    var notes = (b.notes || []).filter(function (x) { return String(x).trim(); }).map(function (n) { return '<div class="pk-note">' + esc(n) + '</div>'; }).join('');
+    if (b.ej) notes += '<div class="pk-note pk-ej"><b>En la vida diaria</b>' + esc(b.ej) + '</div>';
+    box.innerHTML = '<div class="pk-card">' + this.head(b) +
+      '<div class="pk-bar" style="margin:0 0 10px"><label class="pk-chk"><input type="checkbox" data-pk-cover' + (this.cover ? ' checked' : '') + '> Tapar</label><span style="color:var(--pk-mut);font-size:14px">Con «Tapar», recita cada línea en voz alta y tócala para comprobar.</span></div>' +
+      '<div class="pk-study"><div class="' + (this.cover ? 'pk-cover' : '') + '" data-pk-lines><div class="pk-lines' + (code ? ' pk-code' : '') + '">' + lines + '</div></div><div class="pk-notes">' + (notes || '<div class="pk-note" style="opacity:.7">Lee el bloque con calma y luego pasa a «Completar».</div>') + '</div></div></div>';
+    var cb = box.querySelector('[data-pk-cover]'), wrap = box.querySelector('[data-pk-lines]');
+    cb.onchange = function () { self.cover = cb.checked; wrap.classList.toggle('pk-cover', cb.checked); Array.prototype.forEach.call(wrap.querySelectorAll('.pk-ln'), function (x) { x.classList.remove('open'); }); };
+    wrap.onclick = function (e) { var ln = e.target.closest('.pk-ln'); if (ln && self.cover) ln.classList.toggle('open'); };
+  };
+
+  /* 2. Completar */
+  P.vComp = function (box) {
+    var b = this.block(), code = isCode(b), self = this, C = candidates(b);
+    if (!C.list.length) { box.innerHTML = '<div class="pk-card">' + this.head(b) + '<p class="pk-empty">Este bloque no tiene palabras para completar.</p></div>'; return; }
+    var frac = { f: .25, m: .5, d: 1 }[this.level], n = Math.max(1, Math.round(C.list.length * frac));
+    var pick = {}; shuffle(C.list).slice(0, n).forEach(function (x) { pick[x[0] + ':' + x[1]] = 1; });
+    var k = 0;
+    var lines = C.lines.map(function (ps, li) {
+      return '<div class="pk-ln">' + ps.map(function (p, pi) {
+        if (pick[li + ':' + pi]) { var w = Math.max(3, p.t.length + 1); return '<input class="pk-in" data-pk-ans="' + esc(p.t) + '" data-pk-i="' + (k++) + '" size="' + w + '" style="width:' + (w * .62 + .6) + 'em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Espacio ' + k + '">'; }
+        return code && p.c ? '<span class="' + p.c + '">' + esc(p.t) + '</span>' : esc(p.t);
+      }).join('') + '</div>';
+    }).join('');
+    box.innerHTML = '<div class="pk-card">' + this.head(b) +
+      '<div class="pk-bar" style="margin:0 0 12px"><div class="pk-seg" role="group" aria-label="Nivel">' + [['f', 'Fácil'], ['m', 'Medio'], ['d', 'Difícil']].map(function (x) { return '<button type="button" data-pk-lv="' + x[0] + '" class="' + (self.level === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div><span style="color:var(--pk-mut);font-size:14px">' + k + ' espacio' + (k > 1 ? 's' : '') + ' · Enter pasa al siguiente</span></div>' +
+      '<div class="pk-fill' + (code ? ' pk-code' : '') + '">' + lines + '</div>' +
+      '<div class="pk-bar"><button type="button" class="pk-b pri" data-pk-chk>Revisar</button><button type="button" class="pk-b" data-pk-show>Ver respuestas</button><button type="button" class="pk-b" data-pk-again>Otra ronda</button></div><div data-pk-res></div></div>';
+    var ins = box.querySelectorAll('.pk-in');
+    function same(a, v) { a = String(a).trim(); v = String(v).trim(); return code ? a === v : fold(a) === fold(v); }
+    Array.prototype.forEach.call(ins, function (inp, i) {
+      inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var nx = ins[i + 1]; if (nx) nx.focus(); else box.querySelector('[data-pk-chk]').click(); } };
+      inp.oninput = function () { inp.classList.remove('ok', 'bad'); };
+    });
+    box.querySelector('[data-pk-chk]').onclick = function () {
+      var good = 0; Array.prototype.forEach.call(ins, function (inp) { var r = same(inp.getAttribute('data-pk-ans'), inp.value); inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); if (r) good++; });
+      var pct = good / ins.length * 100; self.save('comp', pct);
+      box.querySelector('[data-pk-res]').innerHTML = '<div class="pk-res ' + (pct === 100 ? 'ok' : pct >= 70 ? '' : 'bad') + '">' + good + ' de ' + ins.length + ' correctas · ' + Math.round(pct) + ' %' + (pct === 100 ? (self.level !== 'd' ? ' · ¡Muy bien! Prueba el nivel siguiente.' : ' · ¡Excelente!') : '') + '</div>';
+    };
+    box.querySelector('[data-pk-show]').onclick = function () { Array.prototype.forEach.call(ins, function (inp) { if (!same(inp.getAttribute('data-pk-ans'), inp.value)) { inp.value = inp.getAttribute('data-pk-ans'); inp.classList.remove('ok'); inp.classList.add('bad'); } }); };
+    box.querySelector('[data-pk-again]').onclick = function () { self.vComp(box); var f = box.querySelector('.pk-in'); if (f) f.focus(); };
+    Array.prototype.forEach.call(box.querySelectorAll('[data-pk-lv]'), function (x) { x.onclick = function () { self.level = x.getAttribute('data-pk-lv'); self.vComp(box); }; });
+  };
+
+  /* 3. Ordenar */
+  function parts(b) {
+    var L = rawLines(b).map(plain).filter(function (l) { return l.trim(); });
+    if (isCode(b)) return L.filter(function (l) { return !/^\s*[{}()\[\];]+\s*$/.test(l); }).map(function (l) { return l.replace(/\s+$/, ''); });
+    if (L.length >= 2) return L.map(function (l) { return l.trim(); });
+    var t = (L[0] || '').trim(), out = [], cur = '';
+    for (var i = 0; i < t.length; i++) { cur += t[i]; if (/[.;:!?]/.test(t[i]) && (t[i + 1] === ' ' || i === t.length - 1)) { out.push(cur.trim()); cur = ''; } }
+    if (cur.trim()) out.push(cur.trim());
+    if (out.length < 2) out = t.split(/,\s*/).filter(Boolean);
+    return out;
+  }
+  P.vOrd = function (box) {
+    var b = this.block(), self = this, ps = parts(b), code = isCode(b);
+    if (ps.length < 2) { box.innerHTML = '<div class="pk-card">' + this.head(b) + '<p class="pk-empty">Este bloque tiene una sola parte: no hay nada que ordenar.</p></div>'; return; }
+    var idx = ps.map(function (_, i) { return i; }), pool = shuffle(idx), tries = 0;
+    while (pool.join() === idx.join() && tries++ < 5) pool = shuffle(idx);
+    var ans = [], checked = false;
+    function draw() {
+      box.innerHTML = '<div class="pk-card">' + self.head(b) + '<p class="pk-desc" style="margin-top:-4px">Toca las partes en el orden correcto. Toca una ya puesta para devolverla.</p>' +
+        '<div class="pk-ans" data-pk-a>' + (ans.length ? ans.map(function (k, j) { var cls = checked ? (k === j ? ' ok' : ' bad') : ''; return '<button type="button" class="pk-pc' + (code ? ' code' : '') + cls + '" data-pk-back="' + j + '"><em>' + (j + 1) + '</em>' + esc(ps[k]) + '</button>'; }).join('') : '<span style="color:var(--pk-mut);padding:8px">Aquí va tu orden…</span>') + '</div>' +
+        '<div class="pk-pool" data-pk-p>' + (pool.length ? pool.map(function (k, j) { return '<button type="button" class="pk-pc' + (code ? ' code' : '') + '" data-pk-take="' + j + '">' + esc(ps[k]) + '</button>'; }).join('') : '<span style="color:var(--pk-mut);padding:8px">¡Listo! Pulsa «Revisar».</span>') + '</div>' +
+        '<div class="pk-bar"><button type="button" class="pk-b pri" data-pk-chk' + (ans.length ? '' : ' disabled') + '>Revisar</button><button type="button" class="pk-b" data-pk-undo' + (ans.length ? '' : ' disabled') + '>Quitar el último</button><button type="button" class="pk-b" data-pk-mix>Otra mezcla</button></div><div data-pk-res></div></div>';
+      Array.prototype.forEach.call(box.querySelectorAll('[data-pk-take]'), function (x) { x.onclick = function () { checked = false; ans.push(pool.splice(+x.getAttribute('data-pk-take'), 1)[0]); draw(); }; });
+      Array.prototype.forEach.call(box.querySelectorAll('[data-pk-back]'), function (x) { x.onclick = function () { checked = false; pool.push(ans.splice(+x.getAttribute('data-pk-back'), 1)[0]); draw(); }; });
+      box.querySelector('[data-pk-undo]').onclick = function () { if (ans.length) { checked = false; pool.push(ans.pop()); draw(); } };
+      box.querySelector('[data-pk-mix]').onclick = function () { self.vOrd(box); };
+      box.querySelector('[data-pk-chk]').onclick = function () {
+        checked = true; var good = ans.filter(function (k, j) { return k === j; }).length, pct = good / ps.length * 100;
+        if (!pool.length) self.save('ord', pct);
+        draw();
+        box.querySelector('[data-pk-res]').innerHTML = '<div class="pk-res ' + (pct === 100 ? 'ok' : 'bad') + '">' + (pool.length ? 'Faltan ' + pool.length + ' partes por colocar. ' : '') + good + ' de ' + ps.length + ' en su lugar · ' + Math.round(pct) + ' %' + (pct === 100 ? ' · ¡Perfecto!' : '') + '</div>';
+      };
+    }
+    draw();
+  };
+
+  /* 4. De memoria */
+  function normLine(l, code) {
+    l = plain(l);
+    if (code) { var lg = String(code).toLowerCase(); l = /python|py|ruby|bash/.test(lg) ? l.replace(/#.*$/, '') : /sql/.test(lg) ? l.replace(/--.*$/, '') : l.replace(/\/\/.*$/, ''); l = l.replace(/\/\*.*?\*\//g, '').replace(/<!--.*?-->/g, ''); }
+    l = l.replace(/\s+/g, ' ').trim();
+    if (code) l = l.replace(/^[}\s]+/, '').replace(/[{\s]+$/, '').replace(/\s+/g, '');
+    if (!code) l = fold(l).replace(/[.,;:!?¡¿"'()«»]/g, '').replace(/\s+/g, ' ').trim();
+    return l;
+  }
+  function memLines(text, code) { return String(text || '').replace(/\r/g, '').split('\n').map(function (l) { return { raw: plain(l), n: normLine(l, code) }; }).filter(function (x) { return x.n && !(code && /^[{}()\[\];]+$/.test(x.n.replace(/\s/g, ''))); }); }
+  function lcs(a, b) {
+    var n = a.length, m = b.length, T = [], i, j;
+    for (i = 0; i <= n; i++) { T.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) T[i][j] = a[i].n === b[j].n ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+    var pairs = []; i = 0; j = 0;
+    while (i < n && j < m) { if (a[i].n === b[j].n) { pairs.push([i, j]); i++; j++; } else if (T[i + 1][j] >= T[i][j + 1]) i++; else j++; }
+    return pairs;
+  }
+  function keyWords(b) {
+    var C = candidates(b), seen = {}, out = [];
+    C.list.forEach(function (x) { var t = C.lines[x[0]][x[1]].t, f = fold(t); if (!seen[f]) { seen[f] = 1; out.push(t); } });
+    return out;
+  }
+  P.vMem = function (box) {
+    var b = this.block(), self = this, code = isCode(b), concept = b.k === 'concept';
+    var draft = (this._mem || {})[this.bi] || '';
+    box.innerHTML = '<div class="pk-card">' + this.head(b) + '<p class="pk-desc" style="margin-top:-4px">' + (concept ? 'Explica el bloque con tus palabras. Se revisa que estén las ideas y palabras clave.' : code ? 'Escribe el código completo. No cuentan los comentarios, los espacios ni las llaves solas.' : 'Escríbelo completo, línea por línea.') + '</p>' +
+      '<textarea class="pk-ta' + (code ? ' code' : '') + '" data-pk-ta spellcheck="' + (code ? 'false' : 'true') + '" autocapitalize="off" placeholder="Escribe aquí de memoria…">' + esc(draft) + '</textarea>' +
+      '<div class="pk-bar"><button type="button" class="pk-b pri" data-pk-cmp>Comparar</button><button type="button" class="pk-b" data-pk-hint>Pista</button><button type="button" class="pk-b" data-pk-sol>Ver solución</button><button type="button" class="pk-b" data-pk-clr>Borrar</button></div><div data-pk-out></div></div>';
+    var ta = box.querySelector('[data-pk-ta]'), out = box.querySelector('[data-pk-out]');
+    ta.oninput = function () { self._mem = self._mem || {}; self._mem[self.bi] = ta.value; };
+    if (code) ta.onkeydown = function (e) { if (e.key === 'Tab') { e.preventDefault(); var s = ta.selectionStart; ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = s + 4; ta.oninput(); } };
+    box.querySelector('[data-pk-clr]').onclick = function () { ta.value = ''; ta.oninput(); out.innerHTML = ''; ta.focus(); };
+    box.querySelector('[data-pk-hint]').onclick = function () { out.innerHTML = '<div class="pk-hint"><b>Pista:</b>\n' + esc(rawLines(b).map(plain).filter(function (l) { return l.trim(); }).map(function (l) { var w = l.trim().split(/\s+/)[0]; return w + ' …'; }).join('\n')) + '</div>'; };
+    box.querySelector('[data-pk-sol]').onclick = function () { out.innerHTML = '<div class="pk-hint' + (code ? ' pk-code' : '') + '" style="' + (code ? 'padding:12px 14px' : '') + '">' + rawLines(b).map(function (l) { return code ? lineHTML(pieces(l, codeArg(b)), true) : esc(plain(l)); }).join('\n') + '</div>'; };
+    box.querySelector('[data-pk-cmp]').onclick = function () {
+      if (!ta.value.trim()) { out.innerHTML = '<div class="pk-res bad">Escribe algo primero.</div>'; return; }
+      if (concept) {
+        var kws = keyWords(b), txt = fold(ta.value), found = kws.filter(function (k) { return txt.indexOf(fold(k)) >= 0; });
+        var pct = kws.length ? found.length / kws.length * 100 : 100; self.save('mem', pct);
+        out.innerHTML = '<div class="pk-res ' + (pct === 100 ? 'ok' : pct >= 70 ? '' : 'bad') + '">Incluiste ' + found.length + ' de ' + kws.length + ' ideas clave · ' + Math.round(pct) + ' %</div><div class="pk-kw">' + kws.map(function (k) { return '<span class="' + (found.indexOf(k) >= 0 ? 'ok' : 'miss') + '">' + (found.indexOf(k) >= 0 ? '✓ ' : '✗ ') + esc(k) + '</span>'; }).join('') + '</div>';
+        return;
+      }
+      var E = memLines(b.c, code && codeArg(b)), W = memLines(ta.value, code && codeArg(b)), pr = lcs(E, W), mE = {}, mW = {};
+      pr.forEach(function (p) { mE[p[0]] = p[1]; mW[p[1]] = p[0]; });
+      var rows = [], wj = 0, good = pr.length;
+      E.forEach(function (e, i) {
+        if (mE[i] !== undefined) { wj = mE[i] + 1; rows.push('<div class="pk-cl ok">✓ ' + (code ? '<code>' + esc(e.raw.trim()) + '</code>' : esc(e.raw.trim())) + '</div>'); return; }
+        var nextMatch = E.length; for (var k = i + 1; k < E.length; k++) if (mE[k] !== undefined) { nextMatch = mE[k]; break; }
+        if (wj < W.length && wj < nextMatch && mW[wj] === undefined) { rows.push('<div class="pk-cl diff"><small>Era</small>' + (code ? '<code>' + esc(e.raw.trim()) + '</code>' : esc(e.raw.trim())) + '<small style="margin-top:4px">Escribiste</small>' + (code ? '<code>' + esc(W[wj].raw.trim()) + '</code>' : esc(W[wj].raw.trim())) + '</div>'); wj++; }
+        else rows.push('<div class="pk-cl miss"><small>Faltó</small>' + (code ? '<code>' + esc(e.raw.trim()) + '</code>' : esc(e.raw.trim())) + '</div>');
+      });
+      var pct2 = E.length ? good / E.length * 100 : 0; self.save('mem', pct2);
+      out.innerHTML = '<div class="pk-res ' + (pct2 === 100 ? 'ok' : pct2 >= 70 ? '' : 'bad') + '">' + good + ' de ' + E.length + ' líneas iguales · ' + Math.round(pct2) + ' %' + (pct2 === 100 ? ' · ¡Lo dominas! Pasa al siguiente bloque.' : '') + '</div><div class="pk-cmp">' + rows.join('') + '</div>';
+    };
+  };
+
+  /* 5. Preguntas */
+  P.vPreg = function (box) {
+    var Q = (this.set.qs || []).filter(function (q) { return q && q.q && q.o && q.o.length >= 2; }), self = this;
+    if (!Q.length) { box.innerHTML = '<div class="pk-card"><p class="pk-empty">Esta práctica no tiene preguntas.</p></div>'; return; }
+    var i = 0, good = 0;
+    function draw() {
+      if (i >= Q.length) {
+        var pct = good / Q.length * 100; self.save('preg', pct);
+        box.innerHTML = '<div class="pk-card pk-score"><b>' + good + ' / ' + Q.length + '</b><p>' + Math.round(pct) + ' % · ' + (pct === 100 ? '¡Perfecto! Entiendes muy bien el tema.' : pct >= 70 ? '¡Bien! Repasa las que fallaste.' : 'Vuelve a estudiar los bloques y repite las preguntas.') + '</p><div class="pk-bar" style="justify-content:center"><button type="button" class="pk-b pri" data-pk-re>Repetir</button></div></div>';
+        box.querySelector('[data-pk-re]').onclick = function () { i = 0; good = 0; draw(); };
+        return;
+      }
+      var q = Q[i], L = 'ABCD';
+      box.innerHTML = '<div class="pk-card"><div class="pk-qn">Pregunta ' + (i + 1) + ' de ' + Q.length + ' · ' + good + ' correctas</div><div class="pk-prog"><i style="width:' + (i / Q.length * 100) + '%"></i></div><div class="pk-q">' + esc(q.q) + '</div>' +
+        q.o.map(function (o, k) { return '<button type="button" class="pk-op" data-pk-op="' + k + '"><b>' + (L[k] || k + 1) + '</b><span>' + esc(o) + '</span></button>'; }).join('') + '<div data-pk-why></div></div>';
+      Array.prototype.forEach.call(box.querySelectorAll('[data-pk-op]'), function (bt) {
+        bt.onclick = function () {
+          var k = +bt.getAttribute('data-pk-op'), right = k === +q.a;
+          if (right) good++;
+          Array.prototype.forEach.call(box.querySelectorAll('[data-pk-op]'), function (x) { x.disabled = true; var kk = +x.getAttribute('data-pk-op'); if (kk === +q.a) x.classList.add('ok'); else if (kk === k) x.classList.add('bad'); });
+          box.querySelector('[data-pk-why]').innerHTML = '<div class="pk-why"><b style="color:var(' + (right ? '--pk-ok' : '--pk-bad') + ')">' + (right ? '¡Correcto!' : 'No es esa. La correcta es la ' + (L[+q.a] || '') + '.') + '</b>' + esc(q.why || '') + '</div><div class="pk-bar"><button type="button" class="pk-b pri" data-pk-next>' + (i + 1 < Q.length ? 'Siguiente' : 'Ver resultado') + '</button></div>';
+          var nx = box.querySelector('[data-pk-next]'); nx.focus(); nx.onclick = function () { i++; draw(); };
+        };
+      });
+    }
+    draw();
+  };
+
+  /* ---------- Normalizar (lo que pega el docente o la IA) ---------- */
+  function normSet(s) {
+    s = s && typeof s === 'object' ? s : {};
+    var S = function (v, n) { return String(v == null ? '' : v).slice(0, n || 2000); };
+    var kinds = { concept: 1, exact: 1, code: 1 };
+    var blocks = (Array.isArray(s.blocks) ? s.blocks : Array.isArray(s.bloques) ? s.bloques : []).slice(0, 20).map(function (b) {
+      b = b || {};
+      var k = String(b.k || b.tipo || b.type || 'concept').toLowerCase();
+      k = /c[oó]d/.test(k) ? 'code' : /exact|ley|f[oó]rm|literal/.test(k) ? 'exact' : kinds[k] ? k : 'concept';
+      var notes = b.notes || b.notas || []; if (typeof notes === 'string') notes = notes.split('\n');
+      return { n: S(b.n || b.nombre || b.name, 120), d: S(b.d || b.descripcion || b.desc, 300), k: k, lang: S(b.lang || b.lenguaje, 30), c: S(b.c || b.contenido || b.content, 12000), notes: notes.map(function (x) { return S(x, 400); }).filter(function (x) { return x.trim(); }).slice(0, 8), ej: S(b.ej || b.ejemplo || b.example, 600) };
+    }).filter(function (b) { return b.c.trim(); });
+    var qs = (Array.isArray(s.qs) ? s.qs : Array.isArray(s.preguntas) ? s.preguntas : []).slice(0, 30).map(function (q) {
+      q = q || {};
+      var o = (q.o || q.opciones || q.options || []).slice(0, 6).map(function (x) { return S(x, 400); });
+      var a = q.a != null ? q.a : q.correcta != null ? q.correcta : q.answer;
+      if (typeof a === 'string' && !/^\d+$/.test(a)) { var li = 'ABCDEF'.indexOf(a.trim().toUpperCase()); a = li >= 0 ? li : o.indexOf(a); } else a = +a;
+      return { q: S(q.q || q.pregunta || q.question, 600), o: o, a: a >= 0 && a < o.length ? a : 0, why: S(q.why || q.explicacion || q.explanation, 800) };
+    }).filter(function (q) { return q.q.trim() && q.o.length >= 2; });
+    return { id: S(s.id, 40), t: S(s.t || s.titulo || s.title, 160), d: S(s.d || s.descripcion, 600), blocks: blocks, qs: qs };
+  }
+  /** Saca el primer objeto JSON de un texto (lo que responde una IA, aunque traiga explicaciones o ```json). */
+  function parseJSON(text) {
+    var t = String(text || ''), a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a < 0 || b <= a) throw new Error('No encontré los datos de la práctica (un bloque que empieza con { y termina con }).');
+    return JSON.parse(t.slice(a, b + 1));
+  }
+
+  G.PracticaKit = { mount: function (el, set, opts) { return new Player(el, normSet(set), opts); }, norm: normSet, parse: parseJSON, pieces: pieces, candidates: candidates };
+})(typeof window !== 'undefined' ? window : this);
 
 </script>
 </body>
