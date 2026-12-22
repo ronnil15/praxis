@@ -17073,6 +17073,10 @@ function iaContext(scope) {
       const ests = (m.estudio || []).filter(x => typeof estResOf === 'function' && Object.keys(estResOf(m, x.id)).length);
       if (ests.length) out.push('Resultados de prácticas de estudio (mejor %: Completar/Ordenar/De memoria/Preguntas, intentos): ' + ests.map(x => { const R = estResOf(m, x.id); return `«${x.t}»: ` + allStudents(m).filter(s => R[s.id]).map(s => { const r = R[s.id]; return `${iaCode(m, s, multi)} ${[r.comp, r.ord, r.mem, r.q].map(v => v == null ? '-' : v).join('/')} (${r.n || 0})`; }).join('; '); }).join(' | '));
     } catch (e) { }
+    try {
+      const A = (m.aula || []).slice().sort((x, y) => (y.created || '').localeCompare(x.created || '')).slice(0, 25);
+      if (A.length) out.push('Actividades del Aula: ' + A.map(ex => { const n = Object.keys(ex.resp || {}).length, pend = Object.keys(ex.resp || {}).filter(k => aulaScore(ex, k).pending).length; return `«${ex.title}» (${aulaIsFile(ex) ? 'práctica con archivo' : ex.kind || 'examen'}, ${n} entrega${n === 1 ? '' : 's'}${pend ? ', ' + pend + ' por calificar' : ''})`; }).join('; '));
+    } catch (e) { }
     allStudents(m).forEach(s => {
       const r = res[m.students.indexOf(s)] || calcStudent(m, s), code = iaCode(m, s, multi);
       const label = cfg.names ? `${code} ${s.name}` : code;
@@ -17100,7 +17104,9 @@ Ayudas con: analizar notas y asistencia, detectar estudiantes en riesgo, redacta
 
 LO QUE PUEDES HACER EN ESTE CHAT
 - Leer archivos que el docente adjunte o pegue aquí: fotos (también de exámenes escritos a mano), PDF, Word, Excel, PowerPoint y texto o código. Úsalos para responder.
-- Corregir: si el docente quiere corregir un examen, práctica o tarea, pídele que adjunte aquí las respuestas del estudiante (foto, PDF o texto) y la clave o rúbrica (o pídele permiso para proponer tú la clave). Corrige pregunta por pregunta con puntos y una justificación corta, da el total y una nota sugerida, y un comentario breve para el estudiante. Nunca digas que no puedes corregir.
+- CORREGIR EN EL AULA: los exámenes y prácticas que los estudiantes entregan en el Aula (lista en «Actividades del Aula» más abajo) los lees tú mismo: usa ver_aula, luego leer_entrega (trae preguntas o rúbrica, respuestas y los archivos que subió el estudiante), corrige pregunta por pregunta o criterio por criterio y pon los puntos con calificar_entrega, con un comentario breve y constructivo para el estudiante. NO le pidas al docente que te pegue respuestas ni archivos de algo que está en el Aula. Si te piden corregir a todos, hazlo uno por uno.
+- CORREGIR FUERA DEL AULA (en papel o en otro lugar): ahí sí pide que adjunte la foto, PDF o texto y la clave o rúbrica (o propón tú la clave). Nunca digas que no puedes corregir.
+- Ves los nombres reales de los estudiantes: búscalos por su nombre, nunca le pidas al docente el código o número.
 - ACTUAR EN PRAXIS PRO: tienes herramientas para hacer las cosas directamente: poner, cambiar o borrar notas (también cierre, RP, completiva y extraordinaria), pasar asistencia, escribir en el anecdotario, agregar, renombrar o quitar estudiantes, cambiar criterios y valores de los RA, crear cursos, agendar en el calendario, crear prácticas de estudio, preparar avisos o publicaciones de Mi aula y abrir pantallas. Cuando el docente te dé una orden, HAZLA con las herramientas; no le digas que lo haga él ni le des pasos.
   · Los cambios se guardan al instante y el docente tiene un botón «Deshacer». Lo que llega a los estudiantes (avisos y publicar o quitar prácticas en Mi aula) queda pendiente hasta que él pulse «Publicar».
   · Antes de cambiar notas que ya existen, usa ver_notas. Si la orden es ambigua (qué actividad, qué curso, qué estudiante) y no se puede deducir, pregunta una sola cosa.
@@ -17776,12 +17782,42 @@ const IA_TOOLS = [
     input_schema: { type: 'object', properties: { curso: { type: 'string' }, accion: { type: 'string', enum: ['aviso', 'publicar_practica', 'quitar_practica'] }, texto: { type: 'string' }, practica: { type: 'string', description: 'Título de la práctica' } }, required: ['accion'] }
   },
   {
+    name: 'ver_aula', description: 'Lista los exámenes y prácticas del Aula de un curso: título, tipo, estado, cuántos entregaron y cuántos faltan por calificar.',
+    input_schema: { type: 'object', properties: { curso: { type: 'string' } } }
+  },
+  {
+    name: 'leer_entrega', description: 'Lee lo que entregó un estudiante en un examen o práctica del Aula: preguntas o rúbrica con sus puntos, sus respuestas, la corrección automática y los archivos que subió (fotos, PDF, Word…). Úsala para corregir sin pedirle nada al docente.',
+    input_schema: { type: 'object', properties: { curso: { type: 'string' }, actividad: { type: 'string', description: 'Título del examen o práctica del Aula' }, est: { type: 'string' } }, required: ['actividad', 'est'] }
+  },
+  {
+    name: 'calificar_entrega', description: 'Pone los puntos de cada pregunta o criterio de la rúbrica a la entrega de un estudiante en el Aula, con un comentario. Si la actividad pasa notas al registro, la nota se actualiza sola.',
+    input_schema: { type: 'object', properties: { curso: { type: 'string' }, actividad: { type: 'string' }, est: { type: 'string' }, puntos: { type: 'array', items: { type: 'object', properties: { n: { type: 'integer', description: 'Número de la pregunta o criterio (1 = el primero)' }, puntos: { type: 'number' } }, required: ['n', 'puntos'] } }, comentario: { type: 'string' } }, required: ['actividad', 'est', 'puntos'] }
+  },
+  {
     name: 'ir_a', description: 'Abre una pantalla del programa para el docente.',
     input_schema: { type: 'object', properties: { vista: { type: 'string', enum: ['inicio', 'calendario', 'horario', 'semana', 'curso'] }, curso: { type: 'string' }, pestana: { type: 'string', description: 'Nombre de la pestaña del curso, ej. Registro por RA, Asistencia' } }, required: ['vista'] }
   }
 ];
 const IA_WEB = { type: 'web_search_20250305', name: 'web_search', max_uses: 5 };
-const IA_READONLY = { ver_notas: 1, ir_a: 1, mi_aula: 1 };
+const IA_READONLY = { ver_notas: 1, ir_a: 1, mi_aula: 1, ver_aula: 1, leer_entrega: 1 };
+function iaFindAula(m, q) {
+  const L = (m.aula || []).slice().sort((a, b) => (b.created || '').localeCompare(a.created || '')), w = norm(String(q || ''));
+  if (!L.length) throw new Error(`${modShort(m)} no tiene exámenes ni prácticas en el Aula.`);
+  const ex = L.find(x => norm(x.title) === w) || L.find(x => w && norm(x.title).includes(w)) || L.find(x => w && w.includes(norm(x.title)));
+  if (!ex) throw new Error(`No encontré «${q}» en el Aula de ${modShort(m)}. Hay: ${L.slice(0, 15).map(x => x.title).join(', ')}.`);
+  return ex;
+}
+function iaEntNum(m, ex, s) { return Object.keys(ex.resp || {}).find(n => aulaStudent(m, ex, n) === s); }
+async function iaBlobPart(f) {
+  const blob = await aulaFileBlob(f), nm = f.nm || 'archivo', ext = (nm.split('.').pop() || '').toLowerCase();
+  if (blob.size > 9 * 1048576) return { type: 'text', text: `[«${nm}» pesa más de 9 MB y no se pudo leer]` };
+  const file = new File([blob], nm, { type: blob.type || f.ty || '' });
+  if (['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext) || /^image\//.test(file.type)) { const im = await iaShrinkImage(file); return { type: 'image', source: { type: 'base64', media_type: im.mt, data: im.data } }; }
+  if (ext === 'pdf') { const u = await iaReadAs(file, 'readAsDataURL'); return { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: u.split(',')[1] }, title: nm }; }
+  if (['docx', 'xlsx', 'pptx'].includes(ext)) return { type: 'text', text: `Archivo «${nm}»:\n` + (await iaOfficeText(file)).slice(0, 80000) };
+  if (IA_TEXT_EXT.test(nm) || /^text\//.test(file.type)) return { type: 'text', text: `Archivo «${nm}»:\n` + String(await iaReadAs(file, 'readAsText')).slice(0, 80000) };
+  return { type: 'text', text: `[«${nm}» es de un tipo que no puedo leer (.${ext}). Pídele al docente que lo abra y te diga o pegue el contenido.]` };
+}
 
 /* ---------- Buscar el curso y el estudiante que nombra la IA ---------- */
 function iaFindMod(q) {
@@ -17974,6 +18010,52 @@ const IA_EXEC = {
     ctx.pend.push({ k: inp.accion === 'quitar_practica' ? 'quitar' : 'publicar', mid: m.id, id: x.id, t: x.t });
     return 'Preparado. Queda pendiente hasta que el docente lo confirme en la pantalla.';
   },
+  ver_aula(inp) {
+    const m = iaFindMod(inp.curso), L = (m.aula || []).slice().sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+    if (!L.length) return `${modShort(m)} no tiene actividades en el Aula.`;
+    return L.slice(0, 40).map(ex => {
+      const nums = Object.keys(ex.resp || {}), pend = nums.filter(n => aulaScore(ex, n).pending).length, t = aulaTarget(m, ex);
+      return `«${ex.title}» · ${aulaIsFile(ex) ? 'práctica con archivo (rúbrica)' : (ex.kind || 'examen')} · ${aulaStatus(ex).label} · ${nums.length} entrega${nums.length === 1 ? '' : 's'}${pend ? ` · ${pend} por calificar` : ''} · ${ex.qs.length} ${aulaIsFile(ex) ? 'criterios' : 'preguntas'} (${fmtN(aulaTotal(ex))} pts)${t ? ' · pasa al registro en ' + aulaTargetLabel(m, t) : ''}`;
+    }).join('\n');
+  },
+  async leer_entrega(inp) {
+    const m = iaFindMod(inp.curso), ex = iaFindAula(m, inp.actividad), s = iaFindStu(m, inp.est), num = iaEntNum(m, ex, s);
+    if (!num) return `${s.name} no ha entregado «${ex.title}». Entregaron: ${Object.keys(ex.resp || {}).map(n => (aulaStudent(m, ex, n) || { name: 'No. ' + n }).name).join(', ') || 'nadie'}.`;
+    const r = ex.resp[num], sc = aulaScore(ex, num), lines = [`«${ex.title}» · ${s.name} (No. ${s.num}) · entregó ${r.sentAt ? new Date(r.sentAt).toLocaleString('es-DO') : ''}`];
+    if (ex.instr) lines.push('Instrucciones: ' + String(ex.instr).slice(0, 3000));
+    ex.qs.forEach((q, k) => {
+      const p = sc.per[q.id] || {}, ans = (r.answers || {})[q.id];
+      let a = '';
+      if (!aulaIsFile(ex)) {
+        if (q.t === 'mc') a = `Opciones: ${(q.opts || []).map((o, j) => `${'ABCDEFGH'[j]}) ${o}`).join(' | ')} · Correcta: ${q.ok != null ? 'ABCDEFGH'[q.ok] : '¿?'} · Respondió: ${ans === undefined || ans === '' ? '(nada)' : 'ABCDEFGH'[+ans] || ans}`;
+        else if (q.t === 'tf') a = `Correcta: ${q.ok === true ? 'Verdadero' : q.ok === false ? 'Falso' : '¿?'} · Respondió: ${ans === undefined || ans === '' ? '(nada)' : (ans === true || ans === 'true') ? 'Verdadero' : 'Falso'}`;
+        else a = `${q.acc && q.acc.length ? 'Respuestas aceptadas: ' + q.acc.join(' / ') + ' · ' : ''}Respondió: ${ans === undefined || ans === '' ? '(nada)' : String(ans).slice(0, 4000)}`;
+      }
+      lines.push(`${k + 1}. [${fmtN(q.pts)} pts] ${String(q.text || '').slice(0, 1500)}${a ? '\n   ' + a : ''}\n   Puntos ahora: ${p.pts == null ? 'sin calificar' : fmtN(p.pts)}${p.mark != null ? ' (puestos a mano)' : p.auto != null ? ' (automático)' : ''}`);
+    });
+    if (ex.notes && ex.notes[num]) lines.push('Comentario actual: ' + ex.notes[num]);
+    const parts = [{ type: 'text', text: lines.join('\n') }];
+    if (aulaIsFile(ex)) {
+      if (ex.freed) parts.push({ type: 'text', text: '[Los archivos de esta práctica ya se borraron de la nube.]' });
+      else for (const f of (r.files || []).slice(0, 5)) { try { parts.push(await iaBlobPart(f)); } catch (e) { parts.push({ type: 'text', text: `[No se pudo abrir «${f.nm}»: ${e.message}]` }); } }
+    }
+    return parts;
+  },
+  calificar_entrega(inp, ctx) {
+    const m = iaFindMod(inp.curso), ex = iaFindAula(m, inp.actividad), s = iaFindStu(m, inp.est), num = iaEntNum(m, ex, s);
+    if (!num) throw new Error(`${s.name} no ha entregado «${ex.title}».`);
+    const mk = Object.assign({}, ex.marks[num] || {}), bad = [];
+    (inp.puntos || []).forEach(x => { const q = ex.qs[(x.n | 0) - 1]; if (!q) { bad.push(`no hay pregunta ${x.n}`); return; } const v = +x.puntos; if (!isNum(v) || v < 0 || v > q.pts) { bad.push(`la ${x.n} vale de 0 a ${fmtN(q.pts)}`); return; } mk[q.id] = r2(v); });
+    if (bad.length && bad.length === (inp.puntos || []).length) throw new Error(bad.join('; '));
+    iaBeforeChange(ctx, 'calificar en el Aula');
+    ex.marks[num] = mk; ex.seen = ex.seen || {}; ex.seen[num] = ex.resp[num].sentAt || Date.now();
+    if (inp.comentario) { ex.notes = ex.notes || {}; ex.notes[num] = String(inp.comentario).slice(0, 600); }
+    const res = ex.auto ? aulaApply(m, ex) : { n: 0, conflicts: [] };
+    try { aulaPushResults(m, ex); } catch (e) { }
+    const sc = aulaScore(ex, num), t = aulaTarget(m, ex);
+    ctx.log.push(`Aula «${ex.title}»: ${s.name} ${fmtN(sc.got)}/${fmtN(sc.total)}`);
+    return `Calificado: ${s.name} ${fmtN(sc.got)} de ${fmtN(sc.total)}${sc.pending ? ` (faltan ${sc.pending} por calificar)` : ''}.` + (t ? (res.n ? ` Nota pasada al registro (${aulaTargetLabel(m, t)}).` : res.conflicts.length ? ' El registro ya tenía otra nota: no se cambió (usa poner_notas si el docente lo pide).' : '') : ' Esta actividad no tiene casilla del registro: si el docente quiere, pon la nota con poner_notas.') + (bad.length ? ' Problemas: ' + bad.join('; ') : '');
+  },
   ir_a(inp, ctx) {
     const v = inp.vista;
     if (v === 'curso') {
@@ -18008,12 +18090,15 @@ async function iaAgentRun(system, hist, a, onText) {
     const uses = r.content.filter(b => b.type === 'tool_use');
     if (r.stop === 'pause_turn') { messages = messages.concat([{ role: 'assistant', content: r.content }]); continue; }
     if (r.stop !== 'tool_use' || !uses.length) break;
-    const results = uses.map(u => {
+    const results = [];
+    for (const u of uses) {
       let out, err = false;
-      try { const f = IA_EXEC[u.name]; if (!f) throw new Error('Herramienta desconocida.'); out = f(u.input || {}, ctx); }
+      a.tool = u.name === 'leer_entrega' ? 'Leyendo la entrega…' : u.name === 'calificar_entrega' ? 'Calificando…' : u.name === 'ver_notas' || u.name === 'ver_aula' ? 'Revisando el registro…' : 'Haciendo cambios…'; onText(prefix || '');
+      try { const f = IA_EXEC[u.name]; if (!f) throw new Error('Herramienta desconocida.'); out = await f(u.input || {}, ctx); }
       catch (e) { out = e.message; err = true; }
-      return { type: 'tool_result', tool_use_id: u.id, content: String(out || 'Listo.'), is_error: err };
-    });
+      results.push({ type: 'tool_result', tool_use_id: u.id, content: Array.isArray(out) ? out : String(out || 'Listo.'), is_error: err });
+    }
+    a.tool = '';
     if (ctx.saved) { persist(); render(); }
     messages = messages.concat([{ role: 'assistant', content: r.content }, { role: 'user', content: results }]);
   }
