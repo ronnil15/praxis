@@ -2801,6 +2801,111 @@ input.cell:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, 
 .au-go.done { background: #1f7a4d; box-shadow: none; }
 .aula-xhead::after { display: none; }
 .a-pop { animation: none !important; }
+/* v48 · Inicio separado por tipo */
+.home-mods { margin-top: 1.4rem; }
+.home-mods .section-head { align-items: flex-end; }
+.home-mods .section-head p { margin: .15rem 0 0; }
+.hm-count { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 .35em; border-radius: 6px; background: var(--surface-3); color: var(--ink-2); font-size: .72em; font-weight: 700; vertical-align: .15em; margin-left: .2rem; }
+.home-mods-aca { padding-top: 1.2rem; border-top: 2px solid var(--border); }
+.home-mods-aca .mod-card { border-top: 3px solid var(--mark); }
+.hm-empty { padding: .4rem 0 .2rem; }
+.ov-group { font-size: .78rem; font-weight: 700; color: var(--muted); margin: .7rem 0 .3rem; }
+.ov-group:first-child { margin-top: 0; }
+/* =========================================================
+   v48 · Asistente con IA
+   ========================================================= */
+.tools-acts { display: inline-flex; gap: .4rem; flex-wrap: wrap; }
+.ea-go { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.ia-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 900; width: min(440px, 100vw); background: var(--surface); border-left: 1px solid var(--border); box-shadow: -18px 0 40px -24px rgba(20, 32, 51, .35); display: flex; flex-direction: column; transform: translateX(102%); visibility: hidden; transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s .28s; }
+.ia-panel.open { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+@media (min-width: 1200px) { body.ia-on .main { max-width: none; padding-right: calc(440px + 1.2rem); } body.ia-on .footer { padding-right: 440px; } }
+.ia-head { display: flex; align-items: center; gap: .25rem; padding: .7rem .7rem .7rem 1rem; background: var(--nav); color: #fff; }
+.ia-title { flex: 1; display: flex; flex-direction: column; line-height: 1.2; }
+.ia-title b { font-size: 1rem; }
+.ia-title span { font-size: .72rem; color: #9fb0c6; }
+.ia-ic { width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #dbe5f1; display: grid; place-items: center; cursor: pointer; font: inherit; }
+.ia-ic:hover { background: rgba(255, 255, 255, .1); }
+.ia-ic svg { width: 18px; height: 18px; }
+.ia-ctx { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem 1rem; border-bottom: 1px solid var(--border); font-size: .78rem; color: var(--muted); }
+.ia-ctx label { display: flex; align-items: center; gap: .4rem; }
+.ia-ctx select { font-size: .78rem; padding: .2rem 1.6rem .2rem .45rem; min-height: 0; width: auto; }
+.ia-priv { padding: .1rem .45rem; border-radius: 5px; background: var(--surface-3); color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+.ia-log { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .8rem; scroll-behavior: smooth; overscroll-behavior: contain; }
+.ia-hello h3 { font-size: 1.15rem; margin-bottom: .35rem; }
+.ia-hello > p { color: var(--muted); font-size: .88rem; margin: 0 0 .9rem; }
+.ia-nokey { border: 1px solid var(--warn-bd, #e9c46a); background: var(--warn-bg, #fdf6e3); border-radius: 10px; padding: .7rem .8rem; margin-bottom: .9rem; }
+.ia-nokey p { margin: 0 0 .5rem; font-size: .85rem; }
+.ia-chips { display: flex; flex-direction: column; gap: .35rem; }
+.ia-chip { text-align: left; border: 1px solid var(--border); background: var(--surface); border-radius: 9px; padding: .55rem .75rem; font: inherit; font-size: .86rem; color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
+.ia-chip:hover { border-color: var(--border-2); background: var(--surface-2); }
+.ia-m { display: flex; flex-direction: column; animation: iaIn .22s cubic-bezier(.2, .8, .2, 1); }
+@keyframes iaIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ia-u { align-items: flex-end; }
+.ia-u .ia-b { background: var(--nav); color: #fff; border-radius: 12px 12px 3px 12px; padding: .55rem .8rem; max-width: 86%; font-size: .9rem; }
+.ia-a .ia-b { font-size: .9rem; line-height: 1.55; color: var(--ink); max-width: 100%; }
+.ia-a .ia-b > :first-child { margin-top: 0; }
+.ia-a .ia-b p { margin: 0 0 .55rem; }
+.ia-a .ia-b ul, .ia-a .ia-b ol { margin: 0 0 .55rem; padding-left: 1.2rem; }
+.ia-a .ia-b li { margin: .15rem 0; }
+.ia-a .ia-b h4 { font-size: .92rem; margin: .7rem 0 .3rem; }
+.ia-a .ia-b pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .7rem; overflow-x: auto; font-size: .8rem; }
+.ia-a .ia-b code { font-size: .85em; background: var(--surface-3); border-radius: 4px; padding: 0 .25rem; }
+.ia-a .ia-b pre code { background: none; padding: 0; }
+.ia-tw { overflow-x: auto; margin: 0 0 .6rem; }
+.ia-tw table, .ia-gtab table { border-collapse: collapse; width: 100%; font-size: .82rem; }
+.ia-tw th, .ia-tw td, .ia-gtab th, .ia-gtab td { border-bottom: 1px solid var(--border); padding: .35rem .45rem; text-align: left; vertical-align: top; }
+.ia-tw th, .ia-gtab th { border-bottom: 2px solid var(--ink-2); font-weight: 700; }
+.ia-who { background: color-mix(in srgb, var(--mark) 45%, transparent); border-radius: 3px; padding: 0 .15rem; font-weight: 600; }
+.ia-tools { display: flex; gap: .3rem; margin-top: .25rem; }
+.ia-t { border: 0; background: none; color: var(--muted); font: inherit; font-size: .76rem; padding: .15rem .35rem; border-radius: 5px; cursor: pointer; }
+.ia-t:hover { background: var(--surface-3); color: var(--ink); }
+.ia-err { color: var(--bad); font-weight: 600; }
+.ia-wait { display: inline-flex; align-items: center; gap: .25rem; color: var(--muted); }
+.ia-wait i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: iaDot 1s infinite ease-in-out; }
+.ia-wait i:nth-child(2) { animation-delay: .15s; } .ia-wait i:nth-child(3) { animation-delay: .3s; }
+@keyframes iaDot { 0%, 80%, 100% { opacity: .25; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+.ia-form { display: flex; gap: .5rem; align-items: flex-end; padding: .7rem; border-top: 1px solid var(--border); background: var(--surface); }
+.ia-form textarea { flex: 1; resize: none; min-height: 42px; max-height: 180px; font: inherit; font-size: .9rem; line-height: 1.4; padding: .6rem .7rem; border-radius: 10px; }
+.ia-send { min-height: 42px; }
+.ia-how { margin: .2rem 0 .8rem; font-size: .86rem; }
+.ia-how summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+.ia-how ol { margin: .5rem 0; padding-left: 1.3rem; }
+.ia-grade { margin-top: .8rem; }
+.ia-gtab { max-height: 300px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.ia-gtab tr.ok td:nth-child(2) { color: var(--ok); font-weight: 700; }
+.ia-gtab tr.bad td:nth-child(2) { color: var(--bad); font-weight: 700; }
+.ia-gtab td.num { white-space: nowrap; }
+.ia-gsum { display: flex; gap: 1.5rem; align-items: flex-end; flex-wrap: wrap; margin: .8rem 0 .4rem; }
+.ia-gsum span { display: block; font-size: .78rem; color: var(--muted); font-weight: 600; }
+.ia-gsum b { font-size: 1.3rem; }
+.ia-gsum input { width: 110px; font-size: 1.2rem; font-weight: 700; }
+.ia-gcom { background: var(--surface-2); border-radius: 8px; padding: .55rem .7rem; font-size: .88rem; }
+@media (max-width: 640px) { .ia-panel { width: 100vw; border-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .ia-panel, .ia-m { transition: none; animation: none; } }
+:root[data-motion-off] .ia-panel, :root[data-motion-off] .ia-m { transition: none; animation: none; }
+/* =========================================================
+   v48 · Calendario, horario y barra superior
+   ========================================================= */
+@media (max-width: 1480px) { .app-sub { display: none; } }
+.app-sub { white-space: nowrap; }
+/* Calendario: hoy marcado con resaltador; feriados planos */
+.cal-today .cal-dn span { background: var(--mark); color: var(--ink); box-shadow: none; animation: none; }
+.cal-today.cal-hol .cal-dn span { color: var(--ink); }
+.cal-hol { background: color-mix(in srgb, #c62828 4%, var(--surface)); }
+.cal-wd { color: var(--ink-2); border-bottom: 2px solid var(--ink-2); }
+.cal-cell { transition: background .15s; }
+.cal-cell:not(.cal-out):hover { box-shadow: none; background: var(--surface-2); }
+/* Horario: encabezados como un registro de papel */
+.hor-table thead th { background: var(--surface); color: var(--ink); border-bottom: 2px solid var(--ink-2); }
+.hor-table thead th small { color: var(--muted); }
+.hor-day { background: var(--surface-2); color: var(--ink); font-weight: 700; }
+tr.today .hor-day { background: var(--mark); color: var(--ink); }
+:root[data-theme="dark"] tr.today .hor-day, :root[data-theme="dark"] .cal-today .cal-dn span { color: #14263d; }
+/* Aula del docente: encabezado plano en tinta */
+.aula-hero { background: var(--nav) !important; box-shadow: none; border-radius: 12px; }
+.aula-hero::before, .aula-hero::after { display: none !important; }
+.aula-hero .btn-primary { background: #f6d55c; color: #14263d; border-color: #f6d55c; }
+.aula-hero .btn-primary:hover { background: #ecc945; }
 
 </style>
 <style id="pageStyle">@page { size: landscape; margin: 0; }</style>
@@ -2826,6 +2931,7 @@ input.cell:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, 
       <button class="nav-btn" data-act="settings" title="Ajustes"><svg class="i" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54a7.4 7.4 0 0 0-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg><span class="lbl">Ajustes</span></button>
       <button class="nav-btn" data-act="help" title="Guía de uso"><svg class="i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2zm2.07-7.75-.9.92A3.4 3.4 0 0 0 13 15h-2v-.5a4 4 0 0 1 1.17-2.83l1.24-1.26A1.96 1.96 0 0 0 14 9a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .88-.36 1.68-.93 2.25z"/></svg></button>
       <button class="nav-btn" data-act="theme" title="Cambiar a modo oscuro"></button>
+      <button class="nav-btn nav-ia" data-act="ia" title="Asistente con IA" aria-label="Asistente con IA"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 6.5a1.5 1.5 0 1 0 0 .01zm4 0a1.5 1.5 0 1 0 0 .01zm4 0a1.5 1.5 0 1 0 0 .01z"/></svg><span class="lbl">Asistente</span></button>
       <button class="nav-btn nav-notes" data-act="notes" title="Notas y recordatorios" aria-label="Notas y recordatorios"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v9.6a2 2 0 0 1-.6 1.4l-4.4 4.4a2 2 0 0 1-1.4.6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h9v-4a2 2 0 0 1 2-2h3V5H5zm11 10v3.6L19.6 15H16zM7 8h10v2H7zm0 4h6v2H7z"/></svg></button>
       <button class="nav-btn nav-bell" data-act="tray" title="Notificaciones" aria-label="Notificaciones"><svg class="i" viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-1.7 1.7A1 1 0 0 0 4 19.4h16a1 1 0 0 0 .7-1.7z"/></svg><span class="nav-badge" data-tray-n hidden></span></button>
       <button class="nav-btn nav-more" data-act="nav-more" title="Más opciones" aria-label="Más opciones" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
@@ -3013,6 +3119,7 @@ function normalizeModule(m) {
   nm.estudio = Array.isArray(nm.estudio) ? nm.estudio.filter(x => x && x.id && Array.isArray(x.blocks) && Array.isArray(x.qs)) : [];
   if (!Array.isArray(nm.estDel)) delete nm.estDel;
   nm.kind = nm.kind === 'aca' ? 'aca' : 'tec';
+  nm.perCur = nm.kind === 'aca' && nm.perCur >= 1 && nm.perCur <= 4 ? +nm.perCur : null;
   if (nm.kind === 'aca') { nm.finalWeight = 0; nm.requireAllRA = false; if (!Array.isArray(nm.ras) || !nm.ras.length) nm.ras = acaDefaultComps(); }
   nm.ras = (Array.isArray(nm.ras) ? nm.ras : []).map((r, i) => {
     const nr = Object.assign({ id: uid(), name: `RA ${i + 1}`, w: 0, cats: [] }, r);
@@ -3371,13 +3478,19 @@ function acaNormStu(s) {
   ['cec', 'cex', 'ces'].forEach(k => { if (!isNum(s[k])) s[k] = ''; else s[k] = Math.max(0, Math.min(100, +s[k])); });
 }
 /** Periodo actual según el calendario escolar (1–4); fuera del año, el último que ya empezó. */
-function acaCurPer() {
+/** Periodo del calendario escolar según la fecha de hoy. */
+function calCurPer() {
   try {
     const t = todayISO(), ps = (db.cal && db.cal.periods) || [];
     let cur = 1;
     ps.slice(0, 4).forEach((p, i) => { if (p.start && p.start <= t) cur = i + 1; });
     return cur;
   } catch (e) { return 1; }
+}
+/** Periodo en curso de la asignatura: el que eligió el docente o, en automático, el del calendario. */
+function acaCurPer(m) {
+  try { m = m || (typeof curMod === 'function' ? curMod() : null); if (m && m.perCur >= 1 && m.perCur <= 4) return m.perCur; } catch (e) { }
+  return calCurPer();
 }
 /** Nota de un periodo a partir de sus actividades (0–100). Con una sola actividad de 100 es la nota directa. */
 function acaPerGrade(m, s, ra, per) {
@@ -4026,7 +4139,7 @@ function renderHome() {
       <p class="muted">Bienvenido, <strong style="color:var(--primary)">${esc(s.teacher || 'Docente')}</strong>${s.school ? ' · ' + esc(s.school) : ''}${s.year ? ' · Año escolar ' + esc(s.year) : ''}</p>
     </div>
     <div class="hero-stats">
-      <div><b>${mods.length}</b><span>Módulos</span></div>
+      ${mods.some(isAca) ? `<div><b>${mods.filter(m => !isAca(m)).length}</b><span>Módulos</span></div><div><b>${mods.filter(isAca).length}</b><span>Asignaturas</span></div>` : `<div><b>${mods.length}</b><span>Módulos</span></div>`}
       <div title="Cursos o secciones distintos"><b>${groups}</b><span>Grupos</span></div>
       <div class="hero-click" data-act="stu-check" role="button" tabindex="0" title="${enr !== totalStu ? `${enr} inscripciones en módulos: los estudiantes de un mismo curso que toman varios módulos se cuentan una sola vez. Toca para revisar.` : 'Estudiantes distintos. Toca para revisar.'}"><b>${totalStu}</b><span>Estudiantes</span></div>
     </div>
@@ -4040,10 +4153,19 @@ function renderHome() {
   ${renderHomeAgenda()}
   ${renderHomeAlerts()}
   ${renderHomePanel()}
-  <div class="section-head"><h2>Mis módulos</h2><button class="btn btn-primary" data-act="new-mod">${ICON.plus} Nuevo módulo</button></div>
-  ${mods.length ? `<div class="mod-grid">${mods.map(modCard).join('')}</div>` : `
-    <div class="empty"><div class="big">📂</div><p><strong>No hay módulos creados.</strong></p><p class="small">Pulsa «Nuevo módulo» para comenzar, o restaura un respaldo desde el botón Respaldo.</p></div>`}
+  ${homeModSections(mods)}
   `;
+}
+/** Inicio: los módulos técnicos y las asignaturas académicas van en secciones separadas. */
+function homeModSections(mods) {
+  const tec = mods.filter(m => !isAca(m)), aca = mods.filter(isAca);
+  if (!mods.length) return `<div class="section-head"><h2>Mis módulos y asignaturas</h2><button class="btn btn-primary" data-act="new-mod">${ICON.plus} Nuevo</button></div>
+    <div class="empty"><div class="big">📂</div><p><strong>Todavía no hay módulos ni asignaturas.</strong></p><p class="small">Pulsa «Nuevo» para crear un módulo técnico o una asignatura académica, o restaura un respaldo.</p></div>`;
+  const sec = (title, sub, list, kind, btn) => `<section class="home-mods home-mods-${kind}">
+    <div class="section-head"><div><h2>${title} <span class="hm-count">${list.length}</span></h2><p class="muted small">${sub}</p></div><button class="btn ${kind === 'aca' ? 'btn-secondary' : 'btn-primary'}" data-act="new-mod" data-kind="${kind}">${ICON.plus} ${btn}</button></div>
+    ${list.length ? `<div class="mod-grid">${list.map(modCard).join('')}</div>` : `<p class="muted small hm-empty">Ninguno todavía.</p>`}</section>`;
+  return sec('Módulos técnicos', 'Por resultados de aprendizaje (RA) y cierre.', tec, 'tec', 'Nuevo módulo')
+    + (aca.length || tec.length ? sec('Asignaturas académicas', 'Por competencias (C1–C4) y periodos (P1–P4), como el registro del MINERD.', aca, 'aca', 'Nueva asignatura') : '');
 }
 function modInitials(name) {
   const w = String(name).replace(/[^\p{L}\p{N}. ]/gu, ' ').split(/[\s.]+/).filter(Boolean);
@@ -4777,6 +4899,11 @@ function renderConfigAca(m) {
           <option value="ignore" ${m.blankMode === 'ignore' ? 'selected' : ''}>No cuentan (promedio de lo evaluado)</option>
           <option value="zero" ${m.blankMode === 'zero' ? 'selected' : ''}>Cuentan como 0 (cierre del año)</option>
         </select><small>Durante el año usa «No cuentan»; al cerrar, «Cuentan como 0».</small></label>
+      <label class="field">Periodo en curso
+        <select data-cfg-mod="perCur" data-key="cm|perCur">
+          <option value="">Automático, según el calendario (ahora P${calCurPer()})</option>
+          ${[1, 2, 3, 4].map(p => `<option value="${p}" ${m.perCur === p ? 'selected' : ''}>${acaPerLabel(p)}</option>`).join('')}
+        </select><small>Es el periodo que se abre en Notas por periodo y el que usa Participación.</small></label>
     </div>
   </div>
   <div class="alert alert-info"><div><strong>Cómo calcula:</strong> cada periodo tiene sus <b>criterios de evaluación</b> (como en los módulos técnicos) → nota del periodo = puntos obtenidos ÷ puntos posibles × 100 → si quedó bajo ${fmtN(m.raPass)}, la recuperación (RP) la reemplaza → PC = promedio de los 4 periodos → C.F. = promedio de las 4 competencias (redondeado). Completiva = 50 % C.F. + 50 % evaluación; extraordinaria = 30 % C.F. + 70 % evaluación.</div></div>
@@ -4959,7 +5086,7 @@ function renderHomePanel() {
   const mods = db.modules.filter(m => m.students.length);
   if (!mods.length) return '';
   const st = db.settings;
-  const rows = mods.map(m => {
+  const row = m => {
     const s = moduleStats(m);
     return `<div class="ov-row" data-act="open-mod" data-id="${m.id}" role="button" tabindex="0">
       <div class="ov-name"><b>${esc(m.name)}</b><span>${m.course ? esc(m.course) + ' · ' : ''}${s.n} est.</span></div>
@@ -4970,7 +5097,9 @@ function renderHomePanel() {
       <div class="ov-num" ${tip(`Promedio del curso: ${fmt(s.avg)}`)}><b>${fmt(s.avg)}</b><span>promedio</span></div>
       <div class="ov-num" ${tip(`Notas registradas: ${pct0(s.progress)}`)}><b>${pct0(s.progress)}</b><span>registrado</span></div>
     </div>`;
-  }).join('');
+  };
+  const tec = mods.filter(m => !isAca(m)), aca = mods.filter(isAca);
+  const rows = tec.length && aca.length ? `<h4 class="ov-group">Módulos técnicos</h4>${tec.map(row).join('')}<h4 class="ov-group">Asignaturas académicas</h4>${aca.map(row).join('')}` : mods.map(row).join('');
   return vCard('Situación general de mis módulos', 'Cantidad de estudiantes por condición en cada módulo. Haz clic en un módulo para ver su panel.',
     `${vLegend([[VIZ.ok, `Aprobados (≥ ${st.pass})`], [VIZ.risk, `En riesgo (${st.risk}–${st.pass - 1})`], [VIZ.bad, `Reprobados (< ${st.risk})`]])}<div class="ov-list">${rows}</div>`, true);
 }
@@ -6136,7 +6265,8 @@ function renderHerramientas(m) {
   const busy = t.pick || t.used.length || t.preview || t.showList || t.savedOpen;
   return `<div class="tools-bar">
       <p class="muted small">Las notas que anotes aquí ya quedan guardadas en el registro. «Limpiar» solo despeja la pantalla.</p>
-      <button class="btn btn-sm btn-secondary" data-act="tools-clear" ${busy ? '' : 'disabled'}>🧹 Limpiar todo</button>
+      <span class="tools-acts"><button class="btn btn-sm btn-secondary" data-act="ia-grade" title="La IA propone la nota con su justificación; tú decides si se guarda">✍ Corregir con IA</button>
+      <button class="btn btn-sm btn-secondary" data-act="tools-clear" ${busy ? '' : 'disabled'}>🧹 Limpiar todo</button></span>
     </div>
     <div class="tools-grid${t.preview ? ' has-groups' : ''}">${renderPartTool(m, t)}${renderGroupTool(m, t)}</div>${renderSavedGroups(m, t)}`;
 }
@@ -7133,7 +7263,7 @@ const ACTIONS = {
     copyText(list.map(s => `${s.num}\t${s.name}`).join('\n'), `Lista copiada (${list.length} estudiantes). Pégala en Excel, Word o WhatsApp.`);
   },
   'theme': () => withViewTransition(() => { setThemePref(isDark() ? 'light' : 'dark'); render(); }),
-  'open-mod': el => { state.view = 'module'; state.modId = el.dataset.id; state.tab = 'resumen'; state.raId = null; state.stuId = null; state.search = ''; render(); window.scrollTo(0, 0); },
+  'open-mod': el => { state.acaPer = null; state.view = 'module'; state.modId = el.dataset.id; state.tab = 'resumen'; state.raId = null; state.stuId = null; state.search = ''; render(); window.scrollTo(0, 0); },
   'tab': el => { state.tab = el.dataset.id; render(); window.scrollTo(0, 0); },
   'ra-select': el => { state.raId = el.dataset.id; render(); },
   'aca-per': el => { state.acaPer = el.dataset.id === 'all' ? 'all' : +el.dataset.id; render(); },
@@ -7170,7 +7300,7 @@ const ACTIONS = {
     const i = list.findIndex(s => s.id === state.stuId) + (+el.dataset.id);
     if (list[i]) { state.stuId = list[i].id; render(); const f = $('#stuGrid input.cell'); if (f) { f.focus(); f.select(); } }
   },
-  'new-mod': () => newModuleDialog(),
+  'new-mod': el => newModuleDialog(el && el.dataset.kind),
   'dup-mod': el => duplicateModule(el.dataset.id),
   'del-mod': el => {
     const m = findMod(el.dataset.id); if (!m) return;
@@ -7362,6 +7492,7 @@ function onCfgMod(t) {
   else if (f === 'course') m.course = t.value.trim();
   else if (f === 'finalLabel') m.finalLabel = t.value.trim() || 'Cierre';
   else if (f === 'blankMode') m.blankMode = t.value;
+  else if (f === 'perCur') { m.perCur = +t.value || null; state.acaPer = null; persist(); render(); return; }
   else if (f === 'requireAllRA') m.requireAllRA = t.checked;
   else if (f === 'recCap') m.recCap = t.value === 'none' ? 'none' : 'min';
   else if (f === 'raPass') {
@@ -7452,8 +7583,8 @@ function onCfgCat(t) {
 }
 
 /* ---------- Diálogos ---------- */
-function newModuleDialog() {
-  const others = db.modules.filter(m => m.ras.length);
+function newModuleDialog(kind) {
+  const others = db.modules.filter(m => m.ras.length && !isAca(m));
   openModal({
     title: 'Nuevo módulo o asignatura', icon: '📘', sub: 'Elige cómo se califica: por RA (técnico) o por competencias y periodos (académico).',
     body: `<div class="nm-kind" role="radiogroup">
@@ -7469,6 +7600,9 @@ function newModuleDialog() {
       <label class="field nm-aca" hidden style="grid-column:1/-1">Nota de cada periodo
         <select id="nmAcaMode">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="tpl:${k}">Criterios: ${esc(t.label)}</option>`).join('')}<option value="direct">Nota directa (una casilla de 0 a 100 por competencia y periodo)</option></select>
         <small>Cada periodo se califica con sus criterios de evaluación, como en los módulos técnicos. Se cambian después en Configuración.</small></label>
+      <label class="field nm-aca" hidden>Periodo en el que empiezas a calificar
+        <select id="nmPer">${[1, 2, 3, 4].map(p => `<option value="${p}" ${p === calCurPer() ? 'selected' : ''}>${acaPerLabel(p)}${p === calCurPer() ? ' (el actual del calendario)' : ''}</option>`).join('')}</select>
+        <small>La asignatura se abre en ese periodo. Lo cambias cuando quieras en Configuración.</small></label>
     </div>
     <label class="field nm-tec">Criterios de cada RA
       <select id="nmTpl">${Object.entries(TEMPLATES).map(([k, t]) => `<option value="tpl:${k}">${esc(t.label)}</option>`).join('')}
@@ -7485,6 +7619,7 @@ function newModuleDialog() {
         n.placeholder = aca ? 'Ej.: Lengua Española' : 'Ej.: Desarrollo de aplicaciones y sistemas de información';
         a.placeholder = aca ? 'Ej.: LEN' : 'Ej.: D.A.S';
       }));
+      if (kind === 'aca') { const r = ov.querySelector('input[name=nmKind][value=aca]'); r.checked = true; r.dispatchEvent(new Event('change')); }
       a.addEventListener('input', () => { touched = !!a.value.trim(); });
       n.addEventListener('input', () => { if (!touched) a.value = n.value.trim().length > 14 ? autoAbbr(n.value) : ''; });
     },
@@ -7498,6 +7633,7 @@ function newModuleDialog() {
           const m = normalizeModule({ kind: 'aca', name, abbr, course: ov.querySelector('#nmCourse').value.trim(), ras: [], students: [] });
           const how = ov.querySelector('#nmAcaMode').value;
           if (how.startsWith('tpl:')) m.ras.forEach(ra => { ra.cats = [1, 2, 3, 4].flatMap(p => acaCatsFromTpl(how.slice(4), p)); acaFixComp(ra); });
+          const per = +ov.querySelector('#nmPer').value; m.perCur = per !== calCurPer() ? per : null; state.acaPer = per;
           db.modules.push(m); persist();
           state.view = 'module'; state.modId = m.id; state.tab = 'resumen'; state.search = '';
           render(); toast('Asignatura creada. Ahora importa la lista de estudiantes.', 'ok', 3200);
@@ -11882,7 +12018,7 @@ function portalAuthErr(e) {
 
 /* ---------- Lo que ve cada estudiante ---------- */
 /** Versión de esta app: Mi aula se actualiza sola si un estudiante la tiene abierta con una versión anterior. */
-const PRAXIS_BUILD = +'47' || 0;
+const PRAXIS_BUILD = +'48' || 0;
 function portalMeta(m) {
   const P = m.portal;
   return { owner: Cloud.user.uid, mod: modShort(m), modName: modFull(m), course: m.course || '', teacher: (db.settings && db.settings.teacher) || '', v: 1, drv: typeof driveId === 'function' ? driveId() : '', rem: P.rem !== false, tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
@@ -14928,6 +15064,13 @@ const HELP = [
     <li><b>RP</b> es la recuperación pedagógica: para quien quedó bajo 70, escribe la nota final del periodo después de recuperar.</li>
     <li>PC = promedio de los 4 periodos de la competencia · C.F. = promedio de las 4 competencias. Si queda bajo 70: completiva (50 % C.F. + 50 %) y extraordinaria (30 % C.F. + 70 %), en <b>Registro completo</b>.</li>
     <li>Tienen lo mismo que los módulos técnicos: planificación por unidades, asistencia, anecdotario, Aula, Mi aula, prácticas de estudio, herramientas y reportes (registro, boletines y Excel).</li></ul>` },
+  { id: 'ia', ic: 'chat', t: 'Asistente con IA (Claude)', b: `<ol>
+    <li>Pulsa <b>Asistente</b> en la barra de arriba. La primera vez, pega tu clave de API de Claude (se consigue en console.anthropic.com › API Keys) y pulsa <b>Probar y guardar</b>. La clave queda solo en este navegador: no va en respaldos ni en la nube.</li>
+    <li>Pregunta por tus notas («¿quiénes están en riesgo?»), o pide un aviso, un plan de clase, una rúbrica o comentarios del boletín. En «Datos que ve» eliges si mira este curso, todos o ninguno.</li>
+    <li>Los nombres de los estudiantes viajan como códigos (E1, E2…) y aquí los ves con su nombre. Puedes cambiarlo en los ajustes del asistente.</li>
+    <li><b>Corregir con IA</b> (en Herramientas o en el asistente): pega la clave de respuestas y las respuestas del estudiante, o sube fotos o el PDF. La IA propone la nota con su justificación; solo se guarda si tú la confirmas.</li>
+    <li><b>Prácticas</b>: en «Crear práctica con IA», el botón «Crear con el asistente» la prepara sin copiar y pegar. Queda como borrador hasta que la publiques.</li>
+    <li>Pagas a Anthropic solo lo que uses; en los ajustes del asistente ves el consumo del mes.</li></ol>` },
   { id: 'estudio', ic: 'spark', t: 'Prácticas de estudio (5 modos)', b: `<ol>
     <li>En el módulo o asignatura, pestaña <b>Prácticas de estudio › Crear con IA</b>: escribe el tema, pega tus apuntes si quieres y copia las instrucciones.</li>
     <li>Pégalas en tu IA (Claude, ChatGPT, Gemini…) y pega aquí lo que te responda. También puedes crearla a mano.</li>
@@ -15909,9 +16052,16 @@ function estAIDialog(m) {
         <label class="field">Preguntas<select id="eaNq"><option value="10">10</option><option value="12" selected>12</option><option value="15">15</option></select></label>
       </div>
       <label class="field">Tu material (apuntes, resumen o código) <small>Si lo dejas vacío, la IA prepara el contenido del tema.</small><textarea id="eaMat" rows="5" placeholder="Pega aquí tus apuntes, un resumen o el código"></textarea></label>
-      <button class="btn btn-primary" type="button" id="eaCopy">${ICON.copy} Copiar instrucciones para la IA</button>
+      <div class="ea-go">${typeof iaKey === 'function' && iaKey() ? `<button class="btn btn-primary" type="button" id="eaClaude">Crear con el asistente</button><button class="btn btn-ghost" type="button" id="eaCopy">${ICON.copy} O copiar instrucciones para otra IA</button>` : `<button class="btn btn-primary" type="button" id="eaCopy">${ICON.copy} Copiar instrucciones para la IA</button><button class="btn btn-ghost" type="button" data-act="ia-settings">Configurar el asistente para crearla sin copiar y pegar</button>`}</div>
+      <p class="small muted" id="eaStat" role="status"></p>
       <label class="field" style="margin-top:1rem">Respuesta de la IA<textarea id="eaResp" rows="7" placeholder="Pega aquí todo lo que te respondió la IA (el bloque que empieza con { y termina con })"></textarea></label>`,
     onOpen: ov => {
+      const cl = ov.querySelector('#eaClaude');
+      if (cl) cl.onclick = () => {
+        const g = id => ov.querySelector(id).value.trim();
+        if (!g('#eaTema') && !g('#eaMat')) { toast('Escribe el tema o pega tu material primero.', 'error'); return; }
+        iaMakePractice(ov, m, estPrompt({ tema: g('#eaTema'), grado: g('#eaGrado'), materia: modFull(m), centro: s.school || '', material: g('#eaMat').slice(0, 20000), nb: g('#eaNb'), nq: g('#eaNq') }));
+      };
       ov.querySelector('#eaCopy').onclick = () => {
         const g = id => ov.querySelector(id).value.trim();
         const txt = estPrompt({ tema: g('#eaTema'), grado: g('#eaGrado'), materia: modFull(m), centro: s.school || '', material: g('#eaMat').slice(0, 20000), nb: g('#eaNb'), nq: g('#eaNq') });
@@ -16024,7 +16174,7 @@ Object.assign(ACTIONS, {
     '.pk-code .kw{color:#569cd6}.pk-code .kc{color:#c586c0}.pk-code .st{color:#ce9178}.pk-code .nu{color:#b5cea8}.pk-code .cm{color:#6a9955;font-style:italic}.pk-code .fn{color:#dcdcaa}.pk-code .ty{color:#4ec9b0}.pk-code .va{color:#9cdcfe}.pk-code .tg{color:#569cd6}.pk-code .at{color:#9cdcfe}',
     '.pk-notes{display:flex;flex-direction:column;gap:8px}',
     '.pk-note{border-left:3px solid var(--pk-acc);background:color-mix(in srgb,var(--pk-acc) 6%,transparent);border-radius:0 10px 10px 0;padding:8px 12px;font-size:15px}',
-    '.pk-ej{border-left-color:#f59e0b;background:color-mix(in srgb,#f59e0b 9%,transparent)}.pk-ej b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#b45309}',
+    '.pk-ej{border-left-color:#f59e0b;background:color-mix(in srgb,#f59e0b 9%,transparent)}.pk-ej b{display:block;font-size:12px;color:#b45309}',
     '.pk-chk{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;cursor:pointer;user-select:none}.pk-chk input{width:18px;height:18px;accent-color:var(--pk-acc)}',
     '.pk-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}',
     '.pk-b{font:inherit;font-size:14.5px;font-weight:600;padding:9px 15px;border-radius:11px;border:1px solid var(--pk-line);background:var(--pk-s1);color:var(--pk-ink);cursor:pointer}',
@@ -16048,7 +16198,7 @@ Object.assign(ACTIONS, {
     '.pk-cl small{display:block;font-weight:700;font-size:12px;opacity:.8}.pk-cl code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:14px}',
     '.pk-kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pk-kw span{padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600}.pk-kw .ok{background:color-mix(in srgb,var(--pk-ok) 14%,transparent);color:var(--pk-ok)}.pk-kw .miss{background:color-mix(in srgb,var(--pk-bad) 12%,transparent);color:var(--pk-bad)}',
     '.pk-hint{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--pk-s2);font-size:15px;white-space:pre-wrap}',
-    '.pk-q{font-size:18px;font-weight:700;margin:4px 0 12px}.pk-qn{font-size:13px;font-weight:700;color:var(--pk-mut);text-transform:uppercase;letter-spacing:.05em}',
+    '.pk-q{font-size:18px;font-weight:700;margin:4px 0 12px}.pk-qn{font-size:13px;font-weight:700;color:var(--pk-mut);letter-spacing:.05em}',
     '.pk-op{display:flex;gap:10px;align-items:flex-start;width:100%;font:inherit;font-size:16px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--pk-line);background:var(--pk-s1);color:var(--pk-ink);cursor:pointer;margin-bottom:8px}',
     '.pk-op b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--pk-s2);font-size:13px}',
     '.pk-op:hover:not(:disabled){border-color:var(--pk-acc)}.pk-op:disabled{cursor:default}.pk-op.ok{border-color:var(--pk-ok);background:color-mix(in srgb,var(--pk-ok) 10%,var(--pk-s1))}.pk-op.ok b{background:var(--pk-ok);color:#fff}.pk-op.bad{border-color:var(--pk-bad);background:color-mix(in srgb,var(--pk-bad) 9%,var(--pk-s1))}.pk-op.bad b{background:var(--pk-bad);color:#fff}',
@@ -16367,6 +16517,521 @@ Object.assign(ACTIONS, {
 
   G.PracticaKit = { mount: function (el, set, opts) { return new Player(el, normSet(set), opts); }, norm: normSet, parse: parseJSON, pieces: pieces, candidates: candidates };
 })(typeof window !== 'undefined' ? window : this);
+
+/* =========================================================
+   Asistente con IA (Claude, de Anthropic) · solo para el docente
+   - La clave de API se guarda SOLO en este navegador (localStorage),
+     aparte de los datos: no va en respaldos, ni en la nube, ni en Mi aula.
+   - Por defecto los estudiantes viajan como códigos (E3, LEN-E3);
+     el programa los cambia por el nombre al mostrar la respuesta.
+   - La IA nunca cambia notas: corregir sugiere y el docente confirma.
+   ========================================================= */
+const IA = {
+  KEY: 'pp-ia-key', CFG: 'pp-ia-cfg', USE: 'pp-ia-use',
+  URL: 'https://api.anthropic.com/v1/messages',
+  MODELS: [
+    { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', note: 'rápido y económico (recomendado)', pin: 0.10, pout: 0.50 },
+    { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5', note: 'más preciso para corregir; cuesta más' }
+  ],
+  msgs: [], busy: false, ctrl: null, map: {}, scope: null
+};
+
+/* ---------- Clave, ajustes y consumo (fuera de db) ---------- */
+function iaKey() { try { return localStorage.getItem(IA.KEY) || ''; } catch (e) { return ''; } }
+function iaSetKey(k) { try { if (k) localStorage.setItem(IA.KEY, k); else localStorage.removeItem(IA.KEY); } catch (e) { } }
+function iaCfg() {
+  let c = {}; try { c = JSON.parse(localStorage.getItem(IA.CFG) || '{}') || {}; } catch (e) { }
+  if (!IA.MODELS.some(x => x.id === c.model)) c.model = IA.MODELS[0].id;
+  c.names = !!c.names;
+  return c;
+}
+function iaSaveCfg(c) { try { localStorage.setItem(IA.CFG, JSON.stringify(c)); } catch (e) { } }
+function iaMonth() { return todayISO().slice(0, 7); }
+function iaUsage() {
+  let u = {}; try { u = JSON.parse(localStorage.getItem(IA.USE) || '{}') || {}; } catch (e) { }
+  if (u.month !== iaMonth()) u = { month: iaMonth(), calls: 0, by: {} };
+  u.by = u.by || {};
+  return u;
+}
+function iaAddUsage(model, usage) {
+  if (!usage) return;
+  const u = iaUsage(), b = u.by[model] = u.by[model] || { in: 0, out: 0 };
+  b.in += usage.input_tokens || 0; b.out += usage.output_tokens || 0; u.calls++;
+  try { localStorage.setItem(IA.USE, JSON.stringify(u)); } catch (e) { }
+}
+function iaCostText() {
+  const u = iaUsage(); let usd = 0, known = true, tin = 0, tout = 0;
+  Object.entries(u.by).forEach(([id, b]) => {
+    tin += b.in; tout += b.out;
+    const mo = IA.MODELS.find(x => x.id === id);
+    if (mo && mo.pin != null) usd += b.in / 1e6 * mo.pin + b.out / 1e6 * mo.pout; else if (b.in || b.out) known = false;
+  });
+  const tk = n => n >= 1e6 ? (n / 1e6).toFixed(2) + ' M' : n >= 1e3 ? Math.round(n / 1e3) + ' mil' : String(n);
+  if (!u.calls) return 'Este mes todavía no has usado el asistente.';
+  return `Este mes: ${u.calls} consulta${u.calls === 1 ? '' : 's'} · ${tk(tin)} tokens enviados y ${tk(tout)} recibidos${known ? ` · aprox. US$${usd < 0.01 ? '0.01 o menos' : usd.toFixed(2)}` : ' · el costo exacto lo ves en tu cuenta de Anthropic'}.`;
+}
+
+/* ---------- Llamada a la API ---------- */
+function iaError(status, body) {
+  const msg = (body && body.error && body.error.message) || '';
+  let t;
+  if (status === 401) t = 'La clave de API no es válida. Revísala en Asistente › Ajustes.';
+  else if (status === 403) t = 'Tu clave no tiene permiso para usar este modelo.';
+  else if (/credit|balance|billing/i.test(msg)) t = 'Tu cuenta de Anthropic no tiene saldo. Recárgala en console.anthropic.com › Billing.';
+  else if (status === 429) t = 'Llegaste al límite de consultas por minuto. Espera un momento y vuelve a intentar.';
+  else if (status === 529 || status >= 500) t = 'El servicio de Claude está ocupado. Intenta de nuevo en un minuto.';
+  else if (status === 400) t = 'La solicitud no se aceptó' + (msg ? ': ' + msg : '.');
+  else if (status === 413) t = 'El archivo o el texto es demasiado grande. Usa uno más pequeño.';
+  else t = msg || 'No se pudo completar la consulta.';
+  const e = new Error(t); e.status = status; return e;
+}
+/**
+ * Envía una consulta a Claude. Con onText la respuesta llega por partes (streaming).
+ * Devuelve el texto completo.
+ */
+async function iaCall({ system, messages, max = 4000, onText, signal, model }) {
+  const key = iaKey();
+  if (!key) throw Object.assign(new Error('Primero agrega tu clave de API en Asistente › Ajustes.'), { nokey: true });
+  model = model || iaCfg().model;
+  let res;
+  try {
+    res = await fetch(IA.URL, {
+      method: 'POST', signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model, max_tokens: max, system, messages, stream: !!onText })
+    });
+  } catch (e) {
+    if (e.name === 'AbortError') throw e;
+    throw new Error(navigator.onLine === false ? 'No hay conexión a internet.' : 'No se pudo conectar con Claude. Revisa tu internet e intenta de nuevo.');
+  }
+  if (!res.ok) { let j = null; try { j = await res.json(); } catch (e) { } throw iaError(res.status, j); }
+  if (!onText) {
+    const j = await res.json(); iaAddUsage(model, j.usage);
+    return (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  }
+  const rd = res.body.getReader(), dec = new TextDecoder();
+  let buf = '', out = '';
+  const usage = { input_tokens: 0, output_tokens: 0 };
+  for (; ;) {
+    const { value, done } = await rd.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf('\n\n')) >= 0) {
+      const ev = buf.slice(0, i); buf = buf.slice(i + 2);
+      const line = ev.split('\n').find(l => l.startsWith('data:'));
+      if (!line) continue;
+      let d; try { d = JSON.parse(line.slice(5)); } catch (e) { continue; }
+      if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'text_delta') { out += d.delta.text; onText(out); }
+      else if (d.type === 'message_start' && d.message && d.message.usage) usage.input_tokens = d.message.usage.input_tokens || 0;
+      else if (d.type === 'message_delta' && d.usage) usage.output_tokens = d.usage.output_tokens || 0;
+      else if (d.type === 'error') throw iaError(0, d);
+    }
+  }
+  iaAddUsage(model, usage);
+  return out;
+}
+/** Saca el primer objeto JSON de un texto. */
+function iaJSON(raw) {
+  const s = String(raw || ''), a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a < 0 || b <= a) throw new Error('La respuesta no trae datos en el formato esperado.');
+  return JSON.parse(s.slice(a, b + 1));
+}
+
+/* ---------- Contexto de notas (con códigos en lugar de nombres) ---------- */
+function iaScopeMods(scope) {
+  const cm = state.view === 'module' ? curMod() : null;
+  if (scope === 'none') return [];
+  if (scope === 'mod' && cm) return [cm];
+  return db.modules.filter(m => m.students.length);
+}
+function iaCode(m, s, multi) { return (multi ? (modShort(m) || 'M').replace(/[^\p{L}\p{N}]/gu, '').toUpperCase().slice(0, 8) + '-' : '') + 'E' + s.num; }
+function iaContext(scope) {
+  const cfg = iaCfg(), mods = iaScopeMods(scope), multi = mods.length > 1, st = db.settings;
+  IA.map = {};
+  if (!mods.length) return 'No se enviaron datos de estudiantes en esta conversación.';
+  const months = typeof schoolMonths === 'function' ? schoolMonths() : [];
+  const out = [`Fecha de hoy: ${todayISO()}. Periodo del calendario escolar: P${calCurPer()}.`,
+    `Reglas de condición en módulos técnicos: aprobado con ${st.pass} o más, en riesgo de ${st.risk} a ${st.pass - 1}, reprobado bajo ${st.risk}.`];
+  mods.forEach(m => {
+    const res = moduleStats(m).res;
+    if (isAca(m)) {
+      out.push(`\n## Asignatura académica: ${modFull(m)}${m.course ? ' · ' + m.course : ''}`,
+        `Mínimo aprobatorio ${m.raPass}. Periodo en curso P${acaCurPer(m)}. Nota del periodo = puntos de sus criterios ÷ puntos posibles × 100; RP (recuperación) la sustituye si es mayor. PC = promedio de los periodos; C.F. = promedio de las competencias.`,
+        'Competencias: ' + m.ras.map((ra, i) => `C${i + 1} ${ra.name}`).join(' | '),
+        'Formato por estudiante: código | C.F. | condición | C1: P1/P2/P3/P4 (PC) … | asistencia | anecdotario');
+    } else {
+      out.push(`\n## Módulo técnico: ${modFull(m)}${m.course ? ' · ' + m.course : ''}`,
+        `Cada RA vale un % del total; cierre ${m.finalWeight}% (${m.finalLabel}). Logro mínimo de cada RA: ${m.raPass}%. Casillas vacías: ${m.blankMode === 'zero' ? 'cuentan como 0' : 'no cuentan (progreso)'}.`,
+        'RA: ' + m.ras.map((ra, i) => `RA${i + 1} (${fmtN(ra.w)}%) ${ra.name}`).join(' | '),
+        'Formato por estudiante: código | total | condición | RA1 % logrado … | cierre | asistencia | anecdotario');
+    }
+    allStudents(m).forEach(s => {
+      const r = res[m.students.indexOf(s)] || calcStudent(m, s), code = iaCode(m, s, multi);
+      const label = cfg.names ? `${code} ${s.name}` : code;
+      IA.map[code] = s.name;
+      let att = '';
+      try { const a = attStats(m, s, months); att = a.marked ? `asistencia ${Math.round(a.pct * 100)}% (A ${a.A}, T ${a.T}, E ${a.E})` : 'sin asistencia'; } catch (e) { }
+      const an = (m.anec || []).filter(e => e.sid === s.id), neg = an.filter(e => e.kind === 'neg').length, pos = an.filter(e => e.kind === 'pos').length;
+      const anTxt = an.length ? `anecdotario: ${neg} a mejorar, ${pos} positivas` : '';
+      const outTxt = s.out ? ' (retirado)' : '';
+      if (isAca(m)) {
+        const comps = r.ras.map((x, i) => `C${i + 1}: ${x.per.map(p => p.eff === null ? '-' : p.eff + (p.rp !== null ? 'RP' : '')).join('/')} (${x.pc === null ? '-' : x.pc})`).join(' ');
+        out.push(`${label}${outTxt} | ${r.n ? r.total : '-'} | ${statusOf(r).label} | ${comps} | ${att}${anTxt ? ' | ' + anTxt : ''}`);
+      } else {
+        const ras = r.ras.map((x, i) => `RA${i + 1} ${x.filled ? Math.round(x.pct * 100) + '%' : '-'}`).join(' ');
+        out.push(`${label}${outTxt} | ${fmtN(r2(r.total))} | ${statusOf(r).label} | ${ras} | cierre ${r.finalSet ? fmtN(r.fin) : '-'} | ${att}${anTxt ? ' | ' + anTxt : ''}`);
+      }
+    });
+  });
+  return out.join('\n');
+}
+function iaSystem(scope) {
+  const st = db.settings, cfg = iaCfg();
+  return `Eres el asistente de Praxis Pro, el programa de calificaciones de ${st.teacher ? 'el docente ' + st.teacher : 'un docente'}${st.school ? ' del ' + st.school : ''}, en República Dominicana (currículo del MINERD, educación técnico-profesional y académica).
+Ayudas con: analizar notas y asistencia, detectar estudiantes en riesgo, redactar avisos, planes de clase, rúbricas, comentarios del boletín y materiales.
+Reglas:
+- Responde en español dominicano neutro, claro y breve. Usa listas cortas y negritas solo cuando ayuden. Nada de relleno ni saludos largos.
+- Para hablar de notas usa SOLO los datos de abajo. Si falta un dato, dilo; nunca inventes notas ni asistencia.
+- ${cfg.names ? 'Los estudiantes aparecen con código y nombre.' : 'Los estudiantes aparecen como códigos (por ejemplo E3 o LEN-E3). Escríbelos exactamente así; el programa los cambia por el nombre en la pantalla del docente. No pidas los nombres.'}
+- Tú no cambias notas. Si el docente quiere registrar algo, dile en qué pestaña de Praxis Pro se hace.
+- Trata a los estudiantes con respeto: son menores de edad. En comentarios para familias, sé constructivo.
+
+DATOS
+${iaContext(scope)}`;
+}
+/** Cambia los nombres completos que escriba el docente por su código (si los nombres van ocultos). */
+function iaHideNames(txt) {
+  if (iaCfg().names) return txt;
+  const pairs = Object.entries(IA.map).sort((a, b) => b[1].length - a[1].length);
+  pairs.forEach(([code, name]) => { if (name && name.length > 3) txt = txt.replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), code); });
+  return txt;
+}
+/** Muestra el nombre real donde la respuesta trae un código. */
+function iaShowNames(html) {
+  const codes = Object.keys(IA.map).sort((a, b) => b.length - a.length);
+  if (!codes.length) return html;
+  const re = new RegExp('(^|[^\\p{L}\\p{N}-])(' + codes.map(c => c.replace(/[-]/g, '\\-')).join('|') + ')(?![\\p{N}])', 'gu');
+  return html.split(/(<[^>]*>)/).map(p => p[0] === '<' ? p : p.replace(re, (all, pre, c) => `${pre}<span class="ia-who" title="${c}">${esc(IA.map[c])}</span>`)).join('');
+}
+
+/* ---------- Texto con formato sencillo (markdown) ---------- */
+function iaMd(src) {
+  const lines = String(src || '').replace(/\r/g, '').split('\n');
+  const inl = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
+  let html = '', list = null, para = [], i = 0;
+  const flushP = () => { if (para.length) { html += `<p>${para.map(inl).join('<br>')}</p>`; para = []; } };
+  const flushL = () => { if (list) { html += `<${list.t}>${list.items.map(x => `<li>${inl(x)}</li>`).join('')}</${list.t}>`; list = null; } };
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^```/.test(l)) {
+      flushP(); flushL(); const code = []; i++;
+      while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]);
+      html += `<pre><code>${esc(code.join('\n'))}</code></pre>`; i++; continue;
+    }
+    if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+      flushP(); flushL();
+      const cells = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const head = cells(l); i += 2; const rows = [];
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) rows.push(cells(lines[i++]));
+      html += `<div class="ia-tw"><table><thead><tr>${head.map(c => `<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      continue;
+    }
+    let mt;
+    if ((mt = /^#{1,4}\s+(.*)/.exec(l))) { flushP(); flushL(); html += `<h4>${inl(mt[1])}</h4>`; }
+    else if ((mt = /^\s*[-*•]\s+(.*)/.exec(l))) { flushP(); if (!list || list.t !== 'ul') { flushL(); list = { t: 'ul', items: [] }; } list.items.push(mt[1]); }
+    else if ((mt = /^\s*\d+[.)]\s+(.*)/.exec(l))) { flushP(); if (!list || list.t !== 'ol') { flushL(); list = { t: 'ol', items: [] }; } list.items.push(mt[1]); }
+    else if (!l.trim()) { flushP(); flushL(); }
+    else { flushL(); para.push(l); }
+    i++;
+  }
+  flushP(); flushL();
+  return html;
+}
+
+/* ---------- Panel del asistente ---------- */
+function iaPanel() { return document.getElementById('iaPanel'); }
+function iaScopeDefault() { return state.view === 'module' && curMod() ? 'mod' : 'all'; }
+function iaToggle(force) {
+  let p = iaPanel();
+  const open = force !== undefined ? force : !(p && p.classList.contains('open'));
+  if (!open) { if (p) { p.classList.remove('open'); document.body.classList.remove('ia-on'); } return; }
+  if (!p) {
+    p = document.createElement('aside'); p.id = 'iaPanel'; p.className = 'ia-panel'; p.setAttribute('aria-label', 'Asistente');
+    document.body.appendChild(p);
+    p.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.stopPropagation(); iaToggle(false); }
+      if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'iaIn') { e.preventDefault(); iaSend(); }
+    });
+    p.addEventListener('input', e => { if (e.target.id === 'iaIn') iaGrow(e.target); });
+    p.addEventListener('change', e => { if (e.target.id === 'iaScope') { IA.scope = e.target.value; iaDraw(); } });
+  }
+  if (!IA.scope || (IA.scope === 'mod' && !(state.view === 'module' && curMod()))) IA.scope = iaScopeDefault();
+  iaDraw();
+  requestAnimationFrame(() => { p.classList.add('open'); document.body.classList.add('ia-on'); const t = p.querySelector('#iaIn'); if (t) t.focus(); });
+}
+function iaGrow(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 180) + 'px'; }
+function iaQuick() {
+  const m = state.view === 'module' ? curMod() : null, nm = m ? modFull(m) : 'mis módulos';
+  const q = [
+    ['ask', '¿Quiénes están en riesgo y por qué?', `¿Qué estudiantes${m ? '' : ' de cada módulo'} están en riesgo o reprobando, y qué les falta para aprobar? Ordénalos del más urgente al menos.`],
+    ['ask', 'Resumen del curso', `Haz un resumen corto de cómo va ${nm}: promedio, cuántos aprueban, qué RA o competencia está más baja y qué me recomiendas.`],
+    ['fill', 'Aviso para Mi aula', `Redacta un aviso breve y amable para mis estudiantes de ${nm} sobre: `],
+    ['fill', 'Plan de clase', `Prepara un plan de clase de 90 minutos para ${nm} (inicio, desarrollo y cierre, con actividades y evaluación) sobre el tema: `],
+    ['fill', 'Rúbrica', `Haz una rúbrica de 4 niveles (en tabla) para evaluar en ${nm}: `],
+    ['ask', 'Comentarios para el boletín', `Escribe un comentario corto (2 oraciones), respetuoso y constructivo para cada estudiante de ${nm}, según sus notas y asistencia. Usa una lista con el código de cada estudiante.`]
+  ];
+  if (m) q.push(['act', 'Crear una práctica de estudio', 'est'], ['act', 'Corregir un examen o tarea', 'grade']);
+  return q;
+}
+function iaDraw() {
+  const p = iaPanel(); if (!p) return;
+  const cfg = iaCfg(), hasKey = !!iaKey(), m = state.view === 'module' ? curMod() : null;
+  const scopes = [m ? ['mod', 'Este curso: ' + modShort(m)] : null, ['all', 'Todos mis cursos'], ['none', 'Sin datos de estudiantes']].filter(Boolean);
+  const log = IA.msgs.length ? IA.msgs.map((x, i) => iaMsgHTML(x, i)).join('') : `<div class="ia-hello">
+      <h3>¿En qué te ayudo${m ? ' con ' + esc(modShort(m)) : ''}?</h3>
+      <p>Pregunta por tus notas, pide un aviso, un plan de clase o una rúbrica, crea prácticas o corrige un examen. La IA sugiere; tú decides qué se guarda.</p>
+      ${hasKey ? '' : `<div class="ia-nokey"><p><b>Falta tu clave de API de Claude.</b> Se guarda solo en este navegador.</p><button class="btn btn-primary btn-sm" data-act="ia-settings">Agregar clave</button></div>`}
+      <div class="ia-chips">${iaQuick().map((q, i) => `<button class="ia-chip" data-act="ia-quick" data-i="${i}">${esc(q[1])}</button>`).join('')}</div></div>`;
+  p.innerHTML = `
+    <header class="ia-head">
+      <div class="ia-title"><b>Asistente</b><span>${esc((IA.MODELS.find(x => x.id === cfg.model) || {}).label || '')}</span></div>
+      <button class="ia-ic" data-act="ia-new" title="Nueva conversación" aria-label="Nueva conversación">${ICON.plus}</button>
+      <button class="ia-ic" data-act="ia-settings" title="Ajustes del asistente" aria-label="Ajustes del asistente">${glyphSvg('gear')}</button>
+      <button class="ia-ic" data-act="ia-close" title="Cerrar (Esc)" aria-label="Cerrar">✕</button>
+    </header>
+    <div class="ia-ctx"><label>Datos que ve:<select id="iaScope">${scopes.map(([v, l]) => `<option value="${v}" ${IA.scope === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+      <span class="ia-priv" title="${cfg.names ? 'Se envían los nombres de los estudiantes.' : 'Los nombres no salen de tu equipo: viajan como códigos y aquí se ven con el nombre.'}">${cfg.names ? 'Con nombres' : 'Nombres ocultos'}</span></div>
+    <div class="ia-log" id="iaLog" aria-live="polite">${log}</div>
+    <form class="ia-form" onsubmit="return false">
+      <textarea id="iaIn" rows="1" title="Enter envía · Shift+Enter cambia de línea" placeholder="${hasKey ? 'Escribe tu pregunta…' : 'Agrega tu clave en Ajustes para empezar'}" ${hasKey ? '' : 'disabled'}></textarea>
+      ${IA.busy ? `<button class="btn btn-secondary ia-send" type="button" data-act="ia-stop">Detener</button>` : `<button class="btn btn-primary ia-send" type="button" data-act="ia-send" ${hasKey ? '' : 'disabled'}>Enviar</button>`}
+    </form>`;
+  const lg = p.querySelector('#iaLog'); lg.scrollTop = lg.scrollHeight;
+}
+function iaMsgHTML(x, i) {
+  if (x.role === 'user') return `<div class="ia-m ia-u"><div class="ia-b">${esc(x.show || x.content).replace(/\n/g, '<br>')}</div></div>`;
+  const body = x.err ? `<p class="ia-err">${esc(x.err)}</p>` : x.content ? iaShowNames(iaMd(x.content)) : '<p class="ia-wait"><i></i><i></i><i></i></p>';
+  return `<div class="ia-m ia-a" data-i="${i}"><div class="ia-b">${body}</div>${x.content && !x.live ? `<div class="ia-tools"><button class="ia-t" data-act="ia-copy" data-i="${i}">Copiar</button></div>` : ''}</div>`;
+}
+function iaRedrawLast() {
+  const p = iaPanel(); if (!p) return;
+  const i = IA.msgs.length - 1, el = p.querySelector(`.ia-m[data-i="${i}"]`), lg = p.querySelector('#iaLog');
+  if (!el) return iaDraw();
+  const near = lg.scrollHeight - lg.scrollTop - lg.clientHeight < 80;
+  el.outerHTML = iaMsgHTML(IA.msgs[i], i);
+  if (near) lg.scrollTop = lg.scrollHeight;
+}
+async function iaSend(text) {
+  const p = iaPanel(), ta = p && p.querySelector('#iaIn');
+  text = (text != null ? text : ta ? ta.value : '').trim();
+  if (!text || IA.busy) return;
+  if (!iaKey()) return iaSettingsDialog();
+  const system = iaSystem(IA.scope);           // arma IA.map antes de ocultar nombres
+  IA.msgs.push({ role: 'user', content: iaHideNames(text), show: text });
+  const a = { role: 'assistant', content: '', live: true }; IA.msgs.push(a);
+  IA.busy = true; IA.ctrl = new AbortController(); iaDraw();
+  const hist = IA.msgs.filter(x => !x.err && x !== a && (x.role === 'user' || x.content)).slice(-14).map(x => ({ role: x.role, content: x.content }));
+  let tick = 0;
+  try {
+    await iaCall({
+      system, messages: hist, max: 4000, signal: IA.ctrl.signal,
+      onText: t => { a.content = t; const now = performance.now(); if (now - tick > 60) { tick = now; iaRedrawLast(); } }
+    });
+  } catch (e) {
+    if (e.name === 'AbortError') { if (!a.content) a.err = 'Detenido.'; }
+    else a.err = e.message;
+  }
+  a.live = false; IA.busy = false; IA.ctrl = null;
+  iaDraw();
+  const t2 = iaPanel() && iaPanel().querySelector('#iaIn'); if (t2) t2.focus();
+}
+
+/* ---------- Ajustes del asistente ---------- */
+function iaSettingsDialog() {
+  const cfg = iaCfg(), has = !!iaKey();
+  openModal({
+    title: 'Asistente con IA', icon: '⚙', wide: true, sub: 'Usa Claude, de Anthropic, con tu propia clave. Pagas solo lo que uses, directo a Anthropic.',
+    body: `<label class="field">Clave de API de Claude
+        <input type="password" id="iaK" autocomplete="off" spellcheck="false" placeholder="${has ? 'Ya hay una clave guardada. Escribe otra para cambiarla.' : 'Empieza con sk-ant-…'}">
+        <small>Se guarda solo en este navegador. No va en los respaldos, ni en la nube, ni en Mi aula. En otro equipo tendrás que agregarla de nuevo.</small></label>
+      <details class="ia-how"><summary>Cómo conseguir la clave</summary><ol>
+        <li>Entra a <b>console.anthropic.com</b> con tu cuenta.</li>
+        <li>En <b>Billing</b>, agrega saldo (por ejemplo US$5) y pon un límite de gasto mensual.</li>
+        <li>En <b>API Keys</b>, pulsa <b>Create Key</b>, ponle un nombre (Praxis Pro) y cópiala.</li>
+        <li>Pégala aquí y pulsa <b>Probar y guardar</b>.</li></ol>
+        <p class="small muted">La clave es como una contraseña: no la compartas ni la pegues en otros lugares.</p></details>
+      <div class="form-grid">
+        <label class="field">Modelo<select id="iaM">${IA.MODELS.map(x => `<option value="${x.id}" ${cfg.model === x.id ? 'selected' : ''}>${esc(x.label)} · ${esc(x.note)}</option>`).join('')}</select></label>
+        <label class="field">Nombres de los estudiantes<select id="iaN"><option value="0" ${cfg.names ? '' : 'selected'}>Ocultos: viajan como códigos (recomendado)</option><option value="1" ${cfg.names ? 'selected' : ''}>Enviar los nombres</option></select>
+          <small>Con nombres ocultos, igual los ves en las respuestas.</small></label>
+      </div>
+      <p class="small muted" id="iaUse">${esc(iaCostText())}</p>
+      <p class="small" id="iaTestMsg" role="status"></p>`,
+    actions: [
+      ...(has ? [{ label: 'Quitar la clave', cls: 'btn-ghost', onClick: (ov, close) => { confirmBox('Quitar la clave', 'El asistente dejará de funcionar en este navegador hasta que agregues una clave otra vez.', 'Quitar', () => { iaSetKey(''); close(); iaDraw(); toast('Clave quitada de este navegador.', 'ok'); }); return false; } }] : []),
+      { label: 'Cancelar' },
+      {
+        label: 'Probar y guardar', cls: 'btn-primary', onClick: (ov, close) => {
+          const k = ov.querySelector('#iaK').value.trim(), c = { model: ov.querySelector('#iaM').value, names: ov.querySelector('#iaN').value === '1' };
+          const msg = ov.querySelector('#iaTestMsg');
+          if (!k && !has) { msg.textContent = 'Pega tu clave de API.'; msg.className = 'small ia-err'; return false; }
+          if (k && !/^sk-ant-/.test(k)) { msg.textContent = 'Esa no parece una clave de Claude: debe empezar con sk-ant-.'; msg.className = 'small ia-err'; return false; }
+          const old = iaKey(); if (k) iaSetKey(k);
+          iaSaveCfg(c); msg.textContent = 'Probando la conexión…'; msg.className = 'small muted';
+          const btns = ov.querySelectorAll('.modal-foot button'); btns.forEach(b => { b.disabled = true; });
+          iaCall({ system: 'Responde solo con la palabra: listo', messages: [{ role: 'user', content: 'Prueba' }], max: 10, model: c.model })
+            .then(() => { close(); iaDraw(); toast('Asistente listo. Ya puedes usarlo.', 'ok'); })
+            .catch(e => { if (k) iaSetKey(old); msg.textContent = e.message; msg.className = 'small ia-err'; btns.forEach(b => { b.disabled = false; }); });
+          return false;
+        }
+      }]
+  });
+}
+
+/* ---------- Corregir con IA (sugiere; el docente confirma) ---------- */
+function iaActOptions(m) {
+  const o = [];
+  m.ras.forEach((ra, i) => ra.cats.forEach(c => {
+    for (let k = 0; k < c.count; k++) {
+      const an = c.acts && c.acts[k] && c.acts[k].n;
+      o.push({ v: `${ra.id}|${c.id}|${k}`, max: c.max, l: `${raL(m, i)}${isAca(m) ? ' · P' + c.per : ''} · ${c.label} ${c.count > 1 ? k + 1 : ''}${an ? ' – ' + an : ''} (/${fmtN(c.max)})` });
+    }
+  }));
+  return o;
+}
+function iaFileToPart(f) {
+  return new Promise((ok, no) => {
+    if (f.size > 8 * 1024 * 1024) return no(new Error(`«${f.name}» pesa más de 8 MB.`));
+    const r = new FileReader();
+    r.onload = () => {
+      const data = String(r.result).split(',')[1];
+      if (f.type === 'application/pdf') ok({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data } });
+      else if (/^image\/(png|jpeg|gif|webp)$/.test(f.type)) ok({ type: 'image', source: { type: 'base64', media_type: f.type, data } });
+      else no(new Error(`«${f.name}»: usa fotos (JPG o PNG) o PDF.`));
+    };
+    r.onerror = () => no(new Error('No se pudo leer ' + f.name));
+    r.readAsDataURL(f);
+  });
+}
+function iaGradeDialog(m) {
+  m = m || curMod();
+  if (!m) return toast('Abre un módulo o asignatura para corregir.', 'error');
+  if (!iaKey()) return iaSettingsDialog();
+  const stus = allStudents(m).filter(s => !s.out), acts = iaActOptions(m);
+  if (!stus.length) return toast('Este curso no tiene estudiantes.', 'error');
+  let result = null;
+  openModal({
+    title: 'Corregir con IA', icon: '✍', xl: true, sub: 'La IA propone una nota con su justificación. Tú la revisas y decides si se guarda.',
+    body: `<div class="form-grid">
+        <label class="field">Estudiante<select id="gS">${stus.map(s => `<option value="${s.id}">${s.num}. ${esc(s.name)}</option>`).join('')}</select></label>
+        <label class="field">Dónde va la nota<select id="gA">${acts.map(a => `<option value="${a.v}">${esc(a.l)}</option>`).join('')}</select></label>
+      </div>
+      <label class="field">Clave de respuestas o rúbrica<textarea id="gK" rows="5" placeholder="Ej.: 1) b · 2) Verdadero · 3) Un algoritmo es una secuencia finita de pasos… (2 puntos: menciona finita y ordenada)&#10;Indica cuánto vale cada pregunta."></textarea></label>
+      <label class="field">Respuestas del estudiante<textarea id="gR" rows="5" placeholder="Pega aquí sus respuestas, o adjunta fotos o el PDF del examen abajo."></textarea></label>
+      <label class="field">Fotos o PDF del examen (opcional)<input type="file" id="gF" accept="image/png,image/jpeg,image/webp,application/pdf" multiple>
+        <small>Para cuidar la privacidad, el nombre del estudiante no se envía. Si la foto lo muestra, puedes taparlo.</small></label>
+      <label class="check"><input type="checkbox" id="gStrict"> Ser estricto: sin puntos parciales</label>
+      <div id="gOut" class="ia-grade" aria-live="polite"></div>`,
+    actions: [{ label: 'Cerrar' }, {
+      label: 'Corregir', cls: 'btn-secondary', onClick: ov => { run(ov); return false; }
+    }, {
+      label: 'Guardar nota', cls: 'btn-primary', onClick: (ov, close) => {
+        if (!result) { toast('Primero pulsa «Corregir».', 'error'); return false; }
+        const v = parseNum(ov.querySelector('#gV').value), [raId, catId, k] = ov.querySelector('#gA').value.split('|');
+        const ra = findRa(m, raId), cat = ra && findCat(ra, catId), s = m.students.find(x => x.id === ov.querySelector('#gS').value);
+        if (!cat || !s) return false;
+        if (!isNum(v) || v < 0 || v > cat.max) { toast(`La nota debe estar entre 0 y ${fmtN(cat.max)}.`, 'error'); return false; }
+        const prev = getGrade(s, raId, catId, +k);
+        const save = () => { setGrade(s, raId, catId, +k, r2(v)); persist(); render(); close(); toast(`Nota guardada: ${s.name}, ${fmtN(r2(v))}/${fmtN(cat.max)}.`, 'ok', 3500); };
+        confirmBox('Guardar nota', `${s.name}: ${fmtN(r2(v))} de ${fmtN(cat.max)} en «${ov.querySelector('#gA').selectedOptions[0].textContent.trim()}».${isNum(prev) ? ` Reemplaza la nota actual (${fmtN(prev)}).` : ''}`, 'Guardar', save, { danger: isNum(prev) });
+        return false;
+      }
+    }],
+    onOpen: ov => {
+      ov.querySelector('#gA').addEventListener('change', () => { if (result) show(ov); });
+    }
+  });
+  const show = ov => {
+    const r = result, cat = (() => { const [a, c] = ov.querySelector('#gA').value.split('|'); const ra = findRa(m, a); return ra && findCat(ra, c); })();
+    const max = cat ? cat.max : 10, tot = +r.puntos || 0, tmax = +r.max || 0;
+    const sug = tmax ? Math.round(tot / tmax * max * 10) / 10 : 0;
+    ov.querySelector('#gOut').innerHTML = `<div class="ia-gtab"><table><thead><tr><th>Pregunta</th><th>Puntos</th><th>Justificación</th></tr></thead><tbody>
+      ${(r.preguntas || []).map(q => `<tr class="${q.correcta === false ? 'bad' : q.correcta === true ? 'ok' : ''}"><td>${esc(String(q.n || ''))}</td><td class="num">${fmtN(+q.puntos || 0)}/${fmtN(+q.max || 0)}</td><td>${esc(q.justificacion || '')}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="ia-gsum"><div><span>Puntos</span><b>${fmtN(tot)} de ${fmtN(tmax)}</b></div>
+        <label><span>Nota sugerida sobre ${fmtN(max)}</span><input type="text" id="gV" inputmode="decimal" value="${fmtN(sug)}"></label></div>
+      ${r.comentario ? `<p class="ia-gcom"><b>Comentario para el estudiante:</b> ${esc(r.comentario)}</p>` : ''}
+      <p class="small muted">Revisa cada justificación. Puedes cambiar la nota antes de guardarla.</p>`;
+  };
+  const run = async ov => {
+    const key = ov.querySelector('#gK').value.trim(), ans = ov.querySelector('#gR').value.trim(), files = [...ov.querySelector('#gF').files];
+    const out = ov.querySelector('#gOut');
+    if (!key) { toast('Escribe la clave de respuestas o la rúbrica.', 'error'); return; }
+    if (!ans && !files.length) { toast('Pega las respuestas o adjunta el examen.', 'error'); return; }
+    let parts = [];
+    try { parts = await Promise.all(files.map(iaFileToPart)); } catch (e) { toast(e.message, 'error', 5000); return; }
+    out.innerHTML = '<p class="ia-wait"><i></i><i></i><i></i> Corrigiendo…</p>';
+    ov.querySelectorAll('.modal-foot button').forEach(b => { b.disabled = true; });
+    const strict = ov.querySelector('#gStrict').checked;
+    const prompt = `Corrige este examen o tarea de ${modFull(m)}${m.course ? ' (' + m.course + ')' : ''}.
+CLAVE O RÚBRICA DEL DOCENTE:
+"""
+${key}
+"""
+${ans ? `RESPUESTAS DEL ESTUDIANTE:\n"""\n${ans}\n"""` : 'Las respuestas del estudiante están en los archivos adjuntos.'}
+Instrucciones: compara cada respuesta con la clave. ${strict ? 'No des puntos parciales.' : 'Da puntos parciales cuando la respuesta sea correcta en parte, y explica por qué.'} Si la clave no dice cuánto vale cada pregunta, reparte los puntos por igual sobre 10. Si algo es ilegible, dilo en la justificación y da 0 en esa pregunta.
+Responde SOLO con JSON válido, sin texto antes ni después:
+{"preguntas":[{"n":"1","puntos":2,"max":2,"correcta":true,"justificacion":"…"}],"puntos":8,"max":10,"comentario":"comentario breve y constructivo para el estudiante"}`;
+    try {
+      const txt = await iaCall({ system: 'Eres un docente dominicano justo y cuidadoso que corrige exámenes. Escribes en español claro.', messages: [{ role: 'user', content: [...parts, { type: 'text', text: prompt }] }], max: 4000 });
+      result = iaJSON(txt);
+      if (!Array.isArray(result.preguntas)) throw new Error('La respuesta no trae la lista de preguntas.');
+      if (!isNum(+result.max) || !+result.max) result.max = result.preguntas.reduce((a, q) => a + (+q.max || 0), 0);
+      if (!isNum(+result.puntos)) result.puntos = result.preguntas.reduce((a, q) => a + (+q.puntos || 0), 0);
+      show(ov); out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) { result = null; out.innerHTML = `<p class="ia-err">${esc(e.message)}</p>`; }
+    ov.querySelectorAll('.modal-foot button').forEach(b => { b.disabled = false; });
+  };
+}
+
+/* ---------- Crear práctica directo con Claude (desde «Crear práctica con IA») ---------- */
+async function iaMakePractice(ov, m, promptTxt) {
+  const btn = ov.querySelector('#eaClaude'), resp = ov.querySelector('#eaResp'), st = ov.querySelector('#eaStat');
+  btn.disabled = true; st.textContent = 'Creando la práctica…';
+  try {
+    const txt = await iaCall({
+      system: 'Preparas materiales de estudio para estudiantes dominicanos. Respondes solo con el JSON pedido.',
+      messages: [{ role: 'user', content: promptTxt }], max: 16000,
+      onText: t => { st.textContent = `Escribiendo… ${Math.round(t.length / 100) / 10} mil caracteres`; }
+    });
+    resp.value = txt; st.textContent = 'Listo. Creando la práctica…';
+    const b = [...ov.querySelectorAll('.modal-foot .btn-primary')].pop(); if (b) b.click();
+  } catch (e) { st.textContent = e.message; st.className = 'small ia-err'; }
+  btn.disabled = false;
+}
+
+Object.assign(ACTIONS, {
+  ia: () => iaToggle(),
+  'ia-close': () => iaToggle(false),
+  'ia-settings': () => iaSettingsDialog(),
+  'ia-send': () => iaSend(),
+  'ia-stop': () => { if (IA.ctrl) IA.ctrl.abort(); },
+  'ia-new': () => { if (IA.ctrl) IA.ctrl.abort(); IA.msgs = []; IA.busy = false; iaDraw(); },
+  'ia-copy': el => {
+    const x = IA.msgs[+el.dataset.i]; if (!x) return;
+    let t = x.content; Object.entries(IA.map).forEach(([c, n]) => { t = t.replace(new RegExp('(^|[^\\p{L}\\p{N}-])' + c.replace(/-/g, '\\-') + '(?![\\p{N}])', 'gu'), '$1' + n); });
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copiado.', 'ok')).catch(() => toast('No se pudo copiar.', 'error'));
+  },
+  'ia-quick': el => {
+    const q = iaQuick()[+el.dataset.i]; if (!q) return;
+    if (q[0] === 'act') { if (q[2] === 'est') { iaToggle(false); state.tab = 'estudio'; render(); estAIDialog(curMod()); } else iaGradeDialog(); return; }
+    if (!iaKey()) return iaSettingsDialog();
+    if (q[0] === 'ask') return iaSend(q[2]);
+    const t = iaPanel().querySelector('#iaIn'); t.value = q[2]; iaGrow(t); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  },
+  'ia-grade': () => iaGradeDialog()
+});
 
 </script>
 </body>

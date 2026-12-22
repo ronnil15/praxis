@@ -9,7 +9,7 @@
 <title>Aula</title>
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--btn:#4f46e5;--btn-h:#4338ca;--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--ink2:#334155;--mut:#64748b;--line:#e3e8f0;--pri:#4f46e5;--pri2:#eef2ff;--ok:#15803d;--okb:#dcfce7;--bad:#b91c1c;--badb:#fee2e2;--warn:#b45309;--warnb:#fef3c7;--r:16px;--sh:0 1px 2px rgba(15,23,42,.04),0 6px 20px -10px rgba(15,23,42,.15);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--btn:#6366f1;--btn-h:#818cf8;--bg:#0a0f1c;--card:#111827;--ink:#e5e7eb;--ink2:#cbd5e1;--mut:#94a3b8;--line:#1f2a3d;--pri:#a5b4fc;--pri2:#1e1b4b;--okb:#052e16;--badb:#3f0d0d;--warnb:#3a2005;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--sh:0 8px 24px -14px rgba(0,0,0,.7);color-scheme:dark}}
@@ -24,7 +24,7 @@ svg.i{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:8px;font-size:13px;color:#cbd5e1;font-weight:600;letter-spacing:.2px}
 .brand i{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-style:normal}
-.kind{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#c7d2fe}
+.kind{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.7px;color:#c7d2fe}
 .hero h1{font-size:25px;line-height:1.2;margin:8px 0 6px;letter-spacing:-.4px}
 .hero p{margin:0;color:#94a3b8;font-size:14px}
 main{max-width:680px;margin:-46px auto 0;padding:0 16px 130px;position:relative;z-index:2}
@@ -34,7 +34,7 @@ h2{font-size:19px;margin:0 0 4px;letter-spacing:-.2px}
 label.f{display:block;font-weight:600;font-size:13px;margin:16px 0 6px;color:var(--ink2)}
 input[type=text],input[type=number],input[type=password],textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
 input:focus,textarea:focus{border-color:var(--btn);background:var(--card);box-shadow:0 0 0 4px var(--pri2)}
-.code-in,.pin-in{text-transform:uppercase;letter-spacing:.3em;font-weight:700;font-size:21px;text-align:center;font-family:ui-monospace,Menlo,monospace}
+.code-in,.pin-in{letter-spacing:.3em;font-weight:700;font-size:21px;text-align:center;font-family:ui-monospace,Menlo,monospace}
 .row{display:grid;grid-template-columns:104px 1fr;gap:10px}
 button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px 18px;font-weight:600;-webkit-tap-highlight-color:transparent}
 .btn{background:var(--btn);color:#fff;width:100%;font-size:16px;margin-top:18px;transition:background .15s,transform .1s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -98,7 +98,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px 18px
 @property --p{syntax:'<number>';inherits:false;initial-value:0}
 .ring b{font-size:22px}
 .res-h .big{font-size:28px;font-weight:800;letter-spacing:-.5px}
-.pill{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:3px 10px;border-radius:99px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;padding:3px 10px;border-radius:99px}
 .pill.ok{background:var(--okb);color:var(--ok)}.pill.mid{background:var(--warnb);color:var(--warn)}.pill.bad{background:var(--badb);color:var(--bad)}
 .det{margin-top:16px;display:grid;gap:8px}
 .det .d{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
@@ -198,6 +198,11 @@ html.embed .timer{font-size:15.5px;padding:6px 11px}
 .q .n span{white-space:nowrap;flex:none}.q .n em{min-width:0}
 @media (max-width:560px){body.exam .foot{padding:8px 8px 8px 14px;border-radius:16px;bottom:calc(8px + env(safe-area-inset-bottom))}html.embed body.exam .foot{bottom:8px}.foot .in{gap:10px}.foot .btn{min-height:48px;flex:0 0 auto;padding:12px 20px}.saved{flex:1;font-size:11.5px}.ex-sum{padding:16px}.ex-nav button{min-width:36px;height:36px}}
 @media (max-height:500px){body.exam .foot{padding-top:6px;padding-bottom:6px}.foot .btn{min-height:42px}.bar{padding-top:6px;padding-bottom:6px}}
+
+/* v48 · identidad «registro de grado» */
+:root{--btn:#1d4e89;--btn-h:#173f70;--pri:#1d4e89;--pri2:#e9f1fa;--bg:#edf0f3;--ink:#142033;--ink2:#3a4658;--mut:#5f6b7c;--line:#d9dfe6}
+body{font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif !important;font-feature-settings:"tnum" 1}
+h1,h2,h3{font-family:"Public Sans",system-ui,sans-serif !important}
 </style>
 <script>!function(){try{var t=localStorage.getItem("praxisAulaTheme");"dark"!==t&&"light"!==t||document.documentElement.setAttribute("data-theme",t)}catch(t){}}();
 </script>
