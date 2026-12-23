@@ -3172,6 +3172,120 @@ tr.today .hor-day { background: var(--mark); color: var(--ink); }
 .est-paste summary { cursor: pointer; font-size: .85rem; color: var(--muted); font-weight: 600; }
 .est-paste textarea { margin-top: .4rem; width: 100%; }
 @media (max-width: 640px) { .est-img { flex-direction: column; } .est-hrow { grid-template-columns: 1fr 60px 38px; } }
+/* =========================================================
+   v53 · Barra superior y pestañas: se acomoda sola, nada se sale
+   Estética: tinta profunda, línea de luz inferior, píldora activa.
+   ========================================================= */
+.navbar { background: linear-gradient(180deg, #13243b 0%, #102036 100%); border-bottom: 0; box-shadow: 0 1px 0 rgba(255,255,255,.05), 0 10px 24px -18px rgba(0,0,0,.6); }
+.navbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(127,176,232,.45) 22%, rgba(246,213,92,.55) 50%, rgba(127,176,232,.45) 78%, transparent 100%); pointer-events: none; }
+:root[data-theme="dark"] .navbar { background: linear-gradient(180deg, #0b1626 0%, #0a1422 100%); }
+.navbar .nav-inner { max-width: 1680px; padding: .55rem clamp(.6rem, 2vw, 1.4rem); gap: clamp(.5rem, 1.4vw, 1.2rem); overflow: hidden; }
+.navbar .brand { flex: none; min-width: 0; gap: 10px; }
+.navbar .logo { width: 38px; height: 38px; border-radius: 11px; font-size: 1.15rem; box-shadow: 0 0 0 1px rgba(246,213,92,.35), 0 6px 18px -8px rgba(246,213,92,.55); }
+.navbar .app-name { font-size: 1.02rem; letter-spacing: -.01em; }
+.navbar .app-sub { display: block; }
+.navbar .nav-actions { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: .3rem; }
+.navbar .nav-status { display: flex; align-items: center; gap: .3rem; margin-right: auto; padding-left: .3rem; flex: none; }
+.navbar .nav-main { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.06); flex: none; }
+.navbar .nav-utils { display: flex; align-items: center; gap: 2px; flex: none; }
+.navbar .nav-sep { width: 1px; height: 22px; background: rgba(255,255,255,.12); margin: 0 .2rem; flex: none; }
+.navbar .nav-btn { flex: none; height: 36px; min-height: 36px; padding: 0 .65rem; gap: .4rem; border-radius: 9px; font-size: .84rem; font-weight: 600; color: #b9c7d9; background: transparent; border: 1px solid transparent; }
+.navbar .nav-btn .lbl { display: inline; }
+.navbar .nav-btn svg.i { width: 18px; height: 18px; }
+.navbar .nav-btn:hover { color: #fff; background: rgba(255,255,255,.08); }
+.navbar .nav-btn:focus-visible { outline: 2px solid #7fb0e8; outline-offset: 1px; }
+.navbar .nav-main .nav-btn.active { color: #14263d; background: #f6d55c; box-shadow: 0 4px 14px -6px rgba(246,213,92,.7); }
+.navbar .nav-main .nav-btn.active:hover { background: #f8dd78; }
+.navbar .nav-utils .nav-btn, .navbar .nav-notes, .navbar .nav-bell, .navbar .nav-more { width: 36px; padding: 0; justify-content: center; }
+.navbar .nav-utils .nav-btn .lbl { display: none; }
+.navbar .nav-ia { color: #e8f0fa; background: linear-gradient(135deg, rgba(127,176,232,.22), rgba(127,176,232,.08)); border-color: rgba(127,176,232,.3); }
+.navbar .nav-ia:hover { background: linear-gradient(135deg, rgba(127,176,232,.32), rgba(127,176,232,.14)); }
+.navbar .nav-bell { position: relative; overflow: visible; }
+.navbar .nav-bell .nav-badge, .navbar .nav-notes .nav-badge { position: absolute; top: 1px; right: 0; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; font-size: .64rem; line-height: 17px; box-shadow: 0 0 0 2px #13243b; transform: none; }
+.navbar .save-state, .navbar .cloud-state { height: 28px; min-width: 0; padding: 0 .65rem; font-size: .74rem; font-weight: 600; border-radius: 99px; gap: .35rem; white-space: nowrap; }
+.navbar .save-state.save-ok { background: rgba(31,122,77,.18); color: #7ee2ad; box-shadow: inset 0 0 0 1px rgba(126,226,173,.2); }
+.navbar .save-state::before { box-shadow: 0 0 8px currentColor; }
+.navbar .cloud-state { background: rgba(127,176,232,.14); color: #a9c8ee; box-shadow: inset 0 0 0 1px rgba(127,176,232,.22); }
+.navbar .nav-more { display: none; }
+/* Nivel 1: estado como punto y sin subtítulo */
+.navbar[data-fit="1"] .app-sub, .navbar[data-fit="2"] .app-sub, .navbar[data-fit="3"] .app-sub, .navbar[data-fit="4"] .app-sub { display: none; }
+.navbar[data-fit="1"] .save-state, .navbar[data-fit="2"] .save-state, .navbar[data-fit="3"] .save-state, .navbar[data-fit="4"] .save-state { font-size: 0; gap: 0; width: 28px; padding: 0; justify-content: center; }
+.navbar[data-fit="1"] .cloud-state, .navbar[data-fit="2"] .cloud-state, .navbar[data-fit="3"] .cloud-state, .navbar[data-fit="4"] .cloud-state { font-size: 0; width: 28px; padding: 0; justify-content: center; }
+.navbar[data-fit] .cloud-state::first-letter { font-size: 0; }
+.navbar[data-fit="1"] .cloud-state::before, .navbar[data-fit="2"] .cloud-state::before, .navbar[data-fit="3"] .cloud-state::before, .navbar[data-fit="4"] .cloud-state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+/* Nivel 2: solo la sección abierta lleva nombre */
+.navbar[data-fit="2"] .nav-main .nav-btn:not(.active) .lbl, .navbar[data-fit="3"] .nav-main .nav-btn .lbl, .navbar[data-fit="4"] .nav-main .nav-btn .lbl { display: none; }
+.navbar[data-fit="2"] .nav-main .nav-btn:not(.active), .navbar[data-fit="3"] .nav-main .nav-btn, .navbar[data-fit="4"] .nav-main .nav-btn { width: 36px; padding: 0; justify-content: center; }
+/* Nivel 3: utilidades al menú «Más»; nivel 4: también el nombre del asistente y la marca */
+.navbar[data-fit="3"] .nav-utils, .navbar[data-fit="4"] .nav-utils, .navbar[data-fit="3"] .nav-sep, .navbar[data-fit="4"] .nav-sep { display: none; }
+.navbar[data-fit="3"] .nav-more, .navbar[data-fit="4"] .nav-more { display: inline-flex; }
+.navbar[data-fit="4"] .nav-ia .lbl, .navbar[data-fit="4"] .app-name { display: none; }
+.navbar[data-fit="4"] .nav-ia { width: 36px; padding: 0; justify-content: center; }
+/* Celular: secciones en la barra de pestañas de abajo */
+.tabbar { display: none; }
+@media (max-width: 640px) {
+  .navbar .nav-main, .navbar .nav-inner .nav-ia, .navbar .nav-sep { display: none !important; }
+  .navbar .nav-utils { display: none; }
+  .navbar .nav-more { display: inline-flex; }
+  .navbar .app-name { display: inline; }
+  .navbar .app-sub { display: none; }
+  .navbar .nav-inner { padding: .45rem .7rem; }
+  .navbar .logo { width: 34px; height: 34px; }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: rgba(16,32,54,.94); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-top: 1px solid rgba(255,255,255,.08); box-shadow: 0 -12px 28px -18px rgba(0,0,0,.6); }
+  .tabbar .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 52px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #93a6bf; font-size: .66rem; font-weight: 600; min-height: 0; }
+  .tabbar .nav-btn svg.i { width: 22px; height: 22px; transition: transform .2s cubic-bezier(.2,.9,.25,1.2); }
+  .tabbar .nav-btn .lbl { display: block !important; line-height: 1.1; }
+  .tabbar .nav-btn.active { color: #f6d55c; }
+  .tabbar .nav-btn.active svg.i { transform: translateY(-2px) scale(1.06); filter: drop-shadow(0 4px 8px rgba(246,213,92,.45)); }
+  .tabbar .nav-btn:active { background: rgba(255,255,255,.06); }
+  .tabbar .tab-ia { color: #a9c8ee; }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .footer { margin-bottom: 0; }
+  #toasts { bottom: auto; }
+  body.ia-on .tabbar { display: none; }
+}
+@media (max-width: 360px) { .navbar .app-name { display: none; } }
+:root[data-motion-off] .tabbar .nav-btn svg.i { transition: none; }
+@media (max-width: 640px) {
+  .navbar .brand > div:last-child { display: block; }
+  .navbar .save-state, .navbar .cloud-state { font-size: 0 !important; gap: 0; width: 28px; padding: 0; justify-content: center; }
+  .navbar .cloud-state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .navbar .nav-status { margin-right: auto; }
+}
+/* ---------- v53 · Paneles, pestañas del celular y acabado general ---------- */
+.sn-search { flex: none !important; max-width: none !important; min-width: 0; }
+.tabbar .nav-btn.active { background: rgba(246,213,92,.1) !important; border: 0 !important; box-shadow: none !important; }
+.tabbar .nav-btn { border: 0 !important; }
+/* Paneles laterales (notificaciones y notas): vidrio sobrio, encabezado claro */
+.tray { border-left: 1px solid var(--border); box-shadow: -24px 0 48px -28px rgba(15,30,55,.45); }
+.tray-h { padding-top: .9rem; }
+@media (max-width: 640px) { .tray { padding-bottom: env(safe-area-inset-bottom); } }
+/* Superficies: bordes finos, radios por jerarquía, sombras que apenas se notan */
+.card { border-radius: 14px; border-color: var(--border); }
+.stat, .mod-card, .est-res-kpis > div { border-radius: 12px; }
+.btn { border-radius: 10px; }
+.btn-primary { background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 92%, #fff) 0%, var(--primary) 100%); box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 6px 16px -10px color-mix(in srgb, var(--primary) 80%, transparent); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(1px); }
+/* Encabezado del módulo: título con su marca y pestañas con resaltador */
+.mod-head h1, .page-head h1 { letter-spacing: -.02em; }
+.tabs { border-bottom-color: var(--border); }
+/* Campos con foco visible y suave */
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); border-color: var(--primary); }
+/* Barras de desplazamiento finas */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 20%, transparent); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+/* Fondo de la página con un brillo muy leve arriba (toque futurista sin distraer) */
+body { background: radial-gradient(1200px 380px at 50% -120px, color-mix(in srgb, #7fb0e8 14%, transparent), transparent 70%) no-repeat, var(--bg); }
+:root[data-theme="dark"] body { background: radial-gradient(1200px 380px at 50% -120px, rgba(127,176,232,.10), transparent 70%) no-repeat, var(--bg); }
+/* Pantallas angostas: más aire en el contenido y nada pegado a los bordes */
+@media (max-width: 640px) {
+  .card { border-radius: 14px; }
+  .hero { border-radius: 16px; }
+  .section-head .btn { flex: 1 1 auto; }
+}
 
 </style>
 <style id="pageStyle">@page { size: landscape; margin: 0; }</style>
@@ -3187,25 +3301,37 @@ tr.today .hor-day { background: var(--mark); color: var(--ink); }
       </div>
     </button>
     <div class="nav-actions">
-      <span id="saveState" class="save-state save-ok">Guardado</span>
-      <button id="cloudState" class="cloud-state" data-act="settings" hidden></button>
-      <button class="nav-btn" data-act="go-home" data-view="home" title="Panel principal"><svg class="i" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span class="lbl">Inicio</span></button>
-      <button class="nav-btn" data-act="go-calendar" data-view="calendar" title="Calendario y agenda"><svg class="i" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zm0-12H5V6h14zM7 12h5v5H7z"/></svg><span class="lbl">Calendario</span></button>
-      <button class="nav-btn" data-act="go-horario" data-view="horario" title="Mi horario de clases"><svg class="i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7z"/></svg><span class="lbl">Horario</span></button>
-      <button class="nav-btn" data-act="go-week" data-view="semana" title="Mi semana: lo que toca en cada módulo"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg><span class="lbl">Mi semana</span></button>
-      <button class="nav-btn" data-act="backup-menu" title="Respaldos"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span class="lbl">Respaldo</span></button>
-      <button class="nav-btn" data-act="settings" title="Ajustes"><svg class="i" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54a7.4 7.4 0 0 0-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg><span class="lbl">Ajustes</span></button>
-      <button class="nav-btn" data-act="help" title="Guía de uso"><svg class="i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2zm2.07-7.75-.9.92A3.4 3.4 0 0 0 13 15h-2v-.5a4 4 0 0 1 1.17-2.83l1.24-1.26A1.96 1.96 0 0 0 14 9a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .88-.36 1.68-.93 2.25z"/></svg></button>
-      <button class="nav-btn" data-act="theme" title="Cambiar a modo oscuro"></button>
+      <div class="nav-status"><span id="saveState" class="save-state save-ok">Guardado</span><button id="cloudState" class="cloud-state" data-act="settings" hidden></button></div>
+      <div class="nav-main" role="navigation" aria-label="Secciones">
+        <button class="nav-btn" data-act="go-home" data-view="home" title="Panel principal"><svg class="i" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span class="lbl">Inicio</span></button>
+        <button class="nav-btn" data-act="go-calendar" data-view="calendar" title="Calendario y agenda"><svg class="i" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zm0-12H5V6h14zM7 12h5v5H7z"/></svg><span class="lbl">Calendario</span></button>
+        <button class="nav-btn" data-act="go-horario" data-view="horario" title="Mi horario de clases"><svg class="i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7z"/></svg><span class="lbl">Horario</span></button>
+        <button class="nav-btn" data-act="go-week" data-view="semana" title="Mi semana: lo que toca en cada módulo"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg><span class="lbl">Mi semana</span></button>
+      </div>
       <button class="nav-btn nav-ia" data-act="ia" title="Asistente con IA" aria-label="Asistente con IA"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 6.5a1.5 1.5 0 1 0 0 .01zm4 0a1.5 1.5 0 1 0 0 .01zm4 0a1.5 1.5 0 1 0 0 .01z"/></svg><span class="lbl">Asistente</span></button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <div class="nav-utils">
+        <button class="nav-btn" data-act="backup-menu" title="Respaldos"><svg class="i" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span class="lbl">Respaldo</span></button>
+        <button class="nav-btn" data-act="settings" title="Ajustes"><svg class="i" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54a7.4 7.4 0 0 0-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg><span class="lbl">Ajustes</span></button>
+        <button class="nav-btn" data-act="help" title="Guía de uso"><svg class="i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2zm2.07-7.75-.9.92A3.4 3.4 0 0 0 13 15h-2v-.5a4 4 0 0 1 1.17-2.83l1.24-1.26A1.96 1.96 0 0 0 14 9a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .88-.36 1.68-.93 2.25z"/></svg></button>
+        <button class="nav-btn" data-act="theme" title="Cambiar a modo oscuro"></button>
+        <button class="nav-btn" data-act="license" title="Licencia"><svg class="i" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></button>
+      </div>
       <button class="nav-btn nav-notes" data-act="notes" title="Notas y recordatorios" aria-label="Notas y recordatorios"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v9.6a2 2 0 0 1-.6 1.4l-4.4 4.4a2 2 0 0 1-1.4.6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h9v-4a2 2 0 0 1 2-2h3V5H5zm11 10v3.6L19.6 15H16zM7 8h10v2H7zm0 4h6v2H7z"/></svg></button>
       <button class="nav-btn nav-bell" data-act="tray" title="Notificaciones" aria-label="Notificaciones"><svg class="i" viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-1.7 1.7A1 1 0 0 0 4 19.4h16a1 1 0 0 0 .7-1.7z"/></svg><span class="nav-badge" data-tray-n hidden></span></button>
       <button class="nav-btn nav-more" data-act="nav-more" title="Más opciones" aria-label="Más opciones" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
-      <button class="nav-btn" data-act="license" title="Licencia"><svg class="i" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></button>
+    </div>
     </div>
   </div>
 </nav>
 
+<nav class="tabbar" id="tabbar" aria-label="Secciones">
+  <button class="nav-btn" data-act="go-home" data-view="home" title="Inicio"><svg class="i" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span class="lbl">Inicio</span></button>
+  <button class="nav-btn" data-act="go-calendar" data-view="calendar" title="Calendario y agenda"><svg class="i" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zm0-12H5V6h14zM7 12h5v5H7z"/></svg><span class="lbl">Calendario</span></button>
+  <button class="nav-btn" data-act="go-horario" data-view="horario" title="Mi horario de clases"><svg class="i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7z"/></svg><span class="lbl">Horario</span></button>
+  <button class="nav-btn" data-act="go-week" data-view="semana" title="Mi semana: lo que toca en cada módulo"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg><span class="lbl">Mi semana</span></button>
+  <button class="nav-btn nav-ia tab-ia" data-act="ia" title="Asistente con IA" aria-label="Asistente con IA"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 6.5a1.5 1.5 0 1 0 0 .01zm4 0a1.5 1.5 0 1 0 0 .01zm4 0a1.5 1.5 0 1 0 0 .01z"/></svg><span class="lbl">Asistente</span></button>
+</nav>
 <main id="app" class="main"></main>
 
 <footer class="footer">
@@ -12317,7 +12443,7 @@ function portalAuthErr(e) {
 
 /* ---------- Lo que ve cada estudiante ---------- */
 /** Versión de esta app: Mi aula se actualiza sola si un estudiante la tiene abierta con una versión anterior. */
-const PRAXIS_BUILD = +'52' || 0;
+const PRAXIS_BUILD = +'53' || 0;
 function portalMeta(m) {
   const P = m.portal;
   return { owner: Cloud.user.uid, mod: modShort(m), modName: modFull(m), course: m.course || '', teacher: (db.settings && db.settings.teacher) || '', v: 1, drv: typeof driveId === 'function' ? driveId() : '', rem: P.rem !== false, tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
@@ -15454,8 +15580,10 @@ function navMoreMenu(btn) {
   const old = document.getElementById('navMore'); if (old) { old.remove(); return; }
   const items = [['backup-menu', ICON.download, 'Respaldo'], ['settings', (document.querySelector('.nav-btn[data-act="settings"] svg') || {}).outerHTML || AI.tool, 'Ajustes'], ['theme', isDark() ? ICON.sun : ICON.moon, isDark() ? 'Modo claro' : 'Modo oscuro'], ['help', AI.book, 'Guía de uso'], ['license', AI.shield, 'Licencia']];
   // En celulares angostos «Mi horario» y «Mi semana» pasan a este menú para que quepan la campana y las notas
-  const hid = ['go-calendar', 'go-horario', 'go-week'].map(a => document.querySelector(`.nav-actions > .nav-btn[data-act="${a}"]`)).filter(b => b && getComputedStyle(b).display === 'none').map(b => [b.dataset.act, b.querySelector('svg').outerHTML, b.title.split(':')[0]]);
+  const hid = ['go-calendar', 'go-horario', 'go-week'].map(a => document.querySelector(`.nav-main .nav-btn[data-act="${a}"]`)).filter(b => b && getComputedStyle(b).display === 'none').map(b => [b.dataset.act, b.querySelector('svg').outerHTML, b.title.split(':')[0]]);
   items.unshift(...hid);
+  // En el celular las secciones están en la barra de abajo: no repetirlas aquí
+  if (matchMedia('(max-width: 640px)').matches) items.splice(0, hid.length);
   const m = document.createElement('div'); m.id = 'navMore'; m.className = 'nav-menu'; m.setAttribute('role', 'menu');
   m.innerHTML = items.map(([a, ic, l]) => `<button type="button" role="menuitem" data-nm="${a}">${ic}<span>${l}</span></button>`).join('');
   document.body.appendChild(m);
@@ -18574,6 +18702,46 @@ Object.assign(ACTIONS, {
     persist(); render(); if (typeof portalSoon === 'function') portalSoon(500); iaDraw(); iaSaveChat(); toast(p.done, 'ok');
   },
   'ia-pend-no': el => { const x = IA.msgs[+el.dataset.i], p = x && x.pend && x.pend[+el.dataset.k]; if (!p) return; p.done = 'No se envió.'; iaDraw(); iaSaveChat(); }
+});
+
+/* =========================================================
+   Barra superior que se acomoda sola (v53)
+   Mide si todo cabe y, si no, va recogiendo en este orden:
+   1) textos de estado y subtítulo  2) nombres de las secciones (menos la abierta)
+   3) todos los nombres; las utilidades pasan al menú «Más».
+   En el celular las secciones van abajo, en la barra de pestañas.
+   ========================================================= */
+(function () {
+  let raf = 0;
+  /** ¿Cabe todo? Se suman los anchos reales (la barra se alinea a la derecha y lo que sobra se saldría por la izquierda). */
+  function fits(inner) {
+    const a = inner.querySelector('.nav-actions'); if (!a) return true;
+    const kids = [...a.children].filter(k => k.offsetParent !== null && getComputedStyle(k).display !== 'none');
+    const gap = parseFloat(getComputedStyle(a).columnGap) || 0;
+    const need = kids.reduce((s, k) => s + k.getBoundingClientRect().width, 0) + gap * Math.max(0, kids.length - 1);
+    return need <= a.clientWidth + 0.5 && inner.scrollWidth <= inner.clientWidth + 1;
+  }
+  function navFit() {
+    const nav = document.querySelector('.navbar'), inner = nav && nav.querySelector('.nav-inner');
+    if (!inner) return;
+    for (let lv = 0; lv <= 4; lv++) { nav.dataset.fit = lv; if (fits(inner)) break; }
+  }
+  window.navFit = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(navFit); };
+  function boot() {
+    const inner = document.querySelector('.nav-inner'); if (!inner) return;
+    navFit();
+    if (window.ResizeObserver) new ResizeObserver(() => window.navFit()).observe(document.querySelector('.navbar'));
+    else addEventListener('resize', () => window.navFit());
+    // Cambia el texto de «Guardado», «En la nube» o aparece un número en la campana: volver a medir
+    if (window.MutationObserver) new MutationObserver(() => window.navFit()).observe(document.querySelector('.nav-actions'), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => window.navFit());
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
+})();
+/* Escape cierra el panel de notas (la bandeja ya lo hacía) */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || document.querySelector('.modal-overlay.open')) return;
+  if (document.getElementById('snPanel') && typeof notesPanelClose === 'function') notesPanelClose();
 });
 
 </script>
